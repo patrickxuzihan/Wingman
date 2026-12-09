@@ -286,6 +286,11 @@ r = 0（两机重合）不是合法输入，函数直接报错；这种情况在
 
 ### 第 0b 阶段：数据核实与协议冻结（Colab + 本地）
 
+我分两轮做：
+
+1. **探查**：`scripts/probe_data.py` 先列出每份数据的远端清单和大小，再只读很小的样本。压缩包和大文件用 HTTP Range 只读需要的部分，每次下载都有上限。每一步的结果和错误都写进 `results/<run_id>/summary.json`。环境由 `scripts/colab_env.py` 记录。
+2. **定稿**：根据探查结果完善适配器，看分布定分段边界，填完 notes，冻结协议，锁版本。
+
 产出：
 
 - `notebooks/00_data_probe.ipynb`（薄启动器）和对应脚本：每份数据只下一小部分到 Colab，用适配器解析，写一个格式摘要到 `results/<run_id>/`（文件数、分辨率、标注字段、样本数、每个序列的帧数、全量大小估计）；
@@ -385,6 +390,8 @@ wingman/
 │   ├── assignment.py   # 匈牙利算法（一对一匹配）
 │   ├── synth.py        # 合成测试图
 │   ├── runinfo.py      # 写 results/<run_id>/ 的元数据
+│   ├── probe.py        # 探查数据用的纯函数（清单、结构、分布）
+│   ├── remote.py       # 网络读取（标准库；有字节上限，支持 HTTP Range）
 │   ├── datasets/       # 数据适配器，不 import torch
 │   ├── sim/            # 航段仿真，不 import torch
 │   └── models/         # 只有这里用 torch 和 ONNX Runtime
