@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wingman"
+version = "0.0.1"
+description = "Tiny onboard vision for seeing neighbouring drones: relative position, configuration and proximity interference."
+readme = "README.md"
+requires-python = ">=3.10"
+# Runtime dependencies live in requirements.txt and are pinned once Colab's Python version is checked.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "PTH",  # flake8-use-pathlib: build paths with pathlib so code runs on macOS, Windows and Linux
+    "NPY",  # numpy-specific rules
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "torch: needs PyTorch; skipped automatically when torch is not installed",
+]

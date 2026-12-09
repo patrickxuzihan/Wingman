@@ -1,0 +1,7 @@
+# Core dependencies (no PyTorch). Versions are pinned in phase 0b, after checking Colab's Python version.
+numpy
+pyyaml
+matplotlib
+
+# Model training, export and inference (torch, onnx, onnxruntime) are added in phase 1.
+# Colab already ships torch; core modules and core tests must not need it.
