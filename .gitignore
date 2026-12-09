@@ -1,0 +1,60 @@
+# Local-only files, not part of the project
+wingman-kickoff.md
+CLAUDE.md
+.claude/
+
+# Datasets, checkpoints and model weights live on Colab / Google Drive only
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Images and video
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.tif
+*.tiff
+*.webp
+*.pgm
+*.ppm
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Figures are the exception: generated from results/ and synthetic frames only
+!results/*/figures/*.png
+!figures/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local tooling and OS files
+.env
+.DS_Store
+Thumbs.db
