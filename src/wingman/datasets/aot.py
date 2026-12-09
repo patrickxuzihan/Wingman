@@ -21,11 +21,20 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
+from wingman.metrics import bin_index, bin_labels
 from wingman.probe import bin_counts, numeric_summary, top_counts
 
 BUCKET = "airborne-obj-detection-challenge-training"
 GROUNDTRUTH_CSV = "ImageSets/groundtruth.csv"
+ENCOUNTERS_CSV = "ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.csv"
 RANGE_COLUMN = "range_distance_m"
+
+# Finer range edges, only for looking at the distribution before the protocol bins are set.
+FINE_RANGE_EDGES = (0, 50, 100, 200, 300, 400, 500, 700, 800, 1000, 1600, 2000, 3200)
+
+# The challenge approximates tiny and small objects by circles of radius 3 and 8 px,
+# which appear as exactly 6x6 and 16x16 boxes.
+PLACEHOLDER_BOX_SIDES = (6.0, 16.0)
 
 # Column names that may hold a box, in the order (first, second, width, height) where
 # "first, second" are the documented top-left coordinates in an unknown order.
@@ -73,6 +82,38 @@ def box_from_row(row: dict[str, Any]) -> tuple[float, float, float, float] | Non
     return None
 
 
+def is_placeholder_box(width: float, height: float) -> bool:
+    return width == height and width in PLACEHOLDER_BOX_SIDES
+
+
+def range_size_table(rows: list[dict[str, Any]], edges: Sequence[float]) -> list[dict[str, Any]]:
+    """Per range bin: labelled rows with a box, median box size, share of placeholder boxes."""
+    ranged = []
+    for row in rows:
+        r = _float(row.get(RANGE_COLUMN))
+        box = box_from_row(row)
+        if r is not None and box is not None and box[2] > 0 and box[3] > 0:
+            ranged.append((r, box[2], box[3]))
+    if not ranged:
+        return []
+    ranges = np.array([r for r, _, _ in ranged])
+    idx = bin_index(ranges, edges)
+    table = []
+    for k, label in enumerate(bin_labels(edges)):
+        in_bin = [ranged[i] for i in np.flatnonzero(idx == k)]
+        sizes = [math.sqrt(w * h) for _, w, h in in_bin]
+        placeholders = sum(is_placeholder_box(w, h) for _, w, h in in_bin)
+        table.append(
+            {
+                "bin": label,
+                "count": len(in_bin),
+                "median_size_px": float(np.median(sizes)) if sizes else None,
+                "placeholder_share": placeholders / len(in_bin) if in_bin else None,
+            }
+        )
+    return table
+
+
 def read_rows(text: str) -> tuple[list[str], list[dict[str, Any]]]:
     reader = csv.DictReader(io.StringIO(complete_lines(text)))
     rows = list(reader)
@@ -102,7 +143,11 @@ def analyze_groundtruth_csv(
         "rows_with_range": len(ranges),
         "range_m": numeric_summary(ranges),
         "range_bins_q2": bin_counts(ranges, distance_edges),
+        "range_bins_fine": bin_counts(ranges, FINE_RANGE_EDGES),
+        "range_size_table": range_size_table(rows, distance_edges),
+        "range_size_table_fine": range_size_table(rows, FINE_RANGE_EDGES),
         "rows_with_box": len(boxes),
+        "placeholder_boxes": sum(is_placeholder_box(w, h) for _, _, w, h in boxes),
         "box_size_px": numeric_summary(sizes),
         "box_size_bins_q2": bin_counts(sizes, size_edges),
         "n_flights_in_sample": len(flights),

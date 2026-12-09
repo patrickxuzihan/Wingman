@@ -1,7 +1,9 @@
-# Core dependencies (no PyTorch). Versions are pinned in phase 0b, after checking Colab's Python version.
-numpy
-pyyaml
-matplotlib
+# Core dependencies (no PyTorch), pinned to the versions preinstalled on Colab
+# (Python 3.13; see results/20261209_colab_env/env.json), so Colab installs nothing new.
+numpy==2.4.6
+pyyaml==6.0.4
+matplotlib==3.10.0
+pillow==13.0.0
 
 # Model training, export and inference (torch, onnx, onnxruntime) are added in phase 1.
 # Colab already ships torch; core modules and core tests must not need it.

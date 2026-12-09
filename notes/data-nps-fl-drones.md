@@ -1,6 +1,6 @@
 # NPS-Drones / FL-Drones：条款与访问记录
 
-状态：标注部分已核实（2026-12-09）；视频来源还没找到。
+状态：NPS-Drones 的视频来源找到了（2026-12-10），第二轮探查核对；FL-Drones 的视频没有公开下载渠道。
 
 ## 基本信息
 
@@ -11,14 +11,21 @@
 ## 许可与条款
 
 - 标注仓库许可：MIT，"Copyright (c) 2020 M. Waseem Ashraf"。条文只说"the Software"，没有提到标注、数据集或视频。
-- 视频许可：没找到。仓库既没有给视频下载地址，也没有链接到原始数据集页面。
+- 视频许可：
+  - NPS-Drones：原始发布页（见下）把一个 "BSD 3-Clause License" 链接标为"数据的分发许可"。条文原文由第二轮探查读取后，我再填能否再分发。
+  - FL-Drones：没找到。
 - 能否再分发、能否在图里展示原始帧：不确定，默认不展示。
 - 核实日期和方式：2026-12-09，读了 GitHub README、LICENSE，以及 annotations 目录和一个标注文件。
 
 ## 访问
 
 - 标注：探查脚本在 Colab 里浅克隆这个仓库，统计标注。
-- 视频：TODO。仓库里找不到下载地址。我会再找 NPS 和 FL 两个数据集各自的原始发布页；找不到就跳过 Q2c，并在这里写明找过哪些地方。
+- NPS-Drones 视频：原始发布页是 https://charlesbouman.org/UAV_Dataset/ （旧地址 engineering.purdue.edu/~bouman/UAV_Dataset/ 会跳转过来）。对应论文是 Li et al., "Multi-target detection and tracking from a single camera in Unmanned Aerial Vehicles (UAVs)", IROS 2016。
+  - 页面说明：50 段视频，共 70,250 帧，30 fps，GoPro 3 拍摄，装在定制的三角翼飞机上，每段最多 8 架目标飞机。
+  - 下载：所有视频在一个 `Videos.zip` 里（https://www.datadepot.rcac.purdue.edu/bouman/data/uav/Videos.zip ）；另有原始标注 `Video_Annotation-v1.zip` 和更准确的更新版 `Video_Annotation-v2.zip`（用 VATIC 工具标注）。
+  - 第二轮探查不下载视频，只用 Range 请求读出压缩包里的文件清单和大小。
+- FL-Drones 视频：原论文是 Rozantsev, Lepetit, Fua, "Flying Objects Detection from a Single Moving Camera", CVPR 2015。EPFL CVLab 的项目页（https://www.epfl.ch/labs/cvlab/research/uav/research-unmanned-detection ）只说收集了数据集，没有下载链接，只留了作者联系方式。我暂时不去联系作者，Q2c 只做 NPS-Drones 部分。
+- Dogfight 论文（arXiv 2103.17242）里对 FL-Drones 的描述：14 段视频，共 38,948 帧，分辨率 640×480 和 752×480。
 
 ## 格式
 
@@ -26,7 +33,10 @@
 - 每行格式：`帧号, 框数, x1, y1, x2, y2[, x1, y1, x2, y2 ...]`，帧号从 0 开始。
 - 坐标可以是负数（框超出画面边缘）。
 - 从样本看，没有目标的帧可能不出现在文件里，但 README 没有明说。
-- 视频数量、分辨率、帧率：README 没写。
+- 视频数量、分辨率、帧率：Dogfight 仓库的 README 没写；NPS 的见上面发布页的说明。
+- 标注统计（第一轮探查，`results/20261209_npsfl_probe`，标注仓库 commit 14cf376）：
+  - NPS：50 个文件，45,097 帧有标注，共 59,201 个框；每帧 1–5 个框；框的大小（面积开方）在 9.5–41.5 px 之间，中位数 13.0 px。
+  - FL：14 个文件，20,017 帧有标注，共 20,893 个框；框的大小在 9.0–232.1 px 之间，中位数 16.6 px。
 - Dogfight、TransVisDrone 用的划分和评估协议：TODO（第 2 阶段读论文）
 
 ## 结论

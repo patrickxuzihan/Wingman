@@ -5,6 +5,7 @@ import pytest
 import yaml
 
 from wingman.datasets import aot, detfly, dronedet, imrclab, melbourne
+from wingman.geometry import body_to_world_rotation
 from wingman.probe import load_yaml_lenient, project_opencv
 from wingman.protocol import load_protocol
 
@@ -227,3 +228,146 @@ def test_detfly_download_variant() -> None:
     sharepoint = detfly.LINKS["onedrive_images"]
     assert detfly.direct_download_variant(sharepoint).endswith("&download=1")
     assert detfly.direct_download_variant(detfly.LINKS["baidu_images"]) is None
+
+
+# --- IMRCLab frames (round 2) ----------------------------------------------
+
+
+def _quaternion_wxyz(roll: float, pitch: float, yaw: float) -> np.ndarray:
+    cr, sr = np.cos(roll / 2), np.sin(roll / 2)
+    cp, sp = np.cos(pitch / 2), np.sin(pitch / 2)
+    cy, sy = np.cos(yaw / 2), np.sin(yaw / 2)
+    return np.array(
+        [
+            cr * cp * cy + sr * sp * sy,
+            sr * cp * cy - cr * sp * sy,
+            cr * sp * cy + sr * cp * sy,
+            cr * cp * sy - sr * sp * cy,
+        ]
+    )
+
+
+def test_rodrigues_and_quaternions() -> None:
+    forward = np.array([[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]])  # body -> camera
+    rvec = (2 * np.pi / 3) * np.array([1.0, -1.0, 1.0]) / np.sqrt(3)
+    np.testing.assert_allclose(imrclab.rodrigues(rvec), forward, atol=1e-12)
+    np.testing.assert_allclose(imrclab.rodrigues([0, 0, 0]), np.eye(3))
+
+    roll, pitch, yaw = 0.1, -0.2, 2.5
+    q = _quaternion_wxyz(roll, pitch, yaw)
+    expected = body_to_world_rotation(roll, pitch, yaw)
+    np.testing.assert_allclose(imrclab.quaternion_to_matrix(q, "wxyz")[0], expected, atol=1e-12)
+    q_xyzw = np.roll(q, -1)
+    np.testing.assert_allclose(
+        imrclab.quaternion_to_matrix(q_xyzw, "xyzw")[0], expected, atol=1e-12
+    )
+    angles = imrclab.euler_zyx_deg(expected[None])
+    assert angles["yaw"][0] == pytest.approx(np.degrees(yaw))
+    assert angles["pitch"][0] == pytest.approx(np.degrees(pitch))
+    with pytest.raises(ValueError, match="order"):
+        imrclab.quaternion_to_matrix(q, "zyxw")
+
+
+def _imrc_flight(n: int = 30, seed: int = 0) -> dict:
+    """A flight labelled with quaternions in (w, x, y, z) order and rvec in radians,
+    rvec/tvec being the body-to-camera transform."""
+    rng = np.random.default_rng(seed)
+    rvec, tvec = np.array([1.2, -1.25, 1.1]), np.array([0.0, 0.0, -0.025])
+    r_cb = imrclab.rodrigues(rvec)
+    images = {}
+    for i in range(n):
+        roll, pitch, yaw = rng.normal(0, 0.05), rng.normal(0, 0.05), rng.uniform(-np.pi, np.pi)
+        observer = rng.uniform(-1, 1, 3) + [0, 0, 1]
+        r_wb = body_to_world_rotation(roll, pitch, yaw)
+        p_b = np.array([rng.uniform(0.4, 0.9), rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2)])
+        world = observer + r_wb @ p_b
+        pos = r_cb @ p_b + tvec
+        u, v = project_opencv([pos], K)[0]
+        images[f"1/cf1_{i:05d}.jpg"] = {
+            "calibration": "cf1",
+            "pose": [*observer, *_quaternion_wxyz(roll, pitch, yaw)],
+            "visible_neighbors": [
+                {
+                    "pix": [u, v],
+                    "pos": pos.tolist(),
+                    "pos_world": world.tolist(),
+                    "bb": [u - 5, v - 5, u + 5, v + 5],
+                }
+            ],
+        }
+    calibration = {
+        "cf1": {
+            "camera_matrix": K,
+            "dist_coeff": [0] * 5,
+            "rvec": rvec.tolist(),
+            "tvec": tvec.tolist(),
+        }
+    }
+    return {"calibration": calibration, "images": images}
+
+
+def test_frame_hypotheses_find_the_convention_used() -> None:
+    report = imrclab.frame_hypotheses(_imrc_flight())
+    assert report["best"] == "wxyz/rad/body_to_camera"
+    assert report["residual_m"]["wxyz/rad/body_to_camera"]["max"] == pytest.approx(0.0, abs=1e-9)
+    assert report["residual_m"]["xyzw/rad/body_to_camera"]["median"] > 0.05
+    assert report["observer_attitude_deg"]["pitch"]["count"] == 30
+
+
+def test_level_frame_positions_match_the_body_offsets() -> None:
+    data = _imrc_flight(n=5, seed=1)
+    frames, skipped = imrclab.to_frame_annotations(data, quaternion_order="wxyz")
+    assert skipped == {}
+    for frame in frames:
+        drone = frame.drones[0]
+        # With small roll and pitch, the level-frame position is close to the body offset,
+        # and its distance equals the world-frame distance exactly.
+        assert np.linalg.norm(drone.p_level) == pytest.approx(
+            np.linalg.norm(
+                np.subtract(
+                    data["images"][frame.frame_id]["visible_neighbors"][0]["pos_world"],
+                    data["images"][frame.frame_id]["pose"][:3],
+                )
+            )
+        )
+        assert drone.p_level[0] > 0.3  # ahead of the observer
+    assert imrclab.to_frame_annotations(data)[0][0].drones[0].p_level is None
+
+
+def test_choose_label_files_avoids_double_counting() -> None:
+    paths = [
+        "physical_all/downwash/16/Synchronized-Dataset/dataset_all.yaml",
+        "physical_all/downwash/downwash_all.yaml",
+        "physical_all/teleop/dataset_all.yaml",
+        "physical_all/downwash/16/Raw-Dataset/cf8/calibration.yaml",
+        "blender_train50k/dataset.yaml",
+    ]
+    assert imrclab.choose_label_files(paths) == [
+        "blender_train50k/dataset.yaml",
+        "physical_all/downwash/16/Synchronized-Dataset/dataset_all.yaml",
+    ]
+    assert imrclab.flight_id(paths[0]) == "downwash/16"
+    assert imrclab.flight_id("blender_train50k/dataset.yaml") == "blender_train50k"
+
+
+# --- AOT ranges (round 2) ---------------------------------------------------
+
+
+def test_aot_placeholder_boxes_and_range_table() -> None:
+    assert aot.is_placeholder_box(6.0, 6.0)
+    assert aot.is_placeholder_box(16.0, 16.0)
+    assert not aot.is_placeholder_box(6.0, 7.0)
+    _, rows = aot.read_rows(AOT_CSV)
+    table = {b["bin"]: b for b in aot.range_size_table(rows, PROTOCOL.bins.q2_distance_m)}
+    assert table["[0, 100)"] == {
+        "bin": "[0, 100)",
+        "count": 1,
+        "median_size_px": 40.0,
+        "placeholder_share": 0.0,
+    }
+    assert table["[100, 200)"]["count"] == 0
+    report = aot.analyze_groundtruth_csv(
+        AOT_CSV, distance_edges=PROTOCOL.bins.q2_distance_m, size_edges=PROTOCOL.bins.q2_size_px
+    )
+    assert report["placeholder_boxes"] == 0
+    assert sum(b["count"] for b in report["range_bins_fine"]) == 2
