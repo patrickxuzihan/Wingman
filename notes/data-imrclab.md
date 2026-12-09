@@ -1,6 +1,6 @@
 # IMRCLab/dataset-cv-rel-pos：条款与访问记录
 
-状态：部分核实。官方页面和作者代码我已经读过（2026-12-09）；数据本身等第 0b 阶段在 Colab 里探查。
+状态：部分核实。官方页面和作者代码我已经读过（2026-12-09），第一轮探查也跑过（`results/20261209_imrc_probe`）。坐标约定的正式核对和完整的分布统计在第二轮（`imrc_labels`）。
 
 ## 基本信息
 
@@ -22,12 +22,23 @@
 ## 访问
 
 - 下载方式：README 只给了一个数据链接 https://tubcloud.tu-berlin.de/s/Sa5rN5JK7poGawr ，合成数据和真实数据都在里面。网页版共享页看不到文件清单（页面靠脚本渲染），文件名、是不是压缩包、各有多大都要靠探查。
-- 全量大小：TODO（探查脚本通过 WebDAV 列出共享里的文件和大小）
-- Colab 能否直接下载：TODO
+- 共享里只有 4 个 zip（第一轮探查通过 WebDAV 列出），合计约 3.2 GB：
 
-## 格式（从作者代码读出，第 0b 阶段用真实文件核对）
+| 文件 | 大小 | 内容 |
+|---|---|---|
+| `physical_all.zip` | 1,600,339,523 字节 | 真实飞行：47,909 张 jpg、249 个 yaml、351 个 csv、256 个无扩展名的日志 |
+| `blender_train50k.zip` | 1,170,364,478 字节 | 合成训练集：50,000 张 jpg 和一个 `dataset.yaml` |
+| `blender_test500.zip` | 34,281,179 字节 | 合成测试集：1,500 张 jpg 和一个 `dataset.yaml` |
+| `models.zip` | 426,550,985 字节 | 作者训练好的模型：YOLO（`.pt`）和 LocaNet（`.h5` 和 TensorFlow checkpoint），以及训练日志和图 |
 
-- 标注文件：`Synchronized-Dataset/dataset_all.yaml`（README 里写成 `dataset.ymal`，以代码为准），由 `yaml.dump` 写出。
+- Colab 能否直接下载：能。WebDAV 接口支持 HTTP Range，可以只读 zip 里需要的文件，不用整包下载。
+- 我打算把四个 zip 存到 Drive 上，第 1 阶段在 Colab 本地盘解压使用。
+
+## 格式（作者代码 + 第一轮探查核对）
+
+- 标注文件：真实飞行每次一个 `<实验组>/<编号>/Synchronized-Dataset/dataset_all.yaml`（README 里写成 `dataset.ymal`，以代码为准）；实验组有 `downwash`、`teleop`、`random_flight`、`random_flight_ng` 等，每组还有合并后的 yaml（如 `downwash_all.yaml`），内容和逐次的重复。合成数据是 `blender_*/dataset.yaml`。
+- 图像：320×320 的 JPEG，存成 RGB 三通道（README 说是灰度）。第二轮检查三个通道是否相同。
+- 第一轮读到的标注文件里没有特殊的 YAML 标签，数值都是普通浮点数。
 - 顶层两个键：`calibration`（每台机器的相机内参、畸变系数和外参 `rvec`/`tvec`）和 `images`。
 - `images` 的键是"可见邻机数/图片名"，图片也按可见邻机数放在 `0/`、`1/`、`2/` 等子文件夹里。每张图的字段：
   - `calibration`：机器名；
@@ -35,8 +46,8 @@
   - `t`：时间戳；
   - `neighbors`：所有其他机器的世界系位置；
   - `visible_neighbors`：每个可见邻机的 `pix`（投影中心，裁剪到 0–320）、`corners`、`pos`、`pos_world`、`bb`（[xmin, ymin, xmax, ymax]，裁剪到 0–320）。
-- 相对位置的坐标系：`pos` 是邻机在相机坐标系下的位置。代码只在 z > 0 时投影，说明 z 是深度方向；轴向和单位 README 没写。我的探查脚本会用内参和畸变把 `pos` 投影回像素，和 `pix` 对比，以此确认是不是 OpenCV 约定。
-- 换到观察者水平系 O：需要相机外参（`rvec`/`tvec`，代码注释说 `rvec` 用度）和观察者姿态（四元数）。两者的约定都要在第 0b 阶段用真实数据确认。
+- 相对位置的坐标系：`pos` 是邻机在 OpenCV 相机坐标系下的位置，单位米。依据：用标定的内参和五参数畸变把 `pos` 投影回像素，和标注的 `pix` 相比，第一轮检查的 4 次飞行里残差最大 0.632 px（`results/20261209_imrc_probe`）。
+- 换到观察者水平系 O：真值直接用世界坐标和观察者的偏航角计算，不依赖外参。外参 `rvec` 看起来是弧度制的 Rodrigues 向量（代码注释说是度，和数据不符），四元数看起来是 (w, x, y, z) 顺序；第二轮正式核对，详见 `notes/protocol.md`。
 - 划分：README 提到训练和测试用的 yaml 文件，但没有定义划分规则。
 
 ## 结论

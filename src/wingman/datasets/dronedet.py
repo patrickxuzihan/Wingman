@@ -15,6 +15,18 @@ from typing import Any
 from wingman.probe import bin_counts, numeric_summary
 
 REPO_URL = "https://github.com/mwaseema/Drone-Detection.git"
+
+# NPS-Drones: released with Li et al., IROS 2016; the Purdue page now redirects here.
+NPS_PAGE = "https://charlesbouman.org/UAV_Dataset/"
+NPS_VIDEOS_ZIP = "https://www.datadepot.rcac.purdue.edu/bouman/data/uav/Videos.zip"
+NPS_ANNOTATIONS_ZIPS = {
+    "v1": "https://charlesbouman.org/UAV_Dataset/Video_Annotation-v1.zip",
+    "v2": "https://charlesbouman.org/UAV_Dataset/Video_Annotation-v2.zip",
+}
+NPS_LICENSE = "https://charlesbouman.org/UAV_Dataset/pubs/LICENSE.txt"
+
+# FL-Drones: Rozantsev et al., CVPR 2015. The project page gives no download link.
+FL_PAGE = "https://www.epfl.ch/labs/cvlab/research/uav/research-unmanned-detection"
 ANNOTATION_DIRS = {
     "nps": "annotations/NPS-Drones-Dataset",
     "fl": "annotations/FL-Drones-Dataset",

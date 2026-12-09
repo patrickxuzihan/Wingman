@@ -1,0 +1,62 @@
+{
+  "dataset": "detfly",
+  "run_id": "20261209_detfly_probe",
+  "steps": {
+    "onedrive_annotations": {
+      "url": "https://westlakeu-my.sharepoint.com/:f:/g/personal/zhengye_westlake_edu_cn/Em9kWPCMYm1KpFHnhVOTn9UBQfQ25m0lH67xIcULuYXYHw?e=AWZfiw",
+      "plain": {
+        "status": 403,
+        "error": "Forbidden"
+      },
+      "download_1": {
+        "status": 403,
+        "error": "Forbidden"
+      },
+      "ok": true,
+      "seconds": 5.1
+    },
+    "onedrive_images": {
+      "url": "https://westlakeu-my.sharepoint.com/:f:/g/personal/zhengye_westlake_edu_cn/EqFYguroD9lEnVDTRkyoOJQBrHvndTQGa5f8EQurGRFUqQ?e=DXPQxN",
+      "plain": {
+        "status": 403,
+        "error": "Forbidden"
+      },
+      "download_1": {
+        "status": 403,
+        "error": "Forbidden"
+      },
+      "ok": true,
+      "seconds": 3.7
+    },
+    "baidu_annotations": {
+      "url": "https://pan.baidu.com/s/1v30h53xu0PmgwnarAaFK7A",
+      "plain": {
+        "status": 200,
+        "final_url": "https://pan.baidu.com/share/init?surl=v30h53xu0PmgwnarAaFK7A",
+        "content_type": "text/html; charset=utf-8",
+        "content_length": null,
+        "accept_ranges": null,
+        "content_disposition": null,
+        "is_html": true,
+        "title": "百度网盘 请输入提取码"
+      },
+      "ok": true,
+      "seconds": 2.8
+    },
+    "baidu_images": {
+      "url": "https://pan.baidu.com/s/1A6D9j_PzcWLeYe9GQttypQ",
+      "plain": {
+        "status": 200,
+        "final_url": "https://pan.baidu.com/share/init?surl=A6D9j_PzcWLeYe9GQttypQ",
+        "content_type": "text/html; charset=utf-8",
+        "content_length": null,
+        "accept_ranges": null,
+        "content_disposition": null,
+        "is_html": true,
+        "title": "百度网盘 请输入提取码"
+      },
+      "ok": true,
+      "seconds": 5.5
+    }
+  }
+}

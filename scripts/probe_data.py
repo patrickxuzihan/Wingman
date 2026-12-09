@@ -27,6 +27,7 @@ import time
 import traceback
 import urllib.parse
 import zipfile
+from collections import Counter
 from collections.abc import Callable, Iterator
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -36,7 +37,14 @@ import numpy as np
 
 from wingman import remote
 from wingman.datasets import aot, detfly, dronedet, imrclab, melbourne
-from wingman.probe import describe_structure, inventory, load_yaml_lenient
+from wingman.labels import configuration_label
+from wingman.probe import (
+    bin_counts,
+    describe_structure,
+    inventory,
+    load_yaml_lenient,
+    numeric_summary,
+)
 from wingman.protocol import REPO_ROOT, Protocol, load_protocol
 from wingman.runinfo import build_meta, make_run_id, utc_now, write_run_record
 
@@ -92,10 +100,8 @@ def image_array(data: bytes) -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def probe_imrc(summary: dict, work: Path, args: argparse.Namespace, protocol: Protocol) -> None:
-    with step(summary, "share_page") as rec:
-        rec.update(remote.url_info(imrclab.SHARE_URL))
-
+def _imrc_share(summary: dict, args: argparse.Namespace) -> tuple[dict | None, str, dict]:
+    """List the IMRCLab share over WebDAV. Returns (listing, base URL, auth headers)."""
     listing, base, headers = None, "", {}
     with step(summary, "list_share") as rec:
         failures = []
@@ -114,6 +120,14 @@ def probe_imrc(summary: dict, work: Path, args: argparse.Namespace, protocol: Pr
         rec["requests"] = listing["requests"]
         rec["dirs"] = listing["dirs"][:100]
         rec["inventory"] = inventory(listing["files"])
+    return listing, base, headers
+
+
+def probe_imrc(summary: dict, work: Path, args: argparse.Namespace, protocol: Protocol) -> None:
+    with step(summary, "share_page") as rec:
+        rec.update(remote.url_info(imrclab.SHARE_URL))
+
+    listing, base, headers = _imrc_share(summary, args)
     if listing is None:
         return
 
@@ -373,13 +387,233 @@ def probe_melbourne(
                 }
 
 
+# ---------------------------------------------------------------------------
+# Round 2: IMRCLab labels in depth
+# ---------------------------------------------------------------------------
+
+
+def channel_check(data: bytes) -> dict[str, Any]:
+    """Whether an image stores the same values in every colour channel."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(data)) as im:
+        arr = np.asarray(im)
+        info: dict[str, Any] = {"mode": im.mode, "size_wh": list(im.size)}
+    if arr.ndim == 2:
+        return info | {"channels": 1}
+    a = arr.astype(int)
+    diffs = np.abs(a[..., :1] - a[..., 1:])
+    return info | {
+        "channels": int(arr.shape[2]),
+        "max_channel_diff": int(diffs.max()),
+        "mean_channel_diff": round(float(diffs.mean()), 3),
+    }
+
+
+def _level_summary(data: Any, order: str | None, protocol: Protocol) -> dict[str, Any]:
+    """Distances and configuration classes in the level frame O."""
+    frames, skipped = imrclab.to_frame_annotations(data, quaternion_order=order)
+    p = np.array([d.p_level for f in frames for d in f.drones if d.p_level is not None])
+    if p.size == 0:
+        return {"count": 0, "skipped": skipped}
+    labels = [configuration_label(x, protocol.configuration) for x in p]
+    return {
+        "count": int(len(p)),
+        "skipped": skipped,
+        "distance_m": numeric_summary(np.linalg.norm(p, axis=1)),
+        "distance_bins_q1": bin_counts(np.linalg.norm(p, axis=1), protocol.bins.q1_distance_m),
+        "configuration_counts": dict(Counter(labels)),
+        "positions": p,  # removed before writing; used for the aggregate
+    }
+
+
+def probe_imrc_labels(
+    summary: dict, work: Path, args: argparse.Namespace, protocol: Protocol
+) -> None:
+    listing, base, headers = _imrc_share(summary, args)
+    if listing is None:
+        return
+    aggregate: dict[str, list[np.ndarray]] = {"physical": [], "synthetic": []}
+    for path, _size in sorted(listing["files"]):
+        if not path.lower().endswith(".zip"):
+            continue
+        with step(summary, f"zip:{path}") as rec:
+            url = base.rstrip("/") + "/" + urllib.parse.quote(path)
+            reader = remote.http_range_reader(url, headers)
+            with zipfile.ZipFile(reader) as zf:
+                infos = [i for i in zf.infolist() if not i.is_dir()]
+                yamls = [(i.filename, i.file_size) for i in infos if i.filename.endswith(".yaml")]
+                rec["yaml_files"] = [{"path": n, "bytes": b} for n, b in yamls]
+                if path == "models.zip":
+                    rec["files"] = [
+                        {"path": i.filename, "bytes": i.file_size}
+                        for i in infos
+                        if not i.filename.lower().endswith(IMAGE_EXTENSIONS)
+                    ]
+                    rec["bytes_fetched"] = reader.bytes_fetched
+                    continue
+                images = [i for i in infos if i.filename.lower().endswith(IMAGE_EXTENSIONS)]
+                stride = max(1, len(images) // max(1, args.max_images))
+                rec["channels"] = [
+                    {"name": i.filename, **channel_check(zf.read(i))}
+                    for i in images[::stride][: args.max_images]
+                ]
+                rec["labels"] = {}
+                for name in imrclab.choose_label_files([n for n, _ in yamls]):
+                    info = zf.getinfo(name)
+                    if info.file_size > args.max_label_bytes:
+                        rec["labels"][name] = {"skipped": f"{info.file_size} bytes"}
+                        continue
+                    data, unsupported = load_yaml_lenient(zf.read(info).decode("utf-8"))
+                    frames = imrclab.frame_hypotheses(data)
+                    order = frames["best"].split("/")[0] if frames["best"] else None
+                    level = _level_summary(data, order, protocol)
+                    positions = level.pop("positions", None)
+                    kind = (
+                        "synthetic"
+                        if name.endswith(imrclab.SYNTHETIC_LABEL_FILE_NAME)
+                        else "physical"
+                    )
+                    if positions is not None:
+                        aggregate[kind].append(positions)
+                    analysis = imrclab.analyze_labels(
+                        data,
+                        distance_edges=protocol.bins.q1_distance_m,
+                        size_edges=protocol.bins.q2_size_px,
+                    )
+                    analysis.pop("calibration", None)
+                    rec["labels"][name] = {
+                        "flight": imrclab.flight_id(name),
+                        "kind": kind,
+                        "unsupported_yaml_tags": unsupported,
+                        "analysis": analysis,
+                        "frames": frames,
+                        "level_frame": level,
+                    }
+                    del data
+            rec["bytes_fetched"] = reader.bytes_fetched
+
+    with step(summary, "aggregate_level_frame") as rec:
+        for kind, parts in aggregate.items():
+            if not parts:
+                rec[kind] = {"count": 0}
+                continue
+            p = np.concatenate(parts)
+            d = np.linalg.norm(p, axis=1)
+            labels = [configuration_label(x, protocol.configuration) for x in p]
+            rec[kind] = {
+                "count": int(len(p)),
+                "distance_m": numeric_summary(d),
+                "distance_bins_q1": bin_counts(d, protocol.bins.q1_distance_m),
+                "distance_bins_fine": bin_counts(d, (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0)),
+                "configuration_counts": dict(Counter(labels)),
+                "elevation_deg": numeric_summary(
+                    np.degrees(np.arctan2(p[:, 2], np.hypot(p[:, 0], p[:, 1])))
+                ),
+            }
+
+
+# ---------------------------------------------------------------------------
+# Round 2: AOT ranges across parts
+# ---------------------------------------------------------------------------
+
+
+def probe_aot_ranges(
+    summary: dict, work: Path, args: argparse.Namespace, protocol: Protocol
+) -> None:
+    parts: list[str] = []
+    with step(summary, "list_parts") as rec:
+        parts = remote.s3_list(aot.BUCKET, "")["prefixes"]
+        rec["parts"] = parts
+    for part in parts:
+        with step(summary, f"{part}imagesets") as rec:
+            listing = remote.s3_list(aot.BUCKET, part + "ImageSets/")
+            rec["objects"] = [{"key": k, "bytes": s} for k, s in listing["objects"]]
+        with step(summary, f"{part}encounters") as rec:
+            url = remote.s3_object_url(aot.BUCKET, part + aot.ENCOUNTERS_CSV)
+            text = remote.fetch_bytes(url, max_bytes=16 * MIB).decode("utf-8", "replace")
+            rec["bytes"] = len(text)
+            rec["analysis"] = aot.analyze_groundtruth_csv(
+                text,
+                distance_edges=protocol.bins.q2_distance_m,
+                size_edges=protocol.bins.q2_size_px,
+            )
+        with step(summary, f"{part}groundtruth_sample") as rec:
+            url = remote.s3_object_url(aot.BUCKET, part + aot.GROUNDTRUTH_CSV)
+            raw = remote.fetch_prefix(url, args.csv_sample_bytes)
+            rec["bytes_read"] = len(raw)
+            analysis = aot.analyze_groundtruth_csv(
+                raw.decode("utf-8", "replace"),
+                distance_edges=protocol.bins.q2_distance_m,
+                size_edges=protocol.bins.q2_size_px,
+            )
+            analysis.pop("example_rows", None)
+            rec["analysis"] = analysis
+
+
+# ---------------------------------------------------------------------------
+# Round 2: NPS-Drones videos and FL-Drones page
+# ---------------------------------------------------------------------------
+
+
+def _zip_from_url(url: str, max_bytes: int) -> tuple[zipfile.ZipFile, int]:
+    """Open a remote zip with Range requests, or download it if ranges are unsupported."""
+    try:
+        reader = remote.http_range_reader(url)
+        return zipfile.ZipFile(reader), reader.bytes_fetched
+    except OSError:
+        data = remote.fetch_bytes(url, max_bytes=max_bytes)
+        return zipfile.ZipFile(io.BytesIO(data)), len(data)
+
+
+def probe_nps_videos(
+    summary: dict, work: Path, args: argparse.Namespace, protocol: Protocol
+) -> None:
+    with step(summary, "nps_page") as rec:
+        rec.update(remote.url_info(dronedet.NPS_PAGE))
+    with step(summary, "nps_licence") as rec:
+        text = remote.fetch_bytes(dronedet.NPS_LICENSE, max_bytes=256 * 1024).decode(
+            "utf-8", "replace"
+        )
+        rec["text"] = text[:4000]
+    with step(summary, "nps_videos_zip") as rec:
+        rec["info"] = remote.url_info(dronedet.NPS_VIDEOS_ZIP)
+        zf, fetched = _zip_from_url(dronedet.NPS_VIDEOS_ZIP, max_bytes=args.max_label_bytes)
+        with zf:
+            members = [(i.filename, i.file_size) for i in zf.infolist() if not i.is_dir()]
+        rec["inventory"] = inventory(members, n_largest=60)
+        rec["bytes_fetched"] = fetched
+    for version, url in dronedet.NPS_ANNOTATIONS_ZIPS.items():
+        with step(summary, f"nps_annotations_{version}") as rec:
+            zf, fetched = _zip_from_url(url, max_bytes=args.max_label_bytes)
+            with zf:
+                infos = [i for i in zf.infolist() if not i.is_dir()]
+                rec["inventory"] = inventory((i.filename, i.file_size) for i in infos)
+                texts = [i for i in infos if i.filename.lower().endswith((".txt", ".csv", ".xml"))]
+                if texts:
+                    rec["first_file"] = texts[0].filename
+                    rec["first_file_head"] = zf.read(texts[0]).decode("utf-8", "replace")[:1500]
+            rec["bytes_fetched"] = fetched
+    with step(summary, "fl_page") as rec:
+        rec.update(remote.url_info(dronedet.FL_PAGE))
+
+
 PROBES: dict[str, Callable[[dict, Path, argparse.Namespace, Protocol], None]] = {
     "imrc": probe_imrc,
     "aot": probe_aot,
     "detfly": probe_detfly,
     "npsfl": probe_npsfl,
     "melbourne": probe_melbourne,
+    "imrc_labels": probe_imrc_labels,
+    "aot_ranges": probe_aot_ranges,
+    "nps_videos": probe_nps_videos,
 }
+
+
+def default_run_id(probe: str, day: date) -> str:
+    """``imrc`` -> ``<day>_imrc_probe``; ``imrc_labels`` -> ``<day>_imrc_labels``."""
+    dataset, _, kind = probe.partition("_")
+    return make_run_id(day, dataset, kind or "probe")
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -410,7 +644,7 @@ def main(argv: list[str] | None = None) -> int:
         print("This probe downloads data samples and is meant for Colab. Refusing to run here.")
         return 2
     protocol = load_protocol()
-    run_id = args.run_id or make_run_id(date.today(), args.dataset, "probe")
+    run_id = args.run_id or default_run_id(args.dataset, date.today())
     work = args.work_dir / args.dataset
     work.mkdir(parents=True, exist_ok=True)
     started = utc_now()

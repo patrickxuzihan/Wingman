@@ -1,0 +1,609 @@
+{
+  "dataset": "npsfl",
+  "run_id": "20261209_npsfl_probe",
+  "steps": {
+    "clone_annotation_repo": {
+      "commit": "14cf376fee5b6d7c3677a72c440c3e36de0e7128",
+      "inventory": {
+        "n_files": 166,
+        "total_bytes": 4370513,
+        "unknown_sizes": 0,
+        "by_extension": {
+          ".txt": {
+            "count": 79,
+            "bytes": 1740701
+          },
+          ".png": {
+            "count": 11,
+            "bytes": 1660151
+          },
+          ".jpg": {
+            "count": 6,
+            "bytes": 636839
+          },
+          ".py": {
+            "count": 60,
+            "bytes": 291950
+          },
+          ".md": {
+            "count": 4,
+            "bytes": 29256
+          },
+          "(none)": {
+            "count": 5,
+            "bytes": 6225
+          },
+          ".yml": {
+            "count": 1,
+            "bytes": 5391
+          }
+        },
+        "by_top_level": {
+          "(root)": {
+            "count": 4,
+            "bytes": 18469
+          },
+          "annotations": {
+            "count": 64,
+            "bytes": 1739701
+          },
+          "test_model": {
+            "count": 10,
+            "bytes": 51536
+          },
+          "tools": {
+            "count": 82,
+            "bytes": 2546221
+          },
+          "train": {
+            "count": 4,
+            "bytes": 4972
+          },
+          "utils": {
+            "count": 2,
+            "bytes": 9614
+          }
+        },
+        "largest": [
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/detections/000003.png",
+            "bytes": 508735
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/detections/000002.png",
+            "bytes": 447075
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/detections/000001.png",
+            "bytes": 391706
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/000003.jpg",
+            "bytes": 123725
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/groundtruths/000003.jpg",
+            "bytes": 123361
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/groundtruths/000002.jpg",
+            "bytes": 113300
+          },
+          {
+            "path": "tools/object-detection-metrics/samples/sample_1/images/000002.jpg",
+            "bytes": 112575
+          },
+          {
+            "path": "annotations/FL-Drones-Dataset/Video_048.txt",
+            "bytes": 95216
+          },
+          {
+            "path": "tools/object-detection-metrics/aux_images/table_2_v2.png",
+            "bytes": 91933
+          },
+          {
+            "path": "annotations/FL-Drones-Dataset/Video_047.txt",
+            "bytes": 90837
+          }
+        ],
+        "sample": [
+          "LICENSE",
+          "README.md",
+          ".gitignore",
+          "environment.yml",
+          "utils/functions.py",
+          "utils/data_funcs.py",
+          "tools/add_3d_box_information_to_2d_box_information.py",
+          "tools/remove_boxes_not_available_in_reference_masks.py",
+          "tools/remove_small_big_boxes.py",
+          "tools/boxes_list_to_patch_information_json.py"
+        ]
+      },
+      "ok": true,
+      "seconds": 0.6
+    },
+    "annotations_nps": {
+      "n_files": 50,
+      "annotated_frames": 45097,
+      "boxes": 59201,
+      "boxes_per_frame": {
+        "1": 34645,
+        "2": 7854,
+        "3": 1729,
+        "4": 684,
+        "5": 185
+      },
+      "boxes_with_negative_coordinates": 190,
+      "malformed_lines": 0,
+      "box_size_px": {
+        "count": 59201,
+        "min": 9.486832980505138,
+        "p10": 10.488088481701515,
+        "median": 13.038404810405298,
+        "p90": 18.0,
+        "max": 41.47288270665544
+      },
+      "box_size_bins_q2": [
+        {
+          "bin": "[0, 8)",
+          "count": 0
+        },
+        {
+          "bin": "[8, 16)",
+          "count": 47830
+        },
+        {
+          "bin": "[16, 32)",
+          "count": 11263
+        },
+        {
+          "bin": "[32, 64)",
+          "count": 108
+        },
+        {
+          "bin": "[64, inf)",
+          "count": 0
+        }
+      ],
+      "per_file": {
+        "Clip_001.txt": {
+          "annotated_frames": 243,
+          "first_frame": 56,
+          "last_frame": 298,
+          "boxes": 243
+        },
+        "Clip_002.txt": {
+          "annotated_frames": 832,
+          "first_frame": 60,
+          "last_frame": 1799,
+          "boxes": 832
+        },
+        "Clip_003.txt": {
+          "annotated_frames": 1339,
+          "first_frame": 0,
+          "last_frame": 1791,
+          "boxes": 1339
+        },
+        "Clip_004.txt": {
+          "annotated_frames": 1446,
+          "first_frame": 3,
+          "last_frame": 1799,
+          "boxes": 1446
+        },
+        "Clip_005.txt": {
+          "annotated_frames": 1410,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1410
+        },
+        "Clip_006.txt": {
+          "annotated_frames": 1349,
+          "first_frame": 0,
+          "last_frame": 1776,
+          "boxes": 1349
+        },
+        "Clip_007.txt": {
+          "annotated_frames": 1345,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1345
+        },
+        "Clip_008.txt": {
+          "annotated_frames": 1496,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1836
+        },
+        "Clip_009.txt": {
+          "annotated_frames": 560,
+          "first_frame": 25,
+          "last_frame": 1476,
+          "boxes": 560
+        },
+        "Clip_010.txt": {
+          "annotated_frames": 1691,
+          "first_frame": 23,
+          "last_frame": 1799,
+          "boxes": 1692
+        },
+        "Clip_011.txt": {
+          "annotated_frames": 564,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 564
+        },
+        "Clip_012.txt": {
+          "annotated_frames": 1754,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1754
+        },
+        "Clip_013.txt": {
+          "annotated_frames": 1420,
+          "first_frame": 0,
+          "last_frame": 1483,
+          "boxes": 1420
+        },
+        "Clip_014.txt": {
+          "annotated_frames": 457,
+          "first_frame": 11,
+          "last_frame": 1579,
+          "boxes": 630
+        },
+        "Clip_015.txt": {
+          "annotated_frames": 885,
+          "first_frame": 0,
+          "last_frame": 1702,
+          "boxes": 1004
+        },
+        "Clip_016.txt": {
+          "annotated_frames": 763,
+          "first_frame": 0,
+          "last_frame": 1695,
+          "boxes": 894
+        },
+        "Clip_017.txt": {
+          "annotated_frames": 276,
+          "first_frame": 0,
+          "last_frame": 656,
+          "boxes": 300
+        },
+        "Clip_018.txt": {
+          "annotated_frames": 288,
+          "first_frame": 0,
+          "last_frame": 412,
+          "boxes": 293
+        },
+        "Clip_019.txt": {
+          "annotated_frames": 760,
+          "first_frame": 1,
+          "last_frame": 1452,
+          "boxes": 760
+        },
+        "Clip_020.txt": {
+          "annotated_frames": 718,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1100
+        },
+        "Clip_021.txt": {
+          "annotated_frames": 502,
+          "first_frame": 26,
+          "last_frame": 1067,
+          "boxes": 502
+        },
+        "Clip_022.txt": {
+          "annotated_frames": 454,
+          "first_frame": 0,
+          "last_frame": 1042,
+          "boxes": 470
+        },
+        "Clip_023.txt": {
+          "annotated_frames": 120,
+          "first_frame": 12,
+          "last_frame": 131,
+          "boxes": 120
+        },
+        "Clip_024.txt": {
+          "annotated_frames": 689,
+          "first_frame": 36,
+          "last_frame": 1418,
+          "boxes": 809
+        },
+        "Clip_025.txt": {
+          "annotated_frames": 752,
+          "first_frame": 31,
+          "last_frame": 1454,
+          "boxes": 752
+        },
+        "Clip_026.txt": {
+          "annotated_frames": 1535,
+          "first_frame": 2,
+          "last_frame": 1799,
+          "boxes": 1535
+        },
+        "Clip_027.txt": {
+          "annotated_frames": 445,
+          "first_frame": 0,
+          "last_frame": 1263,
+          "boxes": 445
+        },
+        "Clip_028.txt": {
+          "annotated_frames": 1589,
+          "first_frame": 0,
+          "last_frame": 1684,
+          "boxes": 2403
+        },
+        "Clip_029.txt": {
+          "annotated_frames": 742,
+          "first_frame": 40,
+          "last_frame": 1799,
+          "boxes": 742
+        },
+        "Clip_030.txt": {
+          "annotated_frames": 940,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 1777
+        },
+        "Clip_031.txt": {
+          "annotated_frames": 1615,
+          "first_frame": 0,
+          "last_frame": 1799,
+          "boxes": 2853
+        },
+        "Clip_032.txt": {
+          "annotated_frames": 812,
+          "first_frame": 0,
+          "last_frame": 1022,
+          "boxes": 1465
+        },
+        "Clip_033.txt": {
+          "annotated_frames": 1153,
+          "first_frame": 5,
+          "last_frame": 1561,
+          "boxes": 1691
+        },
+        "Clip_034.txt": {
+          "annotated_frames": 613,
+          "first_frame": 0,
+          "last_frame": 864,
+          "boxes": 1165
+        },
+        "Clip_035.txt": {
+          "annotated_frames": 340,
+          "first_frame": 31,
+          "last_frame": 458,
+          "boxes": 340
+        },
+        "Clip_036.txt": {
+          "annotated_frames": 323,
+          "first_frame": 8,
+          "last_frame": 831,
+          "boxes": 330
+        },
+        "Clip_037.txt": {
+          "annotated_frames": 896,
+          "first_frame": 10,
+          "last_frame": 1524,
+          "boxes": 1260
+        },
+        "Clip_038.txt": {
+          "annotated_frames": 1654,
+          "first_frame": 6,
+          "last_frame": 1799,
+          "boxes": 2097
+        },
+        "Clip_039.txt": {
+          "annotated_frames": 590,
+          "first_frame": 0,
+          "last_frame": 1070,
+          "boxes": 682
+        },
+        "Clip_040.txt": {
+          "annotated_frames": 613,
+          "first_frame": 2,
+          "last_frame": 1511,
+          "boxes": 618
+        },
+        "Clip_041.txt": {
+          "annotated_frames": 1225,
+          "first_frame": 0,
+          "last_frame": 1528,
+          "boxes": 1652
+        },
+        "Clip_042.txt": {
+          "annotated_frames": 1405,
+          "first_frame": 4,
+          "last_frame": 1659,
+          "boxes": 1966
+        },
+        "Clip_043.txt": {
+          "annotated_frames": 715,
+          "first_frame": 14,
+          "last_frame": 802,
+          "boxes": 1269
+        },
+        "Clip_044.txt": {
+          "annotated_frames": 592,
+          "first_frame": 1,
+          "last_frame": 857,
+          "boxes": 1556
+        },
+        "Clip_045.txt": {
+          "annotated_frames": 779,
+          "first_frame": 0,
+          "last_frame": 935,
+          "boxes": 1167
+        },
+        "Clip_046.txt": {
+          "annotated_frames": 837,
+          "first_frame": 0,
+          "last_frame": 1130,
+          "boxes": 1184
+        },
+        "Clip_047.txt": {
+          "annotated_frames": 464,
+          "first_frame": 0,
+          "last_frame": 935,
+          "boxes": 744
+        },
+        "Clip_048.txt": {
+          "annotated_frames": 445,
+          "first_frame": 24,
+          "last_frame": 899,
+          "boxes": 468
+        },
+        "Clip_049.txt": {
+          "annotated_frames": 1144,
+          "first_frame": 1,
+          "last_frame": 1799,
+          "boxes": 1806
+        },
+        "Clip_050.txt": {
+          "annotated_frames": 1518,
+          "first_frame": 0,
+          "last_frame": 1798,
+          "boxes": 4562
+        }
+      },
+      "ok": true,
+      "seconds": 0.3
+    },
+    "annotations_fl": {
+      "n_files": 14,
+      "annotated_frames": 20017,
+      "boxes": 20893,
+      "boxes_per_frame": {
+        "1": 19141,
+        "2": 876
+      },
+      "boxes_with_negative_coordinates": 70,
+      "malformed_lines": 0,
+      "box_size_px": {
+        "count": 20893,
+        "min": 9.0,
+        "p10": 10.488088481701515,
+        "median": 16.61324772583615,
+        "p90": 28.982753492378876,
+        "max": 232.0689552697646
+      },
+      "box_size_bins_q2": [
+        {
+          "bin": "[0, 8)",
+          "count": 0
+        },
+        {
+          "bin": "[8, 16)",
+          "count": 9597
+        },
+        {
+          "bin": "[16, 32)",
+          "count": 9533
+        },
+        {
+          "bin": "[32, 64)",
+          "count": 1182
+        },
+        {
+          "bin": "[64, inf)",
+          "count": 581
+        }
+      ],
+      "per_file": {
+        "Video_001.txt": {
+          "annotated_frames": 285,
+          "first_frame": 0,
+          "last_frame": 392,
+          "boxes": 285
+        },
+        "Video_011.txt": {
+          "annotated_frames": 141,
+          "first_frame": 0,
+          "last_frame": 140,
+          "boxes": 141
+        },
+        "Video_012.txt": {
+          "annotated_frames": 127,
+          "first_frame": 0,
+          "last_frame": 126,
+          "boxes": 127
+        },
+        "Video_018.txt": {
+          "annotated_frames": 145,
+          "first_frame": 0,
+          "last_frame": 152,
+          "boxes": 145
+        },
+        "Video_019.txt": {
+          "annotated_frames": 150,
+          "first_frame": 0,
+          "last_frame": 149,
+          "boxes": 150
+        },
+        "Video_029.txt": {
+          "annotated_frames": 227,
+          "first_frame": 0,
+          "last_frame": 226,
+          "boxes": 227
+        },
+        "Video_037.txt": {
+          "annotated_frames": 327,
+          "first_frame": 0,
+          "last_frame": 351,
+          "boxes": 327
+        },
+        "Video_046.txt": {
+          "annotated_frames": 914,
+          "first_frame": 56,
+          "last_frame": 3797,
+          "boxes": 914
+        },
+        "Video_047.txt": {
+          "annotated_frames": 4003,
+          "first_frame": 0,
+          "last_frame": 5799,
+          "boxes": 4003
+        },
+        "Video_048.txt": {
+          "annotated_frames": 4063,
+          "first_frame": 0,
+          "last_frame": 5799,
+          "boxes": 4273
+        },
+        "Video_049.txt": {
+          "annotated_frames": 2632,
+          "first_frame": 0,
+          "last_frame": 4255,
+          "boxes": 2949
+        },
+        "Video_053.txt": {
+          "annotated_frames": 3259,
+          "first_frame": 0,
+          "last_frame": 5799,
+          "boxes": 3259
+        },
+        "Video_055.txt": {
+          "annotated_frames": 1576,
+          "first_frame": 120,
+          "last_frame": 5123,
+          "boxes": 1576
+        },
+        "Video_056.txt": {
+          "annotated_frames": 2168,
+          "first_frame": 214,
+          "last_frame": 4987,
+          "boxes": 2517
+        }
+      },
+      "ok": true,
+      "seconds": 0.1
+    },
+    "video_links": {
+      "nps": "no URL given",
+      "fl": "no URL given",
+      "ok": true,
+      "seconds": 0.0
+    }
+  }
+}

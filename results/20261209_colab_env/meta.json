@@ -1,0 +1,23 @@
+{
+  "run_id": "20261209_colab_env",
+  "seed": null,
+  "git_commit": "acb96c07073afb9d4e2207520a171a2c71c4aba5",
+  "git_dirty": false,
+  "protocol_version": "v0",
+  "protocol_digest": "af581cd6e48ba45cbc74040a173b02c936a29d0a259153de61cb898e70b3f54b",
+  "python_version": "3.13.18",
+  "packages": {
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.4",
+    "matplotlib": "3.10.0",
+    "torch": "2.14.1+cpu",
+    "onnx": null,
+    "onnxruntime": null,
+    "opencv": "5.1.0.95"
+  },
+  "os": "Linux 6.6.159+ (x86_64)",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "gpu": null,
+  "started_at": "2026-12-09T15:58:49+00:00",
+  "finished_at": "2026-12-09T15:58:49+00:00"
+}

@@ -1,6 +1,6 @@
 # 墨尔本市建筑数据：条款与访问记录
 
-状态：2023 Building Footprints 的元数据已在门户上核实（2026-12-09）；Development Activity Model Footprints 还没确认是哪个数据集。
+状态：两个数据集都已在门户上找到并读了元数据（第一轮探查，`results/20261209_melbourne_probe`）。
 
 ## 基本信息
 
@@ -20,12 +20,15 @@
   - 其余还有 `roof_type`、`footprint_type`、`structure_id`、`date_captured` 和几何字段。
   - 高度的单位门户没写。
 - 同一栋楼可能有多个叠起来的多边形，分别表示塔楼、裙楼和退台。
-- 坐标参考系：门户元数据没写；边界框的数值是经纬度，我推测是 WGS84，待确认。
+- 坐标参考系：门户元数据没写。探查读了 500 条样本，坐标都是经纬度（经度 144.906–144.991，纬度 −37.847 到 −37.776），我推测是 WGS84，第 3 阶段确认。
+- 高度单位门户没写。样本里 `structure_extrusion` 的中位数是 7.0，最大 154.5，量级像是米，第 3 阶段确认。
+- 导出格式：门户提供 csv、json、geojson、shp、parquet 等。
 
 ## Development Activity Model Footprints
 
-- 在门户里还没确认是哪个数据集 id。搜索结果里有一个 `development-activity-model-sketchup-massing`，它的说明是：楼高只是近似值，不反映建筑细节，不适合用于分析或比较。
-- 探查脚本会再搜一次，并读出各候选数据集的元数据。
+- 数据集 id：`development-activity-model-footprints`，许可 CC BY（CC BY 4.0），1,274 条记录，门户上的修改日期是 2022-11-09。
+- 字段：`bldhgt_ahd`（楼顶高程）、`base_ahd`（地面高程）、`num_floors`、`status`、`permit_num`、`address`、`land_use_1/2/3`、`shape_type`、`datadate`、几何字段。
+- 另一个同名系列的数据集 `development-activity-model-sketchup-massing` 没有记录，说明里写着楼高只是近似值，不适合用于分析或比较。
 - 不管最后用哪个，用到它的结果里我都注明"楼高只是示意"。
 
 ## 访问
