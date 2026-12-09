@@ -1,0 +1,4 @@
+script: scripts/colab_env.py
+disk_paths:
+- /content
+- /content/drive/MyDrive/wingman

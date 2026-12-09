@@ -1,0 +1,480 @@
+{
+  "dataset": "aot",
+  "run_id": "20261209_aot_probe",
+  "steps": {
+    "list_top_level": {
+      "prefixes": [
+        "part1/",
+        "part2/",
+        "part3/"
+      ],
+      "objects": [],
+      "chosen_part": "part1/",
+      "ok": true,
+      "seconds": 0.1
+    },
+    "list_imagesets": {
+      "objects": [
+        {
+          "key": "part1/ImageSets/groundtruth.csv",
+          "bytes": 311792105
+        },
+        {
+          "key": "part1/ImageSets/groundtruth.json",
+          "bytes": 455074222
+        },
+        {
+          "key": "part1/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.csv",
+          "bytes": 120613
+        },
+        {
+          "key": "part1/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.json",
+          "bytes": 10215027
+        }
+      ],
+      "ok": true,
+      "seconds": 0.1
+    },
+    "list_flights": {
+      "flight_prefixes_listed": 1311,
+      "more_not_listed": false,
+      "sample": [
+        "part1/Images/0001ba865c8e410e88609541b8f55ffc/",
+        "part1/Images/0011f3f114a741b5b02326c9e96e597a/",
+        "part1/Images/001578c6c6b340738c9277fcb1307e34/",
+        "part1/Images/0022217d1ed446e9a3a5fef13d33facf/",
+        "part1/Images/0036dcc16c474b1abaf14d1735a7e1cf/"
+      ],
+      "ok": true,
+      "seconds": 1.1
+    },
+    "groundtruth_csv_sample": {
+      "bytes_read": 33554432,
+      "analysis": {
+        "columns": [
+          "",
+          "time",
+          "flight_id",
+          "img_name",
+          "frame",
+          "id",
+          "range_distance_m",
+          "is_above_horizon",
+          "size_width",
+          "size_height",
+          "gt_left",
+          "gt_top",
+          "gt_right",
+          "gt_bottom"
+        ],
+        "n_rows": 199028,
+        "example_rows": [
+          {
+            "": "0",
+            "time": "1566556045879430639",
+            "flight_id": "673f29c3e4b4428fa26bc55d812d45d9",
+            "img_name": "1566556045879430639673f29c3e4b4428fa26bc55d812d45d9.png",
+            "frame": "3",
+            "id": "",
+            "range_distance_m": "",
+            "is_above_horizon": "",
+            "size_width": "2448",
+            "size_height": "2048",
+            "gt_left": "",
+            "gt_top": "",
+            "gt_right": "",
+            "gt_bottom": ""
+          },
+          {
+            "": "1",
+            "time": "1566556046008821070",
+            "flight_id": "673f29c3e4b4428fa26bc55d812d45d9",
+            "img_name": "1566556046008821070673f29c3e4b4428fa26bc55d812d45d9.png",
+            "frame": "4",
+            "id": "",
+            "range_distance_m": "",
+            "is_above_horizon": "",
+            "size_width": "2448",
+            "size_height": "2048",
+            "gt_left": "",
+            "gt_top": "",
+            "gt_right": "",
+            "gt_bottom": ""
+          },
+          {
+            "": "2",
+            "time": "1566556046078455533",
+            "flight_id": "673f29c3e4b4428fa26bc55d812d45d9",
+            "img_name": "1566556046078455533673f29c3e4b4428fa26bc55d812d45d9.png",
+            "frame": "5",
+            "id": "",
+            "range_distance_m": "",
+            "is_above_horizon": "",
+            "size_width": "2448",
+            "size_height": "2048",
+            "gt_left": "",
+            "gt_top": "",
+            "gt_right": "",
+            "gt_bottom": ""
+          }
+        ],
+        "numeric_columns": {
+          "": {
+            "count": 199028,
+            "min": 0.0,
+            "p10": 19902.7,
+            "median": 99513.5,
+            "p90": 179124.30000000002,
+            "max": 199027.0
+          },
+          "time": {
+            "count": 199028,
+            "min": 1.5306102452660718e+18,
+            "p10": 1.5405613010191e+18,
+            "median": 1.556785295452305e+18,
+            "p90": 1.5665463381713597e+18,
+            "max": 1.5730492965423122e+18
+          },
+          "frame": {
+            "count": 199028,
+            "min": 2.0,
+            "p10": 119.0,
+            "median": 607.0,
+            "p90": 1073.0,
+            "max": 1202.0
+          },
+          "range_distance_m": {
+            "count": 54943,
+            "min": 33.978772882548675,
+            "p10": 300.6962210177569,
+            "median": 1355.185625771042,
+            "p90": 3292.084885542561,
+            "max": 5892.780566451583
+          },
+          "is_above_horizon": {
+            "count": 104754,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "size_width": {
+            "count": 199028,
+            "min": 2448.0,
+            "p10": 2448.0,
+            "median": 2448.0,
+            "p90": 2448.0,
+            "max": 2448.0
+          },
+          "size_height": {
+            "count": 199028,
+            "min": 2048.0,
+            "p10": 2048.0,
+            "median": 2048.0,
+            "p90": 2048.0,
+            "max": 2048.0
+          },
+          "gt_left": {
+            "count": 104754,
+            "min": 0.0,
+            "p10": 565.0,
+            "median": 1358.284161495,
+            "p90": 2033.531910943,
+            "max": 2444.44689379
+          },
+          "gt_top": {
+            "count": 104754,
+            "min": 0.0,
+            "p10": 505.8002515722,
+            "median": 1038.2,
+            "p90": 1223.0,
+            "max": 2044.6
+          },
+          "gt_right": {
+            "count": 104754,
+            "min": 3.0,
+            "p10": 582.2504201684001,
+            "median": 1370.0,
+            "p90": 2056.7134524139997,
+            "max": 2447.0
+          },
+          "gt_bottom": {
+            "count": 104754,
+            "min": 3.0,
+            "p10": 524.2194091796,
+            "median": 1048.8,
+            "p90": 1234.3427574339999,
+            "max": 2047.0
+          }
+        },
+        "rows_with_range": 54943,
+        "range_m": {
+          "count": 54943,
+          "min": 33.978772882548675,
+          "p10": 300.6962210177569,
+          "median": 1355.185625771042,
+          "p90": 3292.084885542561,
+          "max": 5892.780566451583
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 380
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1603
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 6831
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 8151
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 37978
+          }
+        ],
+        "rows_with_box": 104754,
+        "box_size_px": {
+          "count": 104754,
+          "min": 2.8442925306658253,
+          "p10": 6.0,
+          "median": 6.0,
+          "p90": 18.439879466261786,
+          "max": 545.5689274566035
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 54927
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 3063
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 42233
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 2716
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 1815
+          }
+        ],
+        "n_flights_in_sample": 148,
+        "rows_per_flight": {
+          "count": 148,
+          "min": 972.0,
+          "p10": 1198.0,
+          "median": 1199.0,
+          "p90": 1627.2,
+          "max": 3339.0
+        },
+        "object_ids": [
+          {
+            "value": "Helicopter1",
+            "count": 47727
+          },
+          {
+            "value": "Airplane2",
+            "count": 12206
+          },
+          {
+            "value": "Airborne1",
+            "count": 8317
+          },
+          {
+            "value": "Airplane1",
+            "count": 8078
+          },
+          {
+            "value": "Airplane3",
+            "count": 5989
+          },
+          {
+            "value": "Bird1",
+            "count": 5002
+          },
+          {
+            "value": "Bird2",
+            "count": 3056
+          },
+          {
+            "value": "Helicopter2",
+            "count": 2525
+          },
+          {
+            "value": "Airplane4",
+            "count": 1964
+          },
+          {
+            "value": "Bird3",
+            "count": 1653
+          },
+          {
+            "value": "Airplane5",
+            "count": 1260
+          },
+          {
+            "value": "Bird4",
+            "count": 1237
+          },
+          {
+            "value": "Airborne2",
+            "count": 1164
+          },
+          {
+            "value": "Helicopter3",
+            "count": 796
+          },
+          {
+            "value": "Flock1",
+            "count": 777
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 9.9
+    },
+    "image_check": {
+      "checked": [
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084826668011352063c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2662432,
+          "box_first_second_w_h": [
+            1703.2,
+            939.2,
+            6.0,
+            6.0
+          ],
+          "contrast": {
+            "as_x_y": 0.11111111111111427,
+            "as_y_x": 0.37037037037037024
+          }
+        },
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084828077423194463c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2641536,
+          "box_first_second_w_h": [
+            813.0,
+            66.361328125,
+            101.14624023399995,
+            52.455055236999996
+          ],
+          "contrast": {
+            "as_x_y": 33.220314543246786,
+            "as_y_x": 5.724203431372558
+          }
+        },
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084829246487225363c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2606696,
+          "box_first_second_w_h": [
+            1832.0,
+            909.2,
+            16.0,
+            16.0
+          ],
+          "contrast": {
+            "as_x_y": 0.42619243421052033,
+            "as_y_x": 1.0687362938596507
+          }
+        },
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084831305421431063c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2479156,
+          "box_first_second_w_h": [
+            2426.6,
+            506.2,
+            18.800000000000182,
+            9.199999999999989
+          ],
+          "contrast": {
+            "as_x_y": 0.6621773288439954,
+            "as_y_x": null
+          }
+        },
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084833114178885263c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2499984,
+          "box_first_second_w_h": [
+            1256.75646973,
+            906.0,
+            28.243530270000065,
+            8.809997558999953
+          ],
+          "contrast": {
+            "as_x_y": 2.726651901070497,
+            "as_y_x": 0.20007382798080542
+          }
+        },
+        {
+          "key": "part1/Images/63c5597a57b04b448723f1f1844a2b78/156084835242554744063c5597a57b04b448723f1f1844a2b78.png",
+          "format": "PNG",
+          "mode": "L",
+          "size_wh": [
+            2448,
+            2048
+          ],
+          "bytes": 2496762,
+          "box_first_second_w_h": [
+            767.4,
+            970.2,
+            17.800000000000068,
+            5.399999999999977
+          ],
+          "contrast": {
+            "as_x_y": 1.0277777777777857,
+            "as_y_x": 0.26666666666667993
+          }
+        }
+      ],
+      "box_order_votes": {
+        "as_x_y": 4,
+        "as_y_x": 2,
+        "undecided": 0
+      },
+      "ok": true,
+      "seconds": 3.4
+    }
+  }
+}

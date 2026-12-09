@@ -1,0 +1,458 @@
+{
+  "dataset": "melbourne",
+  "run_id": "20261209_melbourne_probe",
+  "steps": {
+    "footprints_2023_meta": {
+      "dataset_id": "2023-building-footprints",
+      "title": "2023 Building Footprints",
+      "license": "CC BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "attributions": null,
+      "records_count": 41701,
+      "modified": "2024-04-10T00:28:09+00:00",
+      "fields": [
+        {
+          "name": "geo_point_2d",
+          "type": "geo_point_2d",
+          "label": "Geo Point",
+          "description": null
+        },
+        {
+          "name": "geo_shape",
+          "type": "geo_shape",
+          "label": "Geo Shape",
+          "description": null
+        },
+        {
+          "name": "objectid",
+          "type": "text",
+          "label": "OBJECTID",
+          "description": null
+        },
+        {
+          "name": "structure_id",
+          "type": "text",
+          "label": "structure_id",
+          "description": "Unique ID for each building/structure"
+        },
+        {
+          "name": "footprint_type",
+          "type": "text",
+          "label": "footprint_type",
+          "description": "Structure, Bridge"
+        },
+        {
+          "name": "roof_type",
+          "type": "text",
+          "label": "roof_type",
+          "description": "‘Flat’, ‘Hip’, ‘Gable’, ‘Pyramid’, ‘Shed’ please see attachment for further information"
+        },
+        {
+          "name": "footprint_max_elevation",
+          "type": "double",
+          "label": "footprint_max_elevation",
+          "description": "The elevation (AHD) of the top of the building footprint component defined by the polygon. If the polygon is defining the top component of a building the elevation is typically measured to the roof or"
+        },
+        {
+          "name": "footprint_min_elevation",
+          "type": "double",
+          "label": "footprint_min_elevation",
+          "description": "The ‘Z min’ elevation (AHD) value of the base of each building footprint polygon component"
+        },
+        {
+          "name": "structure_max_elevation",
+          "type": "double",
+          "label": "structure_max_elevation",
+          "description": "The elevation (AHD) of the top of the building/structure. The elevation is typically measured to the roof or ridgeline. The elevation does not include objects such as chimneys, antennas and other non-"
+        },
+        {
+          "name": "structure_min_elevation",
+          "type": "double",
+          "label": "structure_min_elevation",
+          "description": "The ‘Z min’ elevation (AHD) value of the base of the building/structure"
+        },
+        {
+          "name": "footprint_extrusion",
+          "type": "double",
+          "label": "footprint_extrusion",
+          "description": "The height value of each building footprint polygon"
+        },
+        {
+          "name": "structure_extrusion",
+          "type": "double",
+          "label": "structure_extrusion",
+          "description": "The height value of each building/structure"
+        },
+        {
+          "name": "date_captured",
+          "type": "text",
+          "label": "date_captured",
+          "description": null
+        }
+      ],
+      "ok": true,
+      "seconds": 1.0
+    },
+    "footprints_2023_exports": {
+      "response": {
+        "links": [
+          {
+            "rel": "self",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports"
+          },
+          {
+            "rel": "csv",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/csv"
+          },
+          {
+            "rel": "json",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/json"
+          },
+          {
+            "rel": "fgb",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/fgb"
+          },
+          {
+            "rel": "geojson",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/geojson"
+          },
+          {
+            "rel": "gpx",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/gpx"
+          },
+          {
+            "rel": "jsonl",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/jsonl"
+          },
+          {
+            "rel": "kml",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/kml"
+          },
+          {
+            "rel": "ov2",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/ov2"
+          },
+          {
+            "rel": "parquet",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/parquet"
+          },
+          {
+            "rel": "rdfxml",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/rdfxml"
+          },
+          {
+            "rel": "jsonld",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/jsonld"
+          },
+          {
+            "rel": "turtle",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/turtle"
+          },
+          {
+            "rel": "n3",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/n3"
+          },
+          {
+            "rel": "shp",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/shp"
+          },
+          {
+            "rel": "xlsx",
+            "href": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/xlsx"
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 0.7
+    },
+    "footprints_2023_sample": {
+      "url": "https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/2023-building-footprints/exports/geojson?limit=500",
+      "n_features": 500,
+      "geometry_types": {
+        "Polygon": 500
+      },
+      "property_keys": {
+        "geo_point_2d": 500,
+        "objectid": 500,
+        "structure_id": 500,
+        "footprint_type": 500,
+        "roof_type": 500,
+        "footprint_max_elevation": 500,
+        "footprint_min_elevation": 500,
+        "structure_max_elevation": 500,
+        "structure_min_elevation": 500,
+        "footprint_extrusion": 500,
+        "structure_extrusion": 500,
+        "date_captured": 500
+      },
+      "numeric_properties": {
+        "footprint_extrusion": {
+          "count": 500,
+          "min": 0.5,
+          "p10": 2.5,
+          "median": 4.95,
+          "p90": 10.0,
+          "max": 95.0
+        },
+        "footprint_max_elevation": {
+          "count": 500,
+          "min": 0.5,
+          "p10": 9.0,
+          "median": 28.5,
+          "p90": 51.55000000000001,
+          "max": 166.0
+        },
+        "footprint_min_elevation": {
+          "count": 500,
+          "min": -4.5,
+          "p10": 3.0,
+          "median": 22.45,
+          "p90": 43.55000000000001,
+          "max": 158.5
+        },
+        "structure_extrusion": {
+          "count": 500,
+          "min": 0.5,
+          "p10": 3.0,
+          "median": 7.0,
+          "p90": 20.54000000000001,
+          "max": 154.5
+        },
+        "structure_max_elevation": {
+          "count": 500,
+          "min": 2.5,
+          "p10": 10.5,
+          "median": 30.5,
+          "p90": 56.55000000000001,
+          "max": 170.5
+        },
+        "structure_min_elevation": {
+          "count": 500,
+          "min": -4.5,
+          "p10": 2.5,
+          "median": 19.5,
+          "p90": 37.23000000000001,
+          "max": 58.0
+        }
+      },
+      "x_range": [
+        144.9057031315,
+        144.9909386024
+      ],
+      "y_range": [
+        -37.8473792026,
+        -37.7761626185
+      ],
+      "ok": true,
+      "seconds": 1.9
+    },
+    "search_development_activity": {
+      "dataset_ids": [
+        "2018-building-footprints",
+        "development-activity-model-sketchup-massing",
+        "development-activity-model-footprints"
+      ],
+      "datasets": {
+        "2018-building-footprints": {
+          "dataset_id": "2018-building-footprints",
+          "title": "2018 Building Footprints",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 37872,
+          "modified": "2026-09-03T12:57:58+00:00",
+          "field_names": [
+            "geo_point_2d",
+            "geo_shape",
+            "footprint_type",
+            "tier",
+            "structure_max_elevation",
+            "footprint_max_elevation",
+            "structure_min_elevation",
+            "property_id",
+            "structure_id",
+            "footprint_extrusion",
+            "footprint_min_elevation",
+            "structure_extrusion",
+            "roof_type"
+          ]
+        },
+        "development-activity-model-sketchup-massing": {
+          "dataset_id": "development-activity-model-sketchup-massing",
+          "title": "Development Activity Model Sketchup Massing",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 0,
+          "modified": "2024-04-08T01:00:00+00:00",
+          "field_names": []
+        },
+        "development-activity-model-footprints": {
+          "dataset_id": "development-activity-model-footprints",
+          "title": "Development Activity Model Footprints",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 1274,
+          "modified": "2022-11-09T00:00:00+00:00",
+          "field_names": [
+            "dev_key",
+            "status",
+            "permit_num",
+            "bldhgt_ahd",
+            "base_ahd",
+            "address",
+            "num_floors",
+            "land_use_1",
+            "land_use_2",
+            "land_use_3",
+            "shape_type",
+            "datadate",
+            "json_geometry",
+            "geo_point_2d"
+          ]
+        }
+      },
+      "ok": true,
+      "seconds": 3.9
+    },
+    "search_building_footprints": {
+      "dataset_ids": [
+        "2020-building-footprints",
+        "2023-building-footprints",
+        "building-outlines-20140",
+        "2018-building-footprints",
+        "development-activity-model-sketchup-massing",
+        "building-outlines-2015",
+        "development-activity-model-footprints"
+      ],
+      "datasets": {
+        "2020-building-footprints": {
+          "dataset_id": "2020-building-footprints",
+          "title": "2020 Building Footprints",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 37750,
+          "modified": "2026-09-03T12:59:18+00:00",
+          "field_names": [
+            "geo_point_2d",
+            "geo_shape",
+            "footprint_type",
+            "tier",
+            "structure_max_elevation",
+            "footprint_max_elevation",
+            "structure_min_elevation",
+            "property_id",
+            "structure_id",
+            "footprint_extrusion",
+            "footprint_min_elevation",
+            "structure_extrusion",
+            "roof_type"
+          ]
+        },
+        "2023-building-footprints": {
+          "dataset_id": "2023-building-footprints",
+          "title": "2023 Building Footprints",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 41701,
+          "modified": "2024-04-10T00:28:09+00:00",
+          "field_names": [
+            "geo_point_2d",
+            "geo_shape",
+            "objectid",
+            "structure_id",
+            "footprint_type",
+            "roof_type",
+            "footprint_max_elevation",
+            "footprint_min_elevation",
+            "structure_max_elevation",
+            "structure_min_elevation",
+            "footprint_extrusion",
+            "structure_extrusion",
+            "date_captured"
+          ]
+        },
+        "building-outlines-20140": {
+          "dataset_id": "building-outlines-20140",
+          "title": "Building outlines 2014",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 21982,
+          "modified": "2026-11-24T00:26:38+00:00",
+          "field_names": [
+            "build_year",
+            "geo_point_2d",
+            "geo_shape",
+            "fmtaddress",
+            "mccid_str",
+            "easting",
+            "height",
+            "northing",
+            "zmin",
+            "floors",
+            "mccid_int",
+            "zmax"
+          ]
+        },
+        "2018-building-footprints": {
+          "dataset_id": "2018-building-footprints",
+          "title": "2018 Building Footprints",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 37872,
+          "modified": "2026-09-03T12:57:58+00:00",
+          "field_names": [
+            "geo_point_2d",
+            "geo_shape",
+            "footprint_type",
+            "tier",
+            "structure_max_elevation",
+            "footprint_max_elevation",
+            "structure_min_elevation",
+            "property_id",
+            "structure_id",
+            "footprint_extrusion",
+            "footprint_min_elevation",
+            "structure_extrusion",
+            "roof_type"
+          ]
+        },
+        "development-activity-model-sketchup-massing": {
+          "dataset_id": "development-activity-model-sketchup-massing",
+          "title": "Development Activity Model Sketchup Massing",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 0,
+          "modified": "2024-04-08T01:00:00+00:00",
+          "field_names": []
+        },
+        "building-outlines-2015": {
+          "dataset_id": "building-outlines-2015",
+          "title": "Building outlines 2015",
+          "license": "CC BY",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "attributions": null,
+          "records_count": 20861,
+          "modified": "2026-09-03T12:58:08+00:00",
+          "field_names": [
+            "geo_point_2d",
+            "geo_shape",
+            "geom_type",
+            "ovlhgt_ahd",
+            "suburb",
+            "struct_id",
+            "base_ahd"
+          ]
+        }
+      },
+      "ok": true,
+      "seconds": 5.8
+    }
+  }
+}
