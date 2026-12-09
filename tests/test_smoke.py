@@ -8,9 +8,19 @@ import wingman
 
 SRC_DIR = Path(wingman.__file__).resolve().parents[1]
 
-# Every core module must stay torch-free. Phase 0a adds geometry, labels, proximity,
-# metrics, protocol, synth and runinfo here; later phases add datasets and sim.
-CORE_MODULES = ["wingman"]
+# Every core module must stay torch-free. Later phases add datasets and sim here.
+CORE_MODULES = [
+    "wingman",
+    "wingman.annotations",
+    "wingman.assignment",
+    "wingman.geometry",
+    "wingman.labels",
+    "wingman.metrics",
+    "wingman.protocol",
+    "wingman.proximity",
+    "wingman.runinfo",
+    "wingman.synth",
+]
 
 
 def test_package_has_version() -> None:

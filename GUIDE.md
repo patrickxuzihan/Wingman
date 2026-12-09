@@ -162,6 +162,7 @@ r = 0（两机重合）不是合法输入，函数直接报错；这种情况在
 - 两机在第 i 轴（i ∈ {x, y, z}）上的间距：g_i = max(0, |Δ_i| − (a_i^A + a_i^B))，Δ 是两机中心之差。
 - **碰撞**：g_x = g_y = g_z = 0（两个盒子接触或重叠）。
 - **干扰**：不是碰撞，且 g_x < τ_x、g_y < τ_y、g_z < τ_z 同时成立。
+- 两机机型不同时，阈值按较大的跨度算：τ_i = k_i · max(D_A, D_B)。
 - 感知得到的相对位置在 O 系下，先用观察者自己的航向转到 W 系，再做同样的判定。
 - 初始值：τ_x = τ_y = τ_z = 2D。第 0 阶段核对 Rizvi et al. 原文的阈值定义（是不是三个轴同时满足、取值多少），以原文为准，写进 `notes/protocol.md`。Q3 里对 τ_z 做敏感性分析。
 - **事件**：同一对飞机处于干扰或碰撞状态的一段最长连续时间算一个事件；这段时间里出现过碰撞，事件类型记为碰撞，否则记为干扰。仿真步长初始值 0.5 s。
@@ -269,7 +270,8 @@ r = 0（两机重合）不是合法输入，函数直接报错；这种情况在
 - `configs/protocol.yaml` 和 `src/wingman/protocol.py`（读取、校验、算哈希）；
 - `geometry.py`（C、O、W 之间的变换，针孔投影，派生角度）、`labels.py`（构型）、`proximity.py`（间距、干扰、碰撞、从时间序列提取事件）、`metrics.py`（第 5.7 节的全部指标和匹配）；
 - `synth.py`：合成测试图生成器。纯 numpy，针孔相机，已知内参；无人机画成 X 形机架加 4 个旋翼圆盘，按已知 3D 位置投影；背景加渐变和噪声；固定种子可复现；标注格式和数据适配器的输出一致；
-- `runinfo.py`：写 `results/<run_id>/` 的 `config.yaml` 和 `meta.json`。
+- `runinfo.py`：写 `results/<run_id>/` 的 `config.yaml` 和 `meta.json`；
+- `annotations.py`（真值和预测共用的标注格式）和 `assignment.py`（匈牙利算法，不依赖 SciPy）。
 
 验收：
 
@@ -379,6 +381,8 @@ wingman/
 ├── configs/            # protocol.yaml、数据划分、实验配置
 ├── src/wingman/
 │   ├── geometry.py  labels.py  proximity.py  metrics.py  protocol.py   # 核心，不 import torch
+│   ├── annotations.py  # 真值和预测共用的标注格式
+│   ├── assignment.py   # 匈牙利算法（一对一匹配）
 │   ├── synth.py        # 合成测试图
 │   ├── runinfo.py      # 写 results/<run_id>/ 的元数据
 │   ├── datasets/       # 数据适配器，不 import torch
