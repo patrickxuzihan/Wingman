@@ -1,0 +1,527 @@
+{
+  "dataset": "nps_videos",
+  "run_id": "20261209_nps_videos",
+  "steps": {
+    "nps_page": {
+      "status": 200,
+      "final_url": "https://charlesbouman.org/UAV_Dataset/",
+      "content_type": "text/html",
+      "content_length": null,
+      "accept_ranges": null,
+      "content_disposition": null,
+      "is_html": true,
+      "title": "UAV_Dataset home page",
+      "ok": true,
+      "seconds": 0.2
+    },
+    "nps_licence": {
+      "text": "BSD 3-Clause License\n\nCopyright (c) 2022, Charles A. Bouman\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its\n   contributors may be used to endorse or promote products derived from\n   this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+      "ok": true,
+      "seconds": 0.1
+    },
+    "nps_videos_zip": {
+      "info": {
+        "status": 200,
+        "final_url": "https://www.datadepot.rcac.purdue.edu/bouman/data/uav/Videos.zip",
+        "content_type": "application/zip",
+        "content_length": "2035637654",
+        "accept_ranges": "bytes",
+        "content_disposition": null,
+        "is_html": false
+      },
+      "inventory": {
+        "n_files": 53,
+        "total_bytes": 2044343516,
+        "unknown_sizes": 0,
+        "by_extension": {
+          ".mov": {
+            "count": 53,
+            "bytes": 2044343516
+          }
+        },
+        "by_top_level": {
+          "Videos": {
+            "count": 50,
+            "bytes": 2044342949
+          },
+          "__MACOSX": {
+            "count": 3,
+            "bytes": 567
+          }
+        },
+        "largest": [
+          {
+            "path": "Videos/Clip_25.mov",
+            "bytes": 97320133
+          },
+          {
+            "path": "Videos/Clip_24.mov",
+            "bytes": 91348313
+          },
+          {
+            "path": "Videos/Clip_8.mov",
+            "bytes": 89285517
+          },
+          {
+            "path": "Videos/Clip_5.mov",
+            "bytes": 74978310
+          },
+          {
+            "path": "Videos/Clip_6.mov",
+            "bytes": 73698598
+          },
+          {
+            "path": "Videos/Clip_7.mov",
+            "bytes": 73385771
+          },
+          {
+            "path": "Videos/Clip_49.mov",
+            "bytes": 65483166
+          },
+          {
+            "path": "Videos/Clip_9.mov",
+            "bytes": 65424520
+          },
+          {
+            "path": "Videos/Clip_10.mov",
+            "bytes": 63544065
+          },
+          {
+            "path": "Videos/Clip_42.mov",
+            "bytes": 60986895
+          },
+          {
+            "path": "Videos/Clip_30.mov",
+            "bytes": 60403288
+          },
+          {
+            "path": "Videos/Clip_31.mov",
+            "bytes": 59478997
+          },
+          {
+            "path": "Videos/Clip_29.mov",
+            "bytes": 56897783
+          },
+          {
+            "path": "Videos/Clip_50.mov",
+            "bytes": 55833452
+          },
+          {
+            "path": "Videos/Clip_16.mov",
+            "bytes": 54863144
+          },
+          {
+            "path": "Videos/Clip_2.mov",
+            "bytes": 51758697
+          },
+          {
+            "path": "Videos/Clip_41.mov",
+            "bytes": 50101163
+          },
+          {
+            "path": "Videos/Clip_4.mov",
+            "bytes": 49348625
+          },
+          {
+            "path": "Videos/Clip_3.mov",
+            "bytes": 48609835
+          },
+          {
+            "path": "Videos/Clip_36.mov",
+            "bytes": 47261634
+          },
+          {
+            "path": "Videos/Clip_12.mov",
+            "bytes": 44710466
+          },
+          {
+            "path": "Videos/Clip_11.mov",
+            "bytes": 44486013
+          },
+          {
+            "path": "Videos/Clip_22.mov",
+            "bytes": 36688113
+          },
+          {
+            "path": "Videos/Clip_13.mov",
+            "bytes": 35848379
+          },
+          {
+            "path": "Videos/Clip_38.mov",
+            "bytes": 34498322
+          },
+          {
+            "path": "Videos/Clip_21.mov",
+            "bytes": 34460459
+          },
+          {
+            "path": "Videos/Clip_15.mov",
+            "bytes": 32675612
+          },
+          {
+            "path": "Videos/Clip_14.mov",
+            "bytes": 32563808
+          },
+          {
+            "path": "Videos/Clip_20.mov",
+            "bytes": 32345786
+          },
+          {
+            "path": "Videos/Clip_28.mov",
+            "bytes": 31835426
+          },
+          {
+            "path": "Videos/Clip_48.mov",
+            "bytes": 31443917
+          },
+          {
+            "path": "Videos/Clip_26.mov",
+            "bytes": 30041190
+          },
+          {
+            "path": "Videos/Clip_37.mov",
+            "bytes": 29642499
+          },
+          {
+            "path": "Videos/Clip_40.mov",
+            "bytes": 28646703
+          },
+          {
+            "path": "Videos/Clip_47.mov",
+            "bytes": 28040813
+          },
+          {
+            "path": "Videos/Clip_19.mov",
+            "bytes": 27047599
+          },
+          {
+            "path": "Videos/Clip_33.mov",
+            "bytes": 25022484
+          },
+          {
+            "path": "Videos/Clip_27.mov",
+            "bytes": 21243503
+          },
+          {
+            "path": "Videos/Clip_46.mov",
+            "bytes": 20542620
+          },
+          {
+            "path": "Videos/Clip_45.mov",
+            "bytes": 18295175
+          },
+          {
+            "path": "Videos/Clip_39.mov",
+            "bytes": 18163423
+          },
+          {
+            "path": "Videos/Clip_35.mov",
+            "bytes": 18122444
+          },
+          {
+            "path": "Videos/Clip_44.mov",
+            "bytes": 15689797
+          },
+          {
+            "path": "Videos/Clip_32.mov",
+            "bytes": 15479155
+          },
+          {
+            "path": "Videos/Clip_34.mov",
+            "bytes": 14075803
+          },
+          {
+            "path": "Videos/Clip_43.mov",
+            "bytes": 13542872
+          },
+          {
+            "path": "Videos/Clip_17.mov",
+            "bytes": 12583995
+          },
+          {
+            "path": "Videos/Clip_23.mov",
+            "bytes": 10238810
+          },
+          {
+            "path": "Videos/Clip_1.mov",
+            "bytes": 8517046
+          },
+          {
+            "path": "Videos/Clip_18.mov",
+            "bytes": 7838811
+          },
+          {
+            "path": "__MACOSX/Videos/._Clip_1.mov",
+            "bytes": 189
+          },
+          {
+            "path": "__MACOSX/Videos/._Clip_2.mov",
+            "bytes": 189
+          },
+          {
+            "path": "__MACOSX/Videos/._Clip_30.mov",
+            "bytes": 189
+          }
+        ],
+        "sample": [
+          "Videos/Clip_1.mov",
+          "__MACOSX/Videos/._Clip_1.mov",
+          "Videos/Clip_10.mov",
+          "Videos/Clip_11.mov",
+          "Videos/Clip_12.mov",
+          "Videos/Clip_13.mov",
+          "Videos/Clip_14.mov",
+          "Videos/Clip_15.mov",
+          "Videos/Clip_16.mov",
+          "Videos/Clip_17.mov",
+          "Videos/Clip_18.mov",
+          "Videos/Clip_19.mov",
+          "Videos/Clip_2.mov",
+          "__MACOSX/Videos/._Clip_2.mov",
+          "Videos/Clip_20.mov",
+          "Videos/Clip_21.mov",
+          "Videos/Clip_22.mov",
+          "Videos/Clip_23.mov",
+          "Videos/Clip_24.mov",
+          "Videos/Clip_25.mov",
+          "Videos/Clip_26.mov",
+          "Videos/Clip_27.mov",
+          "Videos/Clip_28.mov",
+          "Videos/Clip_29.mov",
+          "Videos/Clip_3.mov",
+          "Videos/Clip_30.mov",
+          "__MACOSX/Videos/._Clip_30.mov",
+          "Videos/Clip_31.mov",
+          "Videos/Clip_32.mov",
+          "Videos/Clip_33.mov",
+          "Videos/Clip_34.mov",
+          "Videos/Clip_35.mov",
+          "Videos/Clip_36.mov",
+          "Videos/Clip_37.mov",
+          "Videos/Clip_38.mov",
+          "Videos/Clip_39.mov",
+          "Videos/Clip_4.mov",
+          "Videos/Clip_40.mov",
+          "Videos/Clip_41.mov",
+          "Videos/Clip_42.mov",
+          "Videos/Clip_43.mov",
+          "Videos/Clip_44.mov",
+          "Videos/Clip_45.mov",
+          "Videos/Clip_46.mov",
+          "Videos/Clip_47.mov",
+          "Videos/Clip_48.mov",
+          "Videos/Clip_49.mov",
+          "Videos/Clip_5.mov",
+          "Videos/Clip_50.mov",
+          "Videos/Clip_6.mov",
+          "Videos/Clip_7.mov",
+          "Videos/Clip_8.mov",
+          "Videos/Clip_9.mov"
+        ]
+      },
+      "bytes_fetched": 351638,
+      "ok": true,
+      "seconds": 1.6
+    },
+    "nps_annotations_v1": {
+      "inventory": {
+        "n_files": 53,
+        "total_bytes": 3686452,
+        "unknown_sizes": 0,
+        "by_extension": {
+          ".txt": {
+            "count": 51,
+            "bytes": 3680184
+          },
+          "(none)": {
+            "count": 1,
+            "bytes": 6148
+          },
+          ".ds_store": {
+            "count": 1,
+            "bytes": 120
+          }
+        },
+        "by_top_level": {
+          "Video_Annotation-v1": {
+            "count": 51,
+            "bytes": 3686161
+          },
+          "__MACOSX": {
+            "count": 2,
+            "bytes": 291
+          }
+        },
+        "largest": [
+          {
+            "path": "Video_Annotation-v1/Clip_50_gt.txt",
+            "bytes": 166345
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_8_gt.txt",
+            "bytes": 132990
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_31_gt.txt",
+            "bytes": 121325
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_28_gt.txt",
+            "bytes": 115587
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_38_gt.txt",
+            "bytes": 108846
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_30_gt.txt",
+            "bytes": 98275
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_49_gt.txt",
+            "bytes": 97585
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_42_gt.txt",
+            "bytes": 96793
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_9_gt.txt",
+            "bytes": 95555
+          },
+          {
+            "path": "Video_Annotation-v1/Clip_10_gt.txt",
+            "bytes": 95339
+          }
+        ],
+        "sample": [
+          "Video_Annotation-v1/Clip_20_gt.txt",
+          "Video_Annotation-v1/Clip_43_gt.txt",
+          "Video_Annotation-v1/Clip_32_gt.txt",
+          "Video_Annotation-v1/Clip_16_gt.txt",
+          "Video_Annotation-v1/Clip_8_gt.txt",
+          "Video_Annotation-v1/Clip_4_gt.txt",
+          "Video_Annotation-v1/.DS_Store",
+          "__MACOSX/Video_Annotation-v1/._.DS_Store",
+          "Video_Annotation-v1/Clip_6_gt.txt",
+          "Video_Annotation-v1/Clip_30_gt.txt"
+        ]
+      },
+      "first_file": "Video_Annotation-v1/Clip_20_gt.txt",
+      "first_file_head": "time_layer: 1 detections: (847, 851, 856, 861), (754, 1135, 763, 1143), (457, 1151, 464, 1161), \ntime_layer: 2 detections: (854, 834, 864, 844), (763, 1126, 772, 1134), (465, 1150, 472, 1160), \ntime_layer: 3 detections: (862, 818, 872, 828), (773, 1117, 782, 1125), (473, 1149, 480, 1159), \ntime_layer: 4 detections: (870, 801, 880, 811), (782, 1108, 791, 1116), (481, 1148, 488, 1158), \ntime_layer: 5 detections: (878, 785, 888, 795), (792, 1100, 801, 1108), (490, 1148, 497, 1158), \ntime_layer: 6 detections: (880, 772, 890, 782), (795, 1094, 804, 1102), (491, 1147, 498, 1157), \ntime_layer: 7 detections: (882, 759, 892, 769), (798, 1089, 807, 1097), (492, 1146, 499, 1156), \ntime_layer: 8 detections: (884, 747, 894, 757), (802, 1084, 811, 1092), (493, 1146, 500, 1156), \ntime_layer: 9 detections: (888, 750, 898, 759), (801, 1088, 810, 1096), (489, 1148, 496, 1158), \ntime_layer: 10 detections: (893, 753, 903, 762), (800, 1092, 809, 1100), (486, 1151, 493, 1161), \ntime_layer: 11 detections: (897, 756, 907, 765), (799, 1096, 808, 1104), (482, 1153, 489, 1163), \ntime_layer: 12 detections: (902, 759, 912, 768), (798, 1101, 807, 1109), (479, 1156, 486, 1166), \ntime_layer: 13 detections: (902, 754, 912, 763), (797, 1098, 806, 1106), (477, 1154, 484, 1164), \ntime_layer: 14 detections: (902, 749, 912, 758), (796, 1096, 805, 1104), (476, 1152, 483, 1162), \ntime_layer: 15 detections: (903, 744, 912, 753), (795, 1094, 804, 1102), (474, 1150, 481, 1160), \ntime_layer: 16 detections: (903, 739, 9",
+      "bytes_fetched": 760873,
+      "ok": true,
+      "seconds": 0.2
+    },
+    "nps_annotations_v2": {
+      "inventory": {
+        "n_files": 108,
+        "total_bytes": 3338828,
+        "unknown_sizes": 0,
+        "by_extension": {
+          ".txt": {
+            "count": 100,
+            "bytes": 3288855
+          },
+          ".json": {
+            "count": 2,
+            "bytes": 37125
+          },
+          "(none)": {
+            "count": 3,
+            "bytes": 6611
+          },
+          ".py": {
+            "count": 2,
+            "bytes": 6027
+          },
+          ".ds_store": {
+            "count": 1,
+            "bytes": 210
+          }
+        },
+        "by_top_level": {
+          "Video_Annotation-v2": {
+            "count": 53,
+            "bytes": 3324831
+          },
+          "__MACOSX": {
+            "count": 55,
+            "bytes": 13997
+          }
+        },
+        "largest": [
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_50_refined.txt",
+            "bytes": 224752
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_8_refined.txt",
+            "bytes": 158356
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_31_refined.txt",
+            "bytes": 137581
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_28_refined.txt",
+            "bytes": 135204
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_38_refined.txt",
+            "bytes": 115918
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_42_refined.txt",
+            "bytes": 95026
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_30_refined.txt",
+            "bytes": 90261
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_49_refined.txt",
+            "bytes": 86549
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_33_refined.txt",
+            "bytes": 83466
+          },
+          {
+            "path": "Video_Annotation-v2/refined_gt/Clip_10_refined.txt",
+            "bytes": 83322
+          }
+        ],
+        "sample": [
+          "__MACOSX/._Video_Annotation-v2",
+          "Video_Annotation-v2/.DS_Store",
+          "__MACOSX/Video_Annotation-v2/._.DS_Store",
+          "Video_Annotation-v2/render_gt_video.py",
+          "__MACOSX/Video_Annotation-v2/._render_gt_video.py",
+          "__MACOSX/Video_Annotation-v2/._refined_gt",
+          "Video_Annotation-v2/refined_gt/Clip_10_refined.txt",
+          "__MACOSX/Video_Annotation-v2/refined_gt/._Clip_10_refined.txt",
+          "Video_Annotation-v2/refined_gt/Clip_22_refined.txt",
+          "__MACOSX/Video_Annotation-v2/refined_gt/._Clip_22_refined.txt"
+        ]
+      },
+      "first_file": "Video_Annotation-v2/refined_gt/Clip_10_refined.txt",
+      "first_file_head": "1,1,934.81,847.52,24.89,17.83,1.0,-1,-1,-1\n2,1,995.22,837.93,22.26,17.97,1.0,-1,-1,-1\n3,1,1055.33,827.86,20.42,18.09,1.0,-1,-1,-1\n4,1,1115.14,817.31,19.37,18.19,1.0,-1,-1,-1\n5,1,1174.65,806.27,19.12,18.27,1.0,-1,-1,-1\n6,1,1233.86,794.75,19.65,18.32,1.0,-1,-1,-1\n7,1,1294.02,779.96,19.24,16.64,1.0,-1,-1,-1\n8,1,1354.31,769.99,24.34,18.80,1.0,-1,-1,-1\n9,1,1414.03,761.67,28.20,20.52,1.0,-1,-1,-1\n10,1,1474.74,752.81,28.20,20.57,1.0,-1,-1,-1\n11,1,1531.68,738.36,32.74,22.84,1.0,-1,-1,-1\n12,1,1588.20,720.93,35.23,24.26,1.0,-1,-1,-1\n13,1,1654.87,706.01,35.88,24.94,1.0,-1,-1,-1\n14,1,1719.75,690.98,34.63,24.98,1.0,-1,-1,-1\n15,1,1778.40,678.31,31.20,24.15,1.0,-1,-1,-1\n16,1,1827.48,672.12,25.87,22.48,1.0,-1,-1,-1\n17,1,1857.69,664.91,23.43,20.02,1.0,-1,-1,-1\n18,1,1876.37,667.61,24.43,21.08,1.0,-1,-1,-1\n19,1,1881.12,672.77,22.14,20.10,1.0,-1,-1,-1\n20,1,1874.71,681.44,19.11,18.76,1.0,-1,-1,-1\n21,1,1856.17,685.09,21.82,20.06,1.0,-1,-1,-1\n22,1,1837.69,692.16,21.72,20.08,1.0,-1,-1,-1\n23,1,1825.42,698.23,21.47,20.00,1.0,-1,-1,-1\n24,1,1812.76,703.46,21.00,20.00,1.0,-1,-1,-1\n25,1,1800.21,707.95,20.53,20.00,1.0,-1,-1,-1\n26,1,1788.06,711.86,20.28,20.00,1.0,-1,-1,-1\n27,1,1776.64,715.60,20.18,20.00,1.0,-1,-1,-1\n28,1,1765.98,718.90,20.33,20.00,1.0,-1,-1,-1\n29,1,1756.40,721.64,20.50,20.00,1.0,-1,-1,-1\n30,1,1747.98,724.00,20.78,20.00,1.0,-1,-1,-1\n31,1,1740.56,726.19,20.86,20.00,1.0,-1,-1,-1\n32,1,1734.07,728.14,20.83,20.00,1.0,-1,-1,-1\n33,1,1728.31,729.98,20.68,20.00,1.0,-1,-1,-1\n34,1,1722.85,731.43,20.41,",
+      "bytes_fetched": 955489,
+      "ok": true,
+      "seconds": 0.2
+    },
+    "fl_page": {
+      "status": 200,
+      "final_url": "https://www.epfl.ch/labs/cvlab/research/uav/research-unmanned-detection/",
+      "content_type": "text/html; charset=UTF-8",
+      "content_length": null,
+      "accept_ranges": null,
+      "content_disposition": null,
+      "is_html": true,
+      "title": "Flying Object Detection from a Single Moving Camera &#8210; CVLAB &#8208; EPFL",
+      "ok": true,
+      "seconds": 1.2
+    }
+  }
+}

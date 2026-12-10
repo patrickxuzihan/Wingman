@@ -1,0 +1,2148 @@
+{
+  "dataset": "aot_ranges",
+  "run_id": "20261209_aot_ranges",
+  "steps": {
+    "list_parts": {
+      "parts": [
+        "part1/",
+        "part2/",
+        "part3/"
+      ],
+      "ok": true,
+      "seconds": 0.4
+    },
+    "part1/imagesets": {
+      "objects": [
+        {
+          "key": "part1/ImageSets/groundtruth.csv",
+          "bytes": 311792105
+        },
+        {
+          "key": "part1/ImageSets/groundtruth.json",
+          "bytes": 455074222
+        },
+        {
+          "key": "part1/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.csv",
+          "bytes": 120613
+        },
+        {
+          "key": "part1/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.json",
+          "bytes": 10215027
+        }
+      ],
+      "ok": true,
+      "seconds": 0.3
+    },
+    "part1/encounters": {
+      "bytes": 120613,
+      "analysis": {
+        "columns": [
+          "",
+          "encounter_id",
+          "flight_id",
+          "framemin",
+          "framemax",
+          "framecount",
+          "enc_len_with_gaps",
+          "is_above_horizon",
+          "min_enc_range",
+          "max_enc_range",
+          "median_enc_range",
+          "mean_enc_range"
+        ],
+        "n_rows": 879,
+        "example_rows": [
+          {
+            "": "0",
+            "encounter_id": "0.0",
+            "flight_id": "0001ba865c8e410e88609541b8f55ffc",
+            "framemin": "229",
+            "framemax": "325",
+            "framecount": "97",
+            "enc_len_with_gaps": "97",
+            "is_above_horizon": "-1.0",
+            "min_enc_range": "188.55321819152317",
+            "max_enc_range": "698.0991541036833",
+            "median_enc_range": "437.85025448264014",
+            "mean_enc_range": "439.4182395796072"
+          },
+          {
+            "": "1",
+            "encounter_id": "1.0",
+            "flight_id": "0011f3f114a741b5b02326c9e96e597a",
+            "framemin": "682",
+            "framemax": "763",
+            "framecount": "82",
+            "enc_len_with_gaps": "82",
+            "is_above_horizon": "1.0",
+            "min_enc_range": "112.95762241852671",
+            "max_enc_range": "694.7622304269438",
+            "median_enc_range": "402.21864775267437",
+            "mean_enc_range": "402.6511209433046"
+          },
+          {
+            "": "2",
+            "encounter_id": "4.0",
+            "flight_id": "0036dcc16c474b1abaf14d1735a7e1cf",
+            "framemin": "85",
+            "framemax": "159",
+            "framecount": "75",
+            "enc_len_with_gaps": "75",
+            "is_above_horizon": "-1.0",
+            "min_enc_range": "245.1098742599941",
+            "max_enc_range": "574.7595262378306",
+            "median_enc_range": "411.5990101295266",
+            "mean_enc_range": "410.89666339213784"
+          }
+        ],
+        "numeric_columns": {
+          "": {
+            "count": 879,
+            "min": 0.0,
+            "p10": 87.80000000000001,
+            "median": 439.0,
+            "p90": 790.2,
+            "max": 878.0
+          },
+          "encounter_id": {
+            "count": 879,
+            "min": 0.0,
+            "p10": 116.20000000000005,
+            "median": 540.0,
+            "p90": 979.2,
+            "max": 1084.0
+          },
+          "framemin": {
+            "count": 879,
+            "min": 2.0,
+            "p10": 15.000000000000057,
+            "median": 496.0,
+            "p90": 988.8000000000002,
+            "max": 1156.0
+          },
+          "framemax": {
+            "count": 879,
+            "min": 33.0,
+            "p10": 167.40000000000003,
+            "median": 661.0,
+            "p90": 1154.4,
+            "max": 1202.0
+          },
+          "framecount": {
+            "count": 879,
+            "min": 31.0,
+            "p10": 67.80000000000001,
+            "median": 105.0,
+            "p90": 195.4000000000001,
+            "max": 1199.0
+          },
+          "enc_len_with_gaps": {
+            "count": 879,
+            "min": 31.0,
+            "p10": 68.0,
+            "median": 105.0,
+            "p90": 195.4000000000001,
+            "max": 1199.0
+          },
+          "is_above_horizon": {
+            "count": 879,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "min_enc_range": {
+            "count": 879,
+            "min": 0.0036134523382917844,
+            "p10": 56.35678946126522,
+            "median": 123.14332260857552,
+            "p90": 248.38334884487284,
+            "max": 326.91079159492983
+          },
+          "max_enc_range": {
+            "count": 879,
+            "min": 52.66126181306371,
+            "p10": 459.17423227761736,
+            "median": 696.7642249435714,
+            "p90": 699.3709728794526,
+            "max": 699.9902921824499
+          },
+          "median_enc_range": {
+            "count": 879,
+            "min": 0.12181599819832599,
+            "p10": 313.4679915760691,
+            "median": 394.09982029384173,
+            "p90": 455.81532982532013,
+            "max": 510.49502351787294
+          },
+          "mean_enc_range": {
+            "count": 879,
+            "min": 5.239445592775534,
+            "p10": 317.56091099803865,
+            "median": 395.769153117023,
+            "p90": 456.8150802257887,
+            "max": 510.1657672119682
+          }
+        },
+        "rows_with_range": 0,
+        "range_m": {
+          "count": 0
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 0
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 0
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 0
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 0
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 0
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 0
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 0
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 0
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 0
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 0
+          }
+        ],
+        "range_size_table": [],
+        "range_size_table_fine": [],
+        "rows_with_box": 0,
+        "placeholder_boxes": 0,
+        "box_size_px": {
+          "count": 0
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 0
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 0
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 0
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 0
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 0
+          }
+        ],
+        "n_flights_in_sample": 859,
+        "rows_per_flight": {
+          "count": 859,
+          "min": 1.0,
+          "p10": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "max": 3.0
+        },
+        "object_ids": []
+      },
+      "ok": true,
+      "seconds": 0.6
+    },
+    "part1/groundtruth_sample": {
+      "bytes_read": 33554432,
+      "analysis": {
+        "columns": [
+          "",
+          "time",
+          "flight_id",
+          "img_name",
+          "frame",
+          "id",
+          "range_distance_m",
+          "is_above_horizon",
+          "size_width",
+          "size_height",
+          "gt_left",
+          "gt_top",
+          "gt_right",
+          "gt_bottom"
+        ],
+        "n_rows": 199028,
+        "numeric_columns": {
+          "": {
+            "count": 199028,
+            "min": 0.0,
+            "p10": 19902.7,
+            "median": 99513.5,
+            "p90": 179124.30000000002,
+            "max": 199027.0
+          },
+          "time": {
+            "count": 199028,
+            "min": 1.5306102452660718e+18,
+            "p10": 1.5405613010191e+18,
+            "median": 1.556785295452305e+18,
+            "p90": 1.5665463381713597e+18,
+            "max": 1.5730492965423122e+18
+          },
+          "frame": {
+            "count": 199028,
+            "min": 2.0,
+            "p10": 119.0,
+            "median": 607.0,
+            "p90": 1073.0,
+            "max": 1202.0
+          },
+          "range_distance_m": {
+            "count": 54943,
+            "min": 33.978772882548675,
+            "p10": 300.6962210177569,
+            "median": 1355.185625771042,
+            "p90": 3292.084885542561,
+            "max": 5892.780566451583
+          },
+          "is_above_horizon": {
+            "count": 104754,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "size_width": {
+            "count": 199028,
+            "min": 2448.0,
+            "p10": 2448.0,
+            "median": 2448.0,
+            "p90": 2448.0,
+            "max": 2448.0
+          },
+          "size_height": {
+            "count": 199028,
+            "min": 2048.0,
+            "p10": 2048.0,
+            "median": 2048.0,
+            "p90": 2048.0,
+            "max": 2048.0
+          },
+          "gt_left": {
+            "count": 104754,
+            "min": 0.0,
+            "p10": 565.0,
+            "median": 1358.284161495,
+            "p90": 2033.531910943,
+            "max": 2444.44689379
+          },
+          "gt_top": {
+            "count": 104754,
+            "min": 0.0,
+            "p10": 505.8002515722,
+            "median": 1038.2,
+            "p90": 1223.0,
+            "max": 2044.6
+          },
+          "gt_right": {
+            "count": 104754,
+            "min": 3.0,
+            "p10": 582.2504201684001,
+            "median": 1370.0,
+            "p90": 2056.7134524139997,
+            "max": 2447.0
+          },
+          "gt_bottom": {
+            "count": 104754,
+            "min": 3.0,
+            "p10": 524.2194091796,
+            "median": 1048.8,
+            "p90": 1234.3427574339999,
+            "max": 2047.0
+          }
+        },
+        "rows_with_range": 54943,
+        "range_m": {
+          "count": 54943,
+          "min": 33.978772882548675,
+          "p10": 300.6962210177569,
+          "median": 1355.185625771042,
+          "p90": 3292.084885542561,
+          "max": 5892.780566451583
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 380
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1603
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 6831
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 8151
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 37978
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 26
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 354
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1603
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 3474
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 3357
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 2307
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 4053
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 1791
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 4066
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 11133
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 5976
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 10793
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 6010
+          }
+        ],
+        "range_size_table": [
+          {
+            "bin": "[0, 100)",
+            "count": 380,
+            "median_size_px": 124.30409268644115,
+            "placeholder_share": 0.002631578947368421
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1603,
+            "median_size_px": 55.07050027010836,
+            "placeholder_share": 0.0031191515907673115
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 6831,
+            "median_size_px": 24.86274786009556,
+            "placeholder_share": 0.05767823159127507
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 8151,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.7150042939516623
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 37978,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9796724419400705
+          }
+        ],
+        "range_size_table_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 26,
+            "median_size_px": 152.33691892524348,
+            "placeholder_share": 0.0
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 354,
+            "median_size_px": 123.73768735150273,
+            "placeholder_share": 0.002824858757062147
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1603,
+            "median_size_px": 55.07050027010836,
+            "placeholder_share": 0.0031191515907673115
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 3474,
+            "median_size_px": 29.698852812212365,
+            "placeholder_share": 0.019861830742659757
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 3357,
+            "median_size_px": 22.696759583099247,
+            "placeholder_share": 0.09681263032469467
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 2307,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.4846120502817512
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 4053,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.763631877621515
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 1791,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9017308766052484
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 4066,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9205607476635514
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 11133,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9688314021377885
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 5976,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9924698795180723
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 10793,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9963865468359122
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 6010,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9970049916805325
+          }
+        ],
+        "rows_with_box": 104754,
+        "placeholder_boxes": 89009,
+        "box_size_px": {
+          "count": 104754,
+          "min": 2.8442925306658253,
+          "p10": 6.0,
+          "median": 6.0,
+          "p90": 18.439879466261786,
+          "max": 545.5689274566035
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 54927
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 3063
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 42233
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 2716
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 1815
+          }
+        ],
+        "n_flights_in_sample": 148,
+        "rows_per_flight": {
+          "count": 148,
+          "min": 972.0,
+          "p10": 1198.0,
+          "median": 1199.0,
+          "p90": 1627.2,
+          "max": 3339.0
+        },
+        "object_ids": [
+          {
+            "value": "Helicopter1",
+            "count": 47727
+          },
+          {
+            "value": "Airplane2",
+            "count": 12206
+          },
+          {
+            "value": "Airborne1",
+            "count": 8317
+          },
+          {
+            "value": "Airplane1",
+            "count": 8078
+          },
+          {
+            "value": "Airplane3",
+            "count": 5989
+          },
+          {
+            "value": "Bird1",
+            "count": 5002
+          },
+          {
+            "value": "Bird2",
+            "count": 3056
+          },
+          {
+            "value": "Helicopter2",
+            "count": 2525
+          },
+          {
+            "value": "Airplane4",
+            "count": 1964
+          },
+          {
+            "value": "Bird3",
+            "count": 1653
+          },
+          {
+            "value": "Airplane5",
+            "count": 1260
+          },
+          {
+            "value": "Bird4",
+            "count": 1237
+          },
+          {
+            "value": "Airborne2",
+            "count": 1164
+          },
+          {
+            "value": "Helicopter3",
+            "count": 796
+          },
+          {
+            "value": "Flock1",
+            "count": 777
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 8.2
+    },
+    "part2/imagesets": {
+      "objects": [
+        {
+          "key": "part2/ImageSets/groundtruth.csv",
+          "bytes": 315146687
+        },
+        {
+          "key": "part2/ImageSets/groundtruth.json",
+          "bytes": 461534615
+        },
+        {
+          "key": "part2/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.csv",
+          "bytes": 117627
+        },
+        {
+          "key": "part2/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.json",
+          "bytes": 10106949
+        }
+      ],
+      "ok": true,
+      "seconds": 0.3
+    },
+    "part2/encounters": {
+      "bytes": 117627,
+      "analysis": {
+        "columns": [
+          "",
+          "encounter_id",
+          "flight_id",
+          "framemin",
+          "framemax",
+          "framecount",
+          "enc_len_with_gaps",
+          "is_above_horizon",
+          "min_enc_range",
+          "max_enc_range",
+          "median_enc_range",
+          "mean_enc_range"
+        ],
+        "n_rows": 857,
+        "example_rows": [
+          {
+            "": "0",
+            "encounter_id": "0.0",
+            "flight_id": "84540d039e0e45f991efdacc0f53da60",
+            "framemin": "697",
+            "framemax": "824",
+            "framecount": "128",
+            "enc_len_with_gaps": "128",
+            "is_above_horizon": "1.0",
+            "min_enc_range": "56.35269578365262",
+            "max_enc_range": "696.1375791401839",
+            "median_enc_range": "374.65507942898495",
+            "mean_enc_range": "374.1560150679973"
+          },
+          {
+            "": "1",
+            "encounter_id": "1.0",
+            "flight_id": "8493cf9487684debb10b353bb1c8e4b1",
+            "framemin": "253",
+            "framemax": "375",
+            "framecount": "123",
+            "enc_len_with_gaps": "123",
+            "is_above_horizon": "-1.0",
+            "min_enc_range": "65.89103351373635",
+            "max_enc_range": "696.1976587665469",
+            "median_enc_range": "369.80526363006436",
+            "mean_enc_range": "372.088368531126"
+          },
+          {
+            "": "2",
+            "encounter_id": "2.0",
+            "flight_id": "84c0f5ce0847463f9b5896bf353d8661",
+            "framemin": "862",
+            "framemax": "965",
+            "framecount": "104",
+            "enc_len_with_gaps": "104",
+            "is_above_horizon": "-1.0",
+            "min_enc_range": "136.85704609244377",
+            "max_enc_range": "699.731787073084",
+            "median_enc_range": "409.4110946502086",
+            "mean_enc_range": "411.95932342669073"
+          }
+        ],
+        "numeric_columns": {
+          "": {
+            "count": 857,
+            "min": 0.0,
+            "p10": 85.60000000000001,
+            "median": 428.0,
+            "p90": 770.4,
+            "max": 856.0
+          },
+          "encounter_id": {
+            "count": 857,
+            "min": 0.0,
+            "p10": 100.20000000000002,
+            "median": 550.0,
+            "p90": 996.4,
+            "max": 1103.0
+          },
+          "framemin": {
+            "count": 857,
+            "min": 2.0,
+            "p10": 5.6000000000000085,
+            "median": 544.0,
+            "p90": 1011.0,
+            "max": 1166.0
+          },
+          "framemax": {
+            "count": 857,
+            "min": 32.0,
+            "p10": 158.60000000000002,
+            "median": 717.0,
+            "p90": 1174.0,
+            "max": 1202.0
+          },
+          "framecount": {
+            "count": 857,
+            "min": 30.0,
+            "p10": 66.60000000000001,
+            "median": 102.0,
+            "p90": 207.19999999999993,
+            "max": 1199.0
+          },
+          "enc_len_with_gaps": {
+            "count": 857,
+            "min": 30.0,
+            "p10": 66.60000000000001,
+            "median": 102.0,
+            "p90": 207.19999999999993,
+            "max": 1199.0
+          },
+          "is_above_horizon": {
+            "count": 857,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "min_enc_range": {
+            "count": 857,
+            "min": 25.047192232022347,
+            "p10": 58.73659490374257,
+            "median": 128.71466356330984,
+            "p90": 241.28545963363197,
+            "max": 329.4701106691164
+          },
+          "max_enc_range": {
+            "count": 857,
+            "min": 79.3664825110931,
+            "p10": 428.16900924533354,
+            "median": 696.4105323011215,
+            "p90": 699.3933025941835,
+            "max": 699.9985826690349
+          },
+          "median_enc_range": {
+            "count": 857,
+            "min": 70.54177474671056,
+            "p10": 290.2861756369901,
+            "median": 395.498462799817,
+            "p90": 454.60492141308123,
+            "max": 539.1075904869809
+          },
+          "mean_enc_range": {
+            "count": 857,
+            "min": 67.86491078300968,
+            "p10": 289.0120218845881,
+            "median": 397.3987694795213,
+            "p90": 455.593892082113,
+            "max": 522.2776847912127
+          }
+        },
+        "rows_with_range": 0,
+        "range_m": {
+          "count": 0
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 0
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 0
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 0
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 0
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 0
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 0
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 0
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 0
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 0
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 0
+          }
+        ],
+        "range_size_table": [],
+        "range_size_table_fine": [],
+        "rows_with_box": 0,
+        "placeholder_boxes": 0,
+        "box_size_px": {
+          "count": 0
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 0
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 0
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 0
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 0
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 0
+          }
+        ],
+        "n_flights_in_sample": 839,
+        "rows_per_flight": {
+          "count": 839,
+          "min": 1.0,
+          "p10": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "max": 3.0
+        },
+        "object_ids": []
+      },
+      "ok": true,
+      "seconds": 0.6
+    },
+    "part2/groundtruth_sample": {
+      "bytes_read": 33554432,
+      "analysis": {
+        "columns": [
+          "",
+          "time",
+          "id",
+          "flight_id",
+          "img_name",
+          "frame",
+          "range_distance_m",
+          "is_above_horizon",
+          "size_width",
+          "size_height",
+          "gt_left",
+          "gt_top",
+          "gt_right",
+          "gt_bottom"
+        ],
+        "n_rows": 193720,
+        "numeric_columns": {
+          "": {
+            "count": 193720,
+            "min": 0.0,
+            "p10": 19371.9,
+            "median": 96859.5,
+            "p90": 174347.1,
+            "max": 193719.0
+          },
+          "time": {
+            "count": 193720,
+            "min": 1.5294401131501338e+18,
+            "p10": 1.5399430546738028e+18,
+            "median": 1.556806800952914e+18,
+            "p90": 1.5665476396884134e+18,
+            "max": 1.5730518164288632e+18
+          },
+          "frame": {
+            "count": 193720,
+            "min": 2.0,
+            "p10": 120.0,
+            "median": 587.0,
+            "p90": 1072.0,
+            "max": 1202.0
+          },
+          "range_distance_m": {
+            "count": 66707,
+            "min": 39.617851839251415,
+            "p10": 291.9107353699329,
+            "median": 1162.5480585148866,
+            "p90": 3346.3114206154264,
+            "max": 6531.333729805569
+          },
+          "is_above_horizon": {
+            "count": 116576,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "size_width": {
+            "count": 193720,
+            "min": 2448.0,
+            "p10": 2448.0,
+            "median": 2448.0,
+            "p90": 2448.0,
+            "max": 2448.0
+          },
+          "size_height": {
+            "count": 193720,
+            "min": 2048.0,
+            "p10": 2048.0,
+            "median": 2048.0,
+            "p90": 2048.0,
+            "max": 2048.0
+          },
+          "gt_left": {
+            "count": 116576,
+            "min": 0.0,
+            "p10": 584.225284738,
+            "median": 1316.0,
+            "p90": 2028.14221191,
+            "max": 2445.0
+          },
+          "gt_top": {
+            "count": 116576,
+            "min": 0.0,
+            "p10": 467.480911255,
+            "median": 1008.79814815,
+            "p90": 1196.172508675,
+            "max": 2040.2
+          },
+          "gt_right": {
+            "count": 116576,
+            "min": 3.0,
+            "p10": 599.9979550099999,
+            "median": 1326.433776855,
+            "p90": 2046.39474836,
+            "max": 2447.0
+          },
+          "gt_bottom": {
+            "count": 116576,
+            "min": 4.6,
+            "p10": 482.4020111085,
+            "median": 1021.4,
+            "p90": 1206.6,
+            "max": 2047.0
+          }
+        },
+        "rows_with_range": 66707,
+        "range_m": {
+          "count": 66707,
+          "min": 39.617851839251415,
+          "p10": 291.9107353699329,
+          "median": 1162.5480585148866,
+          "p90": 3346.3114206154264,
+          "max": 6531.333729805569
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 245
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1575
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 9596
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 12325
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 42966
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 10
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 235
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1575
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 5259
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 4337
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 3276
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 5894
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 3155
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 5182
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 13175
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 5927
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 11148
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 7534
+          }
+        ],
+        "range_size_table": [
+          {
+            "bin": "[0, 100)",
+            "count": 245,
+            "median_size_px": 108.14114225436234,
+            "placeholder_share": 0.004081632653061225
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1575,
+            "median_size_px": 53.478967828483775,
+            "placeholder_share": 0.0012698412698412698
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 9596,
+            "median_size_px": 20.9464954985004,
+            "placeholder_share": 0.11473530637765736
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 12325,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.5680324543610548
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 42966,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9651352231997393
+          }
+        ],
+        "range_size_table_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 10,
+            "median_size_px": 201.57265078615296,
+            "placeholder_share": 0.1
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 235,
+            "median_size_px": 108.04258419715808,
+            "placeholder_share": 0.0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1575,
+            "median_size_px": 53.478967828483775,
+            "placeholder_share": 0.0012698412698412698
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 5259,
+            "median_size_px": 23.543900036886225,
+            "placeholder_share": 0.09925841414717627
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 4337,
+            "median_size_px": 17.271940073202416,
+            "placeholder_share": 0.13350242102836063
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 3276,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.28144078144078144
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 5894,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.5860196810315575
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 3155,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.8320126782884311
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 5182,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.8427248166730992
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 13175,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9715370018975332
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 5927,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9863337270119791
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 11148,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.982508073196986
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 7534,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9957525882665251
+          }
+        ],
+        "rows_with_box": 116576,
+        "placeholder_boxes": 96705,
+        "box_size_px": {
+          "count": 116576,
+          "min": 3.4641016151377544,
+          "p10": 6.0,
+          "median": 6.0,
+          "p90": 16.632362965309657,
+          "max": 536.302534176151
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 59442
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 6499
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 47089
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 2472
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 1074
+          }
+        ],
+        "n_flights_in_sample": 144,
+        "rows_per_flight": {
+          "count": 144,
+          "min": 967.0,
+          "p10": 1198.0,
+          "median": 1199.0,
+          "p90": 1589.2000000000003,
+          "max": 3144.0
+        },
+        "object_ids": [
+          {
+            "value": "Helicopter1",
+            "count": 56835
+          },
+          {
+            "value": "Airborne1",
+            "count": 13175
+          },
+          {
+            "value": "Airplane2",
+            "count": 10735
+          },
+          {
+            "value": "Airplane1",
+            "count": 9872
+          },
+          {
+            "value": "Airborne2",
+            "count": 5437
+          },
+          {
+            "value": "Bird1",
+            "count": 5091
+          },
+          {
+            "value": "Airplane3",
+            "count": 4415
+          },
+          {
+            "value": "Bird2",
+            "count": 2775
+          },
+          {
+            "value": "Airplane4",
+            "count": 1878
+          },
+          {
+            "value": "Helicopter2",
+            "count": 1580
+          },
+          {
+            "value": "Bird3",
+            "count": 711
+          },
+          {
+            "value": "Airborne3",
+            "count": 546
+          },
+          {
+            "value": "Airborne4",
+            "count": 467
+          },
+          {
+            "value": "Airplane6",
+            "count": 434
+          },
+          {
+            "value": "Airborne6",
+            "count": 398
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 8.9
+    },
+    "part3/imagesets": {
+      "objects": [
+        {
+          "key": "part3/ImageSets/groundtruth.csv",
+          "bytes": 319718164
+        },
+        {
+          "key": "part3/ImageSets/groundtruth.json",
+          "bytes": 452014790
+        },
+        {
+          "key": "part3/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.csv",
+          "bytes": 63849
+        },
+        {
+          "key": "part3/ImageSets/valid_encounters_maxRange700_maxGap3_minEncLen30.json",
+          "bytes": 3255870
+        }
+      ],
+      "ok": true,
+      "seconds": 0.3
+    },
+    "part3/encounters": {
+      "bytes": 63849,
+      "analysis": {
+        "columns": [
+          "",
+          "encounter_id",
+          "flight_id",
+          "framemin",
+          "framemax",
+          "framecount",
+          "enc_len_with_gaps",
+          "is_above_horizon",
+          "min_enc_range",
+          "max_enc_range",
+          "median_enc_range",
+          "mean_enc_range"
+        ],
+        "n_rows": 466,
+        "example_rows": [
+          {
+            "": "0",
+            "encounter_id": "1.0",
+            "flight_id": "004474050bdc46c2805ae42048c24c2f",
+            "framemin": "51",
+            "framemax": "181",
+            "framecount": "131",
+            "enc_len_with_gaps": "131",
+            "is_above_horizon": "1.0",
+            "min_enc_range": "326.8671896265709",
+            "max_enc_range": "696.4504573286241",
+            "median_enc_range": "427.15371191274824",
+            "mean_enc_range": "456.1729439253423"
+          },
+          {
+            "": "1",
+            "encounter_id": "2.0",
+            "flight_id": "004c26c2de5a4d2a85248be48844cb48",
+            "framemin": "80",
+            "framemax": "215",
+            "framecount": "136",
+            "enc_len_with_gaps": "136",
+            "is_above_horizon": "1.0",
+            "min_enc_range": "133.7697926455144",
+            "max_enc_range": "699.8688488387548",
+            "median_enc_range": "422.8820805069312",
+            "mean_enc_range": "420.6808813840281"
+          },
+          {
+            "": "2",
+            "encounter_id": "3.0",
+            "flight_id": "0075dbdd030f49ae9572cbe397d53971",
+            "framemin": "48",
+            "framemax": "91",
+            "framecount": "44",
+            "enc_len_with_gaps": "44",
+            "is_above_horizon": "-1.0",
+            "min_enc_range": "185.31850525307638",
+            "max_enc_range": "295.4367415086007",
+            "median_enc_range": "204.56409540350649",
+            "mean_enc_range": "218.82715708389253"
+          }
+        ],
+        "numeric_columns": {
+          "": {
+            "count": 466,
+            "min": 0.0,
+            "p10": 46.5,
+            "median": 232.5,
+            "p90": 418.5,
+            "max": 465.0
+          },
+          "encounter_id": {
+            "count": 466,
+            "min": 1.0,
+            "p10": 97.5,
+            "median": 492.5,
+            "p90": 860.5,
+            "max": 950.0
+          },
+          "framemin": {
+            "count": 466,
+            "min": 2.0,
+            "p10": 60.0,
+            "median": 533.5,
+            "p90": 1026.5,
+            "max": 1168.0
+          },
+          "framemax": {
+            "count": 466,
+            "min": 32.0,
+            "p10": 149.0,
+            "median": 612.5,
+            "p90": 1091.0,
+            "max": 1201.0
+          },
+          "framecount": {
+            "count": 466,
+            "min": 30.0,
+            "p10": 34.0,
+            "median": 83.0,
+            "p90": 146.5,
+            "max": 543.0
+          },
+          "enc_len_with_gaps": {
+            "count": 466,
+            "min": 30.0,
+            "p10": 34.0,
+            "median": 83.0,
+            "p90": 146.5,
+            "max": 543.0
+          },
+          "is_above_horizon": {
+            "count": 466,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "min_enc_range": {
+            "count": 466,
+            "min": 26.046824508639816,
+            "p10": 68.33182859484141,
+            "median": 121.2016256269799,
+            "p90": 270.3615299542929,
+            "max": 329.79827235671814
+          },
+          "max_enc_range": {
+            "count": 466,
+            "min": 38.56314061000772,
+            "p10": 196.05725851667376,
+            "median": 479.29809230627995,
+            "p90": 698.7035950549199,
+            "max": 699.9877784898308
+          },
+          "median_enc_range": {
+            "count": 466,
+            "min": 34.40897669207355,
+            "p10": 121.68281484037905,
+            "median": 296.9135380422391,
+            "p90": 430.28171136038225,
+            "max": 553.1123849868964
+          },
+          "mean_enc_range": {
+            "count": 466,
+            "min": 34.80457321870968,
+            "p10": 128.49131633701154,
+            "median": 306.4757933338052,
+            "p90": 440.4796451389543,
+            "max": 537.9625342545339
+          }
+        },
+        "rows_with_range": 0,
+        "range_m": {
+          "count": 0
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 0
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 0
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 0
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 0
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 0
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 0
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 0
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 0
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 0
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 0
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 0
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 0
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 0
+          }
+        ],
+        "range_size_table": [],
+        "range_size_table_fine": [],
+        "rows_with_box": 0,
+        "placeholder_boxes": 0,
+        "box_size_px": {
+          "count": 0
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 0
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 0
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 0
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 0
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 0
+          }
+        ],
+        "n_flights_in_sample": 452,
+        "rows_per_flight": {
+          "count": 452,
+          "min": 1.0,
+          "p10": 1.0,
+          "median": 1.0,
+          "p90": 1.0,
+          "max": 3.0
+        },
+        "object_ids": []
+      },
+      "ok": true,
+      "seconds": 0.5
+    },
+    "part3/groundtruth_sample": {
+      "bytes_read": 33554432,
+      "analysis": {
+        "columns": [
+          "",
+          "time",
+          "flight_id",
+          "img_name",
+          "frame",
+          "id",
+          "range_distance_m",
+          "is_above_horizon",
+          "size_width",
+          "size_height",
+          "gt_left",
+          "gt_top",
+          "gt_right",
+          "gt_bottom"
+        ],
+        "n_rows": 211322,
+        "numeric_columns": {
+          "": {
+            "count": 211322,
+            "min": 0.0,
+            "p10": 21132.100000000002,
+            "median": 105660.5,
+            "p90": 190188.9,
+            "max": 211321.0
+          },
+          "time": {
+            "count": 211322,
+            "min": 1.5355777042365627e+18,
+            "p10": 1.5441867382297802e+18,
+            "median": 1.5607654117859338e+18,
+            "p90": 1.566549633351343e+18,
+            "max": 1.573051816423334e+18
+          },
+          "frame": {
+            "count": 211322,
+            "min": 2.0,
+            "p10": 122.0,
+            "median": 603.0,
+            "p90": 1079.0,
+            "max": 1202.0
+          },
+          "range_distance_m": {
+            "count": 25754,
+            "min": 27.151838232910055,
+            "p10": 268.25378578830896,
+            "median": 995.2297365559665,
+            "p90": 2438.338690317683,
+            "max": 6624.439048100323
+          },
+          "is_above_horizon": {
+            "count": 83652,
+            "min": -1.0,
+            "p10": -1.0,
+            "median": 1.0,
+            "p90": 1.0,
+            "max": 1.0
+          },
+          "size_width": {
+            "count": 211322,
+            "min": 2448.0,
+            "p10": 2448.0,
+            "median": 2448.0,
+            "p90": 2448.0,
+            "max": 2448.0
+          },
+          "size_height": {
+            "count": 211322,
+            "min": 2048.0,
+            "p10": 2048.0,
+            "median": 2048.0,
+            "p90": 2048.0,
+            "max": 2048.0
+          },
+          "gt_left": {
+            "count": 83652,
+            "min": 0.0,
+            "p10": 212.5561181439,
+            "median": 1207.54887218,
+            "p90": 2115.094775387001,
+            "max": 2444.08868502
+          },
+          "gt_top": {
+            "count": 83652,
+            "min": 0.0,
+            "p10": 398.1209554961,
+            "median": 821.148956299,
+            "p90": 1117.6713867150002,
+            "max": 2044.52941176
+          },
+          "gt_right": {
+            "count": 83652,
+            "min": 3.0,
+            "p10": 238.24559173609998,
+            "median": 1230.2617908799998,
+            "p90": 2141.036474166001,
+            "max": 2447.0
+          },
+          "gt_bottom": {
+            "count": 83652,
+            "min": 6.6,
+            "p10": 425.97674467670004,
+            "median": 834.6,
+            "p90": 1130.297353399,
+            "max": 2047.0
+          }
+        },
+        "rows_with_range": 25754,
+        "range_m": {
+          "count": 25754,
+          "min": 27.151838232910055,
+          "p10": 268.25378578830896,
+          "median": 995.2297365559665,
+          "p90": 2438.338690317683,
+          "max": 6624.439048100323
+        },
+        "range_bins_q2": [
+          {
+            "bin": "[0, 100)",
+            "count": 444
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1247
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 2565
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 5698
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 15800
+          }
+        ],
+        "range_bins_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 31
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 413
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1247
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 1380
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 1185
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 1334
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 2952
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 1412
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 2968
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 5446
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 2210
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 3978
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 1198
+          }
+        ],
+        "range_size_table": [
+          {
+            "bin": "[0, 100)",
+            "count": 444,
+            "median_size_px": 123.61648368251248,
+            "placeholder_share": 0.0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1247,
+            "median_size_px": 59.587918238515456,
+            "placeholder_share": 0.04971932638331997
+          },
+          {
+            "bin": "[200, 400)",
+            "count": 2565,
+            "median_size_px": 29.3843495759221,
+            "placeholder_share": 0.10253411306042885
+          },
+          {
+            "bin": "[400, 800)",
+            "count": 5698,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.28553878553878553
+          },
+          {
+            "bin": "[800, inf)",
+            "count": 15800,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.8924050632911392
+          }
+        ],
+        "range_size_table_fine": [
+          {
+            "bin": "[0, 50)",
+            "count": 31,
+            "median_size_px": 195.40930466867923,
+            "placeholder_share": 0.0
+          },
+          {
+            "bin": "[50, 100)",
+            "count": 413,
+            "median_size_px": 121.88393910934657,
+            "placeholder_share": 0.0
+          },
+          {
+            "bin": "[100, 200)",
+            "count": 1247,
+            "median_size_px": 59.587918238515456,
+            "placeholder_share": 0.04971932638331997
+          },
+          {
+            "bin": "[200, 300)",
+            "count": 1380,
+            "median_size_px": 33.066608711272906,
+            "placeholder_share": 0.10942028985507246
+          },
+          {
+            "bin": "[300, 400)",
+            "count": 1185,
+            "median_size_px": 25.510161326248483,
+            "placeholder_share": 0.09451476793248945
+          },
+          {
+            "bin": "[400, 500)",
+            "count": 1334,
+            "median_size_px": 19.565260460963994,
+            "placeholder_share": 0.11244377811094453
+          },
+          {
+            "bin": "[500, 700)",
+            "count": 2952,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.3089430894308943
+          },
+          {
+            "bin": "[700, 800)",
+            "count": 1412,
+            "median_size_px": 15.999999999999943,
+            "placeholder_share": 0.40014164305949007
+          },
+          {
+            "bin": "[800, 1000)",
+            "count": 2968,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.6428571428571429
+          },
+          {
+            "bin": "[1000, 1600)",
+            "count": 5446,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9166360631656262
+          },
+          {
+            "bin": "[1600, 2000)",
+            "count": 2210,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9742081447963801
+          },
+          {
+            "bin": "[2000, 3200)",
+            "count": 3978,
+            "median_size_px": 16.0,
+            "placeholder_share": 0.9778783308195073
+          },
+          {
+            "bin": "[3200, inf)",
+            "count": 1198,
+            "median_size_px": 6.0,
+            "placeholder_share": 0.9657762938230384
+          }
+        ],
+        "rows_with_box": 83652,
+        "placeholder_boxes": 69292,
+        "box_size_px": {
+          "count": 83652,
+          "min": 3.261901286060058,
+          "p10": 6.0,
+          "median": 15.999999999999986,
+          "p90": 16.302063299100922,
+          "max": 1674.4651612140515
+        },
+        "box_size_bins_q2": [
+          {
+            "bin": "[0, 8)",
+            "count": 37034
+          },
+          {
+            "bin": "[8, 16)",
+            "count": 4988
+          },
+          {
+            "bin": "[16, 32)",
+            "count": 37699
+          },
+          {
+            "bin": "[32, 64)",
+            "count": 1860
+          },
+          {
+            "bin": "[64, inf)",
+            "count": 2071
+          }
+        ],
+        "n_flights_in_sample": 159,
+        "rows_per_flight": {
+          "count": 159,
+          "min": 968.0,
+          "p10": 1198.0,
+          "median": 1199.0,
+          "p90": 1560.6000000000006,
+          "max": 3511.0
+        },
+        "object_ids": [
+          {
+            "value": "Helicopter1",
+            "count": 17258
+          },
+          {
+            "value": "Airborne1",
+            "count": 14052
+          },
+          {
+            "value": "Airplane2",
+            "count": 13178
+          },
+          {
+            "value": "Airplane1",
+            "count": 7982
+          },
+          {
+            "value": "Airplane3",
+            "count": 6034
+          },
+          {
+            "value": "Airborne2",
+            "count": 4451
+          },
+          {
+            "value": "Bird1",
+            "count": 3722
+          },
+          {
+            "value": "Helicopter2",
+            "count": 2997
+          },
+          {
+            "value": "Airplane4",
+            "count": 2895
+          },
+          {
+            "value": "Airplane5",
+            "count": 1613
+          },
+          {
+            "value": "Airborne3",
+            "count": 1383
+          },
+          {
+            "value": "Bird2",
+            "count": 1372
+          },
+          {
+            "value": "Flock1",
+            "count": 1069
+          },
+          {
+            "value": "Bird3",
+            "count": 1067
+          },
+          {
+            "value": "Bird5",
+            "count": 709
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 10.8
+    }
+  }
+}
