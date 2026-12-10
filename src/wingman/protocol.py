@@ -35,6 +35,8 @@ class MatchingParams:
     q2_iou: float
     q2_tiny_size_px: float
     q2_tiny_center_px: float
+    q2_placeholder_sides_px: tuple[float, ...]
+    q2_placeholder_center_px: tuple[float, ...]
     detfly_ap_iou: float
     event_tolerance_s: float
 
@@ -112,15 +114,23 @@ def parse_protocol(raw: Any) -> Protocol:
             "q2_iou",
             "q2_tiny_size_px",
             "q2_tiny_center_px",
+            "q2_placeholder_sides_px",
+            "q2_placeholder_center_px",
             "detfly_ap_iou",
             "event_tolerance_s",
         ],
     )
+    sides = _numbers(match, "q2_placeholder_sides_px")
+    limits = _numbers(match, "q2_placeholder_center_px", length=len(sides))
+    if any(v <= 0 for v in sides + limits):
+        raise ValueError("placeholder sides and centre limits must be positive")
     matching = MatchingParams(
         q1_center_px=_number(match, "q1_center_px", positive=True),
         q2_iou=_fraction(match, "q2_iou"),
         q2_tiny_size_px=_number(match, "q2_tiny_size_px", positive=True),
         q2_tiny_center_px=_number(match, "q2_tiny_center_px", positive=True),
+        q2_placeholder_sides_px=tuple(sides),
+        q2_placeholder_center_px=tuple(limits),
         detfly_ap_iou=_fraction(match, "detfly_ap_iou"),
         event_tolerance_s=_number(match, "event_tolerance_s", non_negative=True),
     )

@@ -62,6 +62,8 @@ def _delete(section: str, key: str):
         (_set("proximity", "tau_over_span", [2.0, 2.0]), "must have 3 entries"),
         (_set("proximity", "tau_over_span", [2.0, -1.0, 2.0]), "must be positive"),
         (_set("input", "q1_size_wh", [320.5, 320]), "two positive integers"),
+        (_set("matching", "q2_placeholder_center_px", [4.0]), "must have 2 entries"),
+        (_set("matching", "q2_placeholder_sides_px", [6.0, -16.0]), "must be positive"),
     ],
 )
 def test_invalid_protocols_are_rejected(mutate, message: str) -> None:

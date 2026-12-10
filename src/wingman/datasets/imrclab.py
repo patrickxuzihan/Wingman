@@ -275,6 +275,29 @@ def level_positions(
     return np.stack([c * d[:, 0] + s * d[:, 1], -s * d[:, 0] + c * d[:, 1], d[:, 2]], axis=-1)
 
 
+# Confirmed on every real and synthetic label file (results/20261209_imrc_labels): the
+# pose quaternion is (w, x, y, z), and rvec (radians) / tvec map body coordinates into
+# the camera frame: p_c = R(rvec) @ p_b + tvec. Residuals were zero.
+CONVENTION = "wxyz/rad/body_to_camera"
+
+
+def camera_to_level(
+    p_camera: Any, rvec: Any, tvec: Any, quaternion: Any, order: str = "wxyz"
+) -> np.ndarray:
+    """Camera-frame positions (N, 3) seen by one observer -> its level frame O.
+
+    Uses the observer's camera extrinsics and pose quaternion; this is how a model's
+    camera-frame predictions are compared with level-frame ground truth.
+    """
+    p_c = np.asarray(p_camera, dtype=float).reshape(-1, 3)
+    p_b = (p_c - np.asarray(tvec, dtype=float)) @ rodrigues(rvec)  # R^T (p_c - t)
+    r_wb = quaternion_to_matrix(quaternion, order)[0]
+    yaw = np.radians(euler_zyx_deg(r_wb[None])["yaw"][0])
+    c, s = np.cos(yaw), np.sin(yaw)
+    r_ow = np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])  # Rz(yaw)^T
+    return p_b @ (r_ow @ r_wb).T
+
+
 def _pose_samples(data: Any) -> dict[str, dict[str, np.ndarray]]:
     """Per robot: camera-frame pos, neighbour and observer world positions, quaternions."""
     images = _images(data) or {}

@@ -237,7 +237,7 @@ def test_recall_by_size_and_distance() -> None:
     assert by_size["[32, 64)"]["rate"] == 1.0
     by_distance = {b["bin"]: b for b in result["recall_by_distance"]}
     assert by_distance["[0, 100)"]["rate"] == 1.0
-    assert by_distance["[400, 800)"]["rate"] == 0.0
+    assert by_distance["[400, 700)"]["rate"] == 0.0
     assert result["operating_point"]["false_positives"] == 1
     assert result["range_error_m"]["mean"] == pytest.approx(9.0)
     assert result["relative_range_error"]["mean"] == pytest.approx(0.1)
@@ -277,3 +277,25 @@ def test_identical_events_match_perfectly() -> None:
     assert result["recall"] == 1.0
     assert result["precision"] == 1.0
     assert evaluate_events([], [], 1.0)["recall"] is None
+
+
+def test_placeholder_boxes_match_on_centre_distance() -> None:
+    rule = DetectionMatchRule.from_protocol(PROTOCOL)
+    assert rule.placeholder_index(16.0, 16.0) == 1
+    assert rule.placeholder_index(16.0, 15.0) is None
+    gt = [[92.0, 92.0, 108.0, 108.0]]  # 16x16 placeholder centred at (100, 100)
+    near = [[102.0, 97.0, 108.0, 103.0]]  # 6x6 box, centre 5 px away, IoU 36/256
+    far = [[106.0, 97.0, 112.0, 103.0]]  # centre 9 px away
+    assert detection_match_matrices(near, gt, rule)[0].tolist() == [[True]]
+    assert detection_match_matrices(far, gt, rule)[0].tolist() == [[False]]
+    assert detection_match_matrices(near, gt, DetectionMatchRule(iou=0.2))[0].tolist() == [[False]]
+
+
+def test_recall_reports_placeholders_apart_from_real_boxes() -> None:
+    gt = [frame("a", drone(100, 100, size=6.0, range_m=1500.0), drone(200, 200, size=40.0))]
+    pred = [frame("a", drone(102, 101, size=6.0, score=0.9))]
+    result = _q2_eval(gt, pred)
+    assert sum(b["count"] for b in result["recall_by_size"]) == 1  # the 40 px box only
+    assert result["recall_placeholder_boxes"]["6"] == {"count": 1, "rate": 1.0}
+    assert result["recall_placeholder_boxes"]["16"] == {"count": 0, "rate": None}
+    assert result["operating_point"]["recall"] == 0.5
