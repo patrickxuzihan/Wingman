@@ -1,0 +1,107 @@
+# IMRCLab splits for Q1. The unit is one whole flight, never a frame: neighbouring frames of
+# a flight are almost identical, so splitting by frame would leak the test set into training.
+# Fixed before any model was trained. Reasons are in notes/q1-design.md.
+dataset: imrc
+
+splits:
+  # Synthetic images (Blender).
+  synthetic_train:
+    - blender_train50k
+  synthetic_test:
+    - blender_test500
+  # Real flights: random waypoints and teleoperation.
+  train:
+    - random_flight/02
+    - random_flight/03
+    - random_flight/04
+    - random_flight/05
+    - random_flight/07
+    - random_flight/08
+    - random_flight/09
+    - random_flight/11
+    - random_flight/12
+    - random_flight/15
+    - random_flight/16
+    - random_flight/17
+    - random_flight/19
+    - random_flight/20
+    - random_flight/22
+    - random_flight/23
+    - random_flight/24
+    - random_flight/26
+    - random_flight/27
+    - random_flight/28
+    - random_flight/31
+    - random_flight_ng/01
+    - random_flight_ng/02
+    - random_flight_ng/04
+    - random_flight_ng/05
+    - random_flight_ng/07
+    - random_flight_ng/08
+    - random_flight_ng/09
+    - random_flight_ng/10
+    - random_flight_ng/12
+    - random_flight_ng/14
+    - random_flight_ng/17
+    - teleop/11
+    - teleop/14
+    - teleop/16
+    - teleop/17
+    - teleop/teleop1
+    - teleop/teleop10
+    - teleop/teleop2
+    - teleop/teleop3
+    - teleop/teleop6
+    - teleop/teleop7
+    - teleop/teleop9
+  # Model selection only.
+  val:
+    - random_flight/13
+    - random_flight/21
+    - random_flight/29
+    - random_flight_ng/03
+    - random_flight_ng/13
+    - random_flight_ng/15
+    - teleop/13
+    - teleop/teleop4
+    - teleop/teleop8
+  # Held-out flights from the same scenarios as training.
+  test:
+    - random_flight/10
+    - random_flight/18
+    - random_flight/25
+    - random_flight/30
+    - random_flight_ng/06
+    - random_flight_ng/11
+    - random_flight_ng/16
+    - teleop/12
+    - teleop/15
+    - teleop/teleop5
+  # Position-swap flights. The dataset's authors did not train on this scenario, so it is the
+  # fair set for comparing with their published weights.
+  test_downwash:
+    - downwash/12
+    - downwash/13
+    - downwash/14
+    - downwash/15
+    - downwash/16
+    - downwash/17
+    - downwash/18
+    - downwash/19
+    - downwash/20
+    - downwash/21
+    - downwash/22
+    - downwash/23
+  # Earlier position-swap flights, kept out of training so that test_downwash stays unseen.
+  unused:
+    - downwash/01
+    - downwash/02
+    - downwash/03
+    - downwash/04
+    - downwash/05
+    - downwash/06
+    - downwash/07
+    - downwash/08
+    - downwash/09
+    - downwash/10
+    - downwash/11

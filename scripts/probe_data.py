@@ -16,10 +16,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import importlib.util
 import io
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -37,6 +35,7 @@ import numpy as np
 
 from wingman import remote
 from wingman.datasets import aot, detfly, dronedet, imrclab, melbourne
+from wingman.environment import on_colab
 from wingman.labels import configuration_label
 from wingman.probe import (
     bin_counts,
@@ -51,15 +50,6 @@ from wingman.runinfo import build_meta, make_run_id, utc_now, write_run_record
 MIB = remote.MIB
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp", ".pgm", ".tif", ".tiff")
 OTHER_ARCHIVES = (".tar", ".tar.gz", ".tgz", ".7z", ".rar")
-
-
-def on_colab() -> bool:
-    if "COLAB_RELEASE_TAG" in os.environ:
-        return True
-    try:
-        return importlib.util.find_spec("google.colab") is not None
-    except ModuleNotFoundError:  # no "google" package at all
-        return False
 
 
 @contextlib.contextmanager

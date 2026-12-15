@@ -3,13 +3,13 @@ import pytest
 import yaml
 
 from wingman.geometry import PinholeCamera
+from wingman.opencv_camera import project_opencv
 from wingman.probe import (
     bin_counts,
     describe_structure,
     inventory,
     load_yaml_lenient,
     numeric_summary,
-    project_opencv,
     top_counts,
 )
 

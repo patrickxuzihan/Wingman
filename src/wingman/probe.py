@@ -13,7 +13,7 @@ from typing import Any
 
 import numpy as np
 import yaml
-from numpy.typing import ArrayLike, NDArray
+from numpy.typing import ArrayLike
 
 from wingman.metrics import bin_index, bin_labels
 
@@ -163,33 +163,3 @@ def load_yaml_lenient(text: str) -> tuple[Any, dict[str, int]]:
     Loader.add_multi_constructor(_PY, construct_other)
     data = yaml.load(text, Loader=Loader)  # Loader derives from the safe loader
     return data, dict(unsupported)
-
-
-# ---------------------------------------------------------------------------
-# OpenCV camera model
-# ---------------------------------------------------------------------------
-
-
-def project_opencv(
-    points: ArrayLike, camera_matrix: ArrayLike, dist_coeffs: ArrayLike | None = None
-) -> NDArray[np.float64]:
-    """Project camera-frame points (N, 3) like ``cv2.projectPoints`` with zero rvec/tvec.
-
-    Supports 4, 5 or 8 distortion coefficients (k1, k2, p1, p2[, k3[, k4, k5, k6]]).
-    """
-    p = np.asarray(points, dtype=float).reshape(-1, 3)
-    k = np.asarray(camera_matrix, dtype=float).reshape(3, 3)
-    d = np.zeros(8) if dist_coeffs is None else np.asarray(dist_coeffs, dtype=float).ravel()
-    if d.size not in (0, 4, 5, 8):
-        raise ValueError("expected 4, 5 or 8 distortion coefficients")
-    d = np.concatenate([d, np.zeros(8 - d.size)])
-    k1, k2, p1, p2, k3, k4, k5, k6 = d
-    x = p[:, 0] / p[:, 2]
-    y = p[:, 1] / p[:, 2]
-    r2 = x * x + y * y
-    radial = (1 + k1 * r2 + k2 * r2**2 + k3 * r2**3) / (1 + k4 * r2 + k5 * r2**2 + k6 * r2**3)
-    xd = x * radial + 2 * p1 * x * y + p2 * (r2 + 2 * x * x)
-    yd = y * radial + p1 * (r2 + 2 * y * y) + 2 * p2 * x * y
-    u = k[0, 0] * xd + k[0, 1] * yd + k[0, 2]
-    v = k[1, 1] * yd + k[1, 2]
-    return np.stack([u, v], axis=-1)

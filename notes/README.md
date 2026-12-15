@@ -28,4 +28,5 @@
 
 - `protocol.md`：评估协议里的定义和文献定义的对应关系，以及协议的每次改动。
 - `colab-env.md`：Colab 的 Python 版本和预装包版本。
+- [q1-design.md](q1-design.md)：第 1 阶段的数据划分、模型输入输出和理由。
 - `q2-design.md`、`q3-design.md`：第 2、3 阶段开头的设计说明。
