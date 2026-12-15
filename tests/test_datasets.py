@@ -78,7 +78,8 @@ def test_imrclab_analysis_round_trips_through_yaml_dump() -> None:
     assert report["images_by_folder"] == {"0": 1, "1": 1, "2": 1}
     assert report["visible_neighbours_per_image"] == {"0": 1, "1": 1, "2": 1}
     assert report["n_visible_neighbours"] == 3
-    assert [b["count"] for b in report["distance_bins_q1"]] == [1, 1, 1, 0]
+    # distances 0.808, 1.516 and 0.4 m -> bins [0, 0.5), [0.75, 1), [1, inf)
+    assert [b["count"] for b in report["distance_bins_q1"]] == [1, 0, 1, 1]
     residual = report["pix_vs_projection_px"]
     assert residual["with_distortion"]["max"] == pytest.approx(0.0, abs=1e-9)
     assert residual["without_distortion"]["max"] > 0.0
@@ -120,7 +121,7 @@ def test_aot_csv_analysis_drops_the_partial_line() -> None:
     assert report["rows_with_box"] == 3
     ranges = {b["bin"]: b["count"] for b in report["range_bins_q2"]}
     assert ranges["[0, 100)"] == 1
-    assert ranges["[400, 800)"] == 1
+    assert ranges["[400, 700)"] == 1
     sizes = {b["bin"]: b["count"] for b in report["box_size_bins_q2"]}
     assert sizes["[0, 8)"] == 2  # 3x3 and sqrt(10*6)
     assert sizes["[32, 64)"] == 1
@@ -371,3 +372,17 @@ def test_aot_placeholder_boxes_and_range_table() -> None:
     )
     assert report["placeholder_boxes"] == 0
     assert sum(b["count"] for b in report["range_bins_fine"]) == 2
+
+
+def test_camera_to_level_matches_the_world_based_ground_truth() -> None:
+    data = _imrc_flight(n=12, seed=3)
+    calib = data["calibration"]["cf1"]
+    frames, _ = imrclab.to_frame_annotations(data, quaternion_order="wxyz")
+    for frame in frames:
+        entry = data["images"][frame.frame_id]
+        drone = frame.drones[0]
+        p_o = imrclab.camera_to_level(
+            drone.p_camera, calib["rvec"], calib["tvec"], entry["pose"][3:]
+        )
+        np.testing.assert_allclose(p_o[0], drone.p_level, atol=1e-12)
+    assert imrclab.CONVENTION == "wxyz/rad/body_to_camera"

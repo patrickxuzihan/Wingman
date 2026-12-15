@@ -1,33 +1,30 @@
-"""Proximity interference and collision between two drones (GUIDE.md, section 5.4).
+"""Near misses and collisions between two drones (GUIDE.md, section 5.4).
 
-Each drone is an axis-aligned box in the world frame W with half-extents
-(a_xy, a_xy, a_z), where a_xy = D / 2 for an airframe of span D. Along each axis i the
-gap between two boxes is g_i = max(0, |delta_i| - (a_i^A + a_i^B)), where delta is the
-difference between the two body centres.
+Both are judged from ``delta``, the difference between the two body centres in the world
+frame W (z up), in metres.
 
-- Collision: all three gaps are 0 (the boxes touch or overlap).
-- Interference: not a collision, and g_i < tau_i on every axis.
-
-When the two airframes differ, the thresholds use the larger span:
-tau_i = k_i * max(D_A, D_B).
+- Collision: the two airframes, taken as axis-aligned boxes, touch or overlap.
+- Near miss: not a collision, and the horizontal distance and the vertical distance are
+  both below their limits. The limits are the smallest "sNMAC" of Weinert et al., "A
+  Quantitatively Derived NMAC Analog for Smaller Unmanned Aircraft Systems Based on
+  Unmitigated Collision Risk", 2020 (doi:10.20944/preprints202011.0503.v1).
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import IntEnum
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-INTERFERENCE = "interference"
+NEAR_MISS = "near_miss"
 COLLISION = "collision"
 
 
 class ProximityState(IntEnum):
     CLEAR = 0
-    INTERFERENCE = 1
+    NEAR_MISS = 1
     COLLISION = 2
 
 
@@ -37,45 +34,37 @@ def half_extents(span_m: float, height_m: float) -> NDArray[np.float64]:
     return np.array([span_m / 2.0, span_m / 2.0, height_m / 2.0])
 
 
-def interference_thresholds(
-    span_a_m: float, span_b_m: float, tau_over_span: Sequence[float]
-) -> NDArray[np.float64]:
-    if span_a_m <= 0 or span_b_m <= 0:
-        raise ValueError("spans must be positive")
-    tau = np.asarray(tau_over_span, dtype=float)
-    if tau.shape != (3,) or np.any(tau <= 0):
-        raise ValueError("tau_over_span must hold three positive numbers")
-    return tau * max(span_a_m, span_b_m)
-
-
-def axis_gaps(delta: ArrayLike, half_a: ArrayLike, half_b: ArrayLike) -> NDArray[np.float64]:
-    """Per-axis gaps (..., 3) between two boxes whose centres differ by ``delta``."""
-    delta = np.asarray(delta, dtype=float)
-    reach = np.asarray(half_a, dtype=float) + np.asarray(half_b, dtype=float)
-    return np.maximum(0.0, np.abs(delta) - reach)
-
-
 def proximity_states(
-    delta: ArrayLike, half_a: ArrayLike, half_b: ArrayLike, tau: ArrayLike
+    delta: ArrayLike,
+    half_a: ArrayLike,
+    half_b: ArrayLike,
+    horizontal_m: float,
+    vertical_m: float,
 ) -> NDArray[np.int_]:
     """State codes (...) as :class:`ProximityState` values, for centre differences (..., 3)."""
-    gaps = axis_gaps(delta, half_a, half_b)
-    tau = np.asarray(tau, dtype=float)
-    collision = np.all(gaps == 0.0, axis=-1)
-    interference = ~collision & np.all(gaps < tau, axis=-1)
+    if horizontal_m <= 0 or vertical_m <= 0:
+        raise ValueError("near-miss limits must be positive")
+    d = np.asarray(delta, dtype=float)
+    reach = np.asarray(half_a, dtype=float) + np.asarray(half_b, dtype=float)
+    collision = np.all(np.abs(d) <= reach, axis=-1)
+    near = (np.hypot(d[..., 0], d[..., 1]) < horizontal_m) & (np.abs(d[..., 2]) < vertical_m)
     states = np.full(collision.shape, int(ProximityState.CLEAR))
-    states[interference] = int(ProximityState.INTERFERENCE)
+    states[near] = int(ProximityState.NEAR_MISS)
     states[collision] = int(ProximityState.COLLISION)
     return states
 
 
 def proximity_state(
-    delta: ArrayLike, half_a: ArrayLike, half_b: ArrayLike, tau: ArrayLike
+    delta: ArrayLike,
+    half_a: ArrayLike,
+    half_b: ArrayLike,
+    horizontal_m: float,
+    vertical_m: float,
 ) -> ProximityState:
     delta = np.asarray(delta, dtype=float)
     if delta.shape != (3,):
         raise ValueError("expected a single 3D centre difference")
-    return ProximityState(int(proximity_states(delta, half_a, half_b, tau)))
+    return ProximityState(int(proximity_states(delta, half_a, half_b, horizontal_m, vertical_m)))
 
 
 def normalize_pair(a: str, b: str) -> tuple[str, str]:
@@ -86,7 +75,7 @@ def normalize_pair(a: str, b: str) -> tuple[str, str]:
 
 @dataclass(frozen=True)
 class Event:
-    """A maximal stretch of time during which one pair is in interference or collision."""
+    """A maximal stretch of time during which one pair is in a near miss or collision."""
 
     pair: tuple[str, str]
     start_s: float
@@ -94,7 +83,7 @@ class Event:
     kind: str
 
     def __post_init__(self) -> None:
-        if self.kind not in (INTERFERENCE, COLLISION):
+        if self.kind not in (NEAR_MISS, COLLISION):
             raise ValueError(f"unknown event kind {self.kind!r}")
         if self.end_s < self.start_s:
             raise ValueError("event ends before it starts")
@@ -128,7 +117,7 @@ def extract_events(times_s: ArrayLike, states: ArrayLike, pair: tuple[str, str])
         while j + 1 < n and active[j + 1]:
             j += 1
         has_collision = bool(np.any(codes[i : j + 1] == int(ProximityState.COLLISION)))
-        kind = COLLISION if has_collision else INTERFERENCE
+        kind = COLLISION if has_collision else NEAR_MISS
         events.append(Event(pair, float(times[i]), float(times[j]), kind))
         i = j + 1
     return events

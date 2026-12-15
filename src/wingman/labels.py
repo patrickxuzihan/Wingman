@@ -19,10 +19,19 @@ BELOW = "below"
 AHEAD = "ahead"
 BEHIND = "behind"
 SIDE = "side"
-STAGGERED = "staggered"
+LEVEL_OFFSET = "level_offset"  # same level, diagonal (Srithar et al.: side-by-side with offset)
+VERTICAL_OFFSET = "vertical_offset"  # clearly above or below, but not stacked
 FAR = "far"
 
-CONFIG_CLASSES: tuple[str, ...] = (ABOVE, BELOW, AHEAD, BEHIND, SIDE, STAGGERED)
+CONFIG_CLASSES: tuple[str, ...] = (
+    ABOVE,
+    BELOW,
+    AHEAD,
+    BEHIND,
+    SIDE,
+    LEVEL_OFFSET,
+    VERTICAL_OFFSET,
+)
 ALL_LABELS: tuple[str, ...] = (*CONFIG_CLASSES, FAR)
 
 # Numerical tolerance so that positions built exactly on a boundary land on the
@@ -67,14 +76,14 @@ def configuration_label(p_o: ArrayLike, thresholds: ConfigurationThresholds) -> 
     if theta <= -t.theta_v_deg + ANGLE_TOL_DEG:
         return BELOW
     if abs(theta) > t.theta_s_deg + ANGLE_TOL_DEG:
-        return STAGGERED
+        return VERTICAL_OFFSET
     if phi <= t.phi_0_deg + ANGLE_TOL_DEG:
         return AHEAD
     if phi >= 180.0 - t.phi_0_deg - ANGLE_TOL_DEG:
         return BEHIND
     if abs(phi - 90.0) <= t.phi_0_deg + ANGLE_TOL_DEG:
         return SIDE
-    return STAGGERED
+    return LEVEL_OFFSET
 
 
 def configuration_labels(

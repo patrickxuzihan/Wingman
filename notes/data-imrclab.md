@@ -1,6 +1,6 @@
 # IMRCLab/dataset-cv-rel-pos：条款与访问记录
 
-状态：部分核实。官方页面和作者代码我已经读过（2026-12-09），第一轮探查也跑过（`results/20261209_imrc_probe`）。坐标约定的正式核对和完整的分布统计在第二轮（`imrc_labels`）。
+状态：格式和坐标约定已核实（`results/20261209_imrc_probe`、`results/20261209_imrc_labels`）；数据许可仍未明确。
 
 ## 基本信息
 
@@ -13,10 +13,10 @@
 ## 许可与条款
 
 - 代码许可：MIT，"Copyright (c) 2023 Intelligent Multi-Robot Coordination Lab @ TU Berlin, Germany"。条文只说"this software"。
-- 数据许可：README 和数据共享页都没有单独写数据的许可或使用条款。TODO：必要时我去问数据作者。
+- 数据许可：README 和数据共享页都没有单独写数据的许可或使用条款。在作者明确说明之前，我按"只能自己研究使用"处理。
 - 能否再分发：不确定。在弄清之前我不再分发任何数据。
 - 能否在图里展示原始帧：不确定。在弄清之前，我的图一律用合成帧。
-- 画面里会不会出现人：TODO（第 0b 阶段看样本）
+- 画面里会不会出现人：机载相机的帧是室内飞行场地里拍的，探查只看了尺寸和通道，没有看内容。另外每次飞行有一张 `robot_number.jpg`（640×480 彩色照片，不是机载相机拍的），可能拍到人，我不使用、也不展示它。
 - 核实日期和方式：2026-12-09，读了 GitHub README、LICENSE，以及作者的 `postprocess.py` 和 `raw2sync_dataset.py`。
 
 ## 访问
@@ -37,7 +37,7 @@
 ## 格式（作者代码 + 第一轮探查核对）
 
 - 标注文件：真实飞行每次一个 `<实验组>/<编号>/Synchronized-Dataset/dataset_all.yaml`（README 里写成 `dataset.ymal`，以代码为准）；实验组有 `downwash`、`teleop`、`random_flight`、`random_flight_ng` 等，每组还有合并后的 yaml（如 `downwash_all.yaml`），内容和逐次的重复。合成数据是 `blender_*/dataset.yaml`。
-- 图像：320×320 的 JPEG，存成 RGB 三通道（README 说是灰度）。第二轮检查三个通道是否相同。
+- 图像：320×320 的 JPEG。同步后的帧存成三通道，但三个通道完全相同；原始帧（`Raw-Dataset`）是单通道。所以实际都是灰度图，读入时转成单通道即可（`results/20261209_imrc_labels` 的 channels）。
 - 第一轮读到的标注文件里没有特殊的 YAML 标签，数值都是普通浮点数。
 - 顶层两个键：`calibration`（每台机器的相机内参、畸变系数和外参 `rvec`/`tvec`）和 `images`。
 - `images` 的键是"可见邻机数/图片名"，图片也按可见邻机数放在 `0/`、`1/`、`2/` 等子文件夹里。每张图的字段：
@@ -47,9 +47,11 @@
   - `neighbors`：所有其他机器的世界系位置；
   - `visible_neighbors`：每个可见邻机的 `pix`（投影中心，裁剪到 0–320）、`corners`、`pos`、`pos_world`、`bb`（[xmin, ymin, xmax, ymax]，裁剪到 0–320）。
 - 相对位置的坐标系：`pos` 是邻机在 OpenCV 相机坐标系下的位置，单位米。依据：用标定的内参和五参数畸变把 `pos` 投影回像素，和标注的 `pix` 相比，第一轮检查的 4 次飞行里残差最大 0.632 px（`results/20261209_imrc_probe`）。
-- 换到观察者水平系 O：真值直接用世界坐标和观察者的偏航角计算，不依赖外参。外参 `rvec` 看起来是弧度制的 Rodrigues 向量（代码注释说是度，和数据不符），四元数看起来是 (w, x, y, z) 顺序；第二轮正式核对，详见 `notes/protocol.md`。
+- 换到观察者水平系 O：真值直接用世界坐标和观察者的偏航角计算。第二轮核对确认：四元数是 (w, x, y, z) 顺序，`rvec` 是弧度制的 Rodrigues 向量（代码注释说是度，和数据不符），`rvec`/`tvec` 表示机体到相机的变换。详见 `notes/protocol.md`。
+- 规模（`results/20261209_imrc_labels`）：真实飞行 73 次（下洗实验 11 次、随机飞行 28 次、新随机飞行 17 次、遥控 17 次），共 8,708 个可见邻机标注；合成训练集 50,000 张图、100,000 个邻机，合成测试集 1,500 张图、1,500 个邻机。
+- `models.zip` 里的基线：YOLO（基于 yolov3-tiny，5 个训练配置，各有 `best.pt`）和 LocaNet（6 个 `.h5` 权重）。第 1 阶段对比时直接用作者的权重。
 - 划分：README 提到训练和测试用的 yaml 文件，但没有定义划分规则。
 
 ## 结论
 
-TODO（Colab 探查后填写）
+能用，是 Q1 的主数据。格式和坐标约定都清楚，Colab 能直接下载，共约 3.2 GB。数据许可没有写明，所以我不再分发，也不展示原始帧。

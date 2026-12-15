@@ -18,7 +18,7 @@ from wingman.assignment import match_with_gate
 from wingman.geometry import angle_between_deg
 from wingman.labels import ALL_LABELS, CONFIG_CLASSES, FAR, configuration_label
 from wingman.protocol import Protocol
-from wingman.proximity import COLLISION, INTERFERENCE, Event
+from wingman.proximity import COLLISION, NEAR_MISS, Event
 
 FloatArray = NDArray[np.float64]
 
@@ -259,18 +259,44 @@ def evaluate_relative_position(
 
 @dataclass(frozen=True)
 class DetectionMatchRule:
-    """IoU >= ``iou``, except for ground-truth boxes smaller than ``tiny_size_px``, which
-    match on centre distance <= ``tiny_center_px``. ``tiny_size_px = 0`` disables the
-    tiny-target rule (plain IoU matching)."""
+    """How a predicted box may match a ground-truth box.
+
+    - Placeholder boxes (square, with a side in ``placeholder_sides``) match on centre
+      distance <= the corresponding ``placeholder_center_px``.
+    - Other ground-truth boxes smaller than ``tiny_size_px`` match on centre distance
+      <= ``tiny_center_px``.
+    - Everything else needs IoU >= ``iou``.
+
+    With the defaults there are no placeholders and no tiny rule (plain IoU matching).
+    """
 
     iou: float
     tiny_size_px: float = 0.0
     tiny_center_px: float = 0.0
+    placeholder_sides: tuple[float, ...] = ()
+    placeholder_center_px: tuple[float, ...] = ()
+
+    def __post_init__(self) -> None:
+        if len(self.placeholder_sides) != len(self.placeholder_center_px):
+            raise ValueError("one centre limit per placeholder side is required")
 
     @classmethod
     def from_protocol(cls, protocol: Protocol) -> DetectionMatchRule:
         m = protocol.matching
-        return cls(m.q2_iou, m.q2_tiny_size_px, m.q2_tiny_center_px)
+        return cls(
+            m.q2_iou,
+            m.q2_tiny_size_px,
+            m.q2_tiny_center_px,
+            m.q2_placeholder_sides_px,
+            m.q2_placeholder_center_px,
+        )
+
+    def placeholder_index(self, width: float, height: float) -> int | None:
+        """Which placeholder size a box is, or None for a real box."""
+        for i, side in enumerate(self.placeholder_sides):
+            if abs(width - side) < 1e-6 and abs(height - side) < 1e-6:
+                return i
+        return None
 
 
 def _boxes(values: ArrayLike) -> FloatArray:
@@ -300,12 +326,21 @@ def detection_match_matrices(
     pred, gt = _boxes(pred_boxes), _boxes(gt_boxes)
     iou = iou_matrix(pred, gt)
     dist = pairwise_distances(_box_centers(pred), _box_centers(gt))
-    gt_size = np.sqrt((gt[:, 2] - gt[:, 0]) * (gt[:, 3] - gt[:, 1]))
-    tiny = (gt_size < rule.tiny_size_px)[None, :]
-    feasible = np.where(tiny, dist <= rule.tiny_center_px, iou >= rule.iou)
+    widths, heights = gt[:, 2] - gt[:, 0], gt[:, 3] - gt[:, 1]
+    gt_size = np.sqrt(widths * heights)
+    # Centre-distance limit per ground-truth box; 0 means "match on IoU".
+    limit = np.zeros(len(gt))
+    for j, (w, h) in enumerate(zip(widths, heights, strict=True)):
+        k = rule.placeholder_index(w, h)
+        if k is not None:
+            limit[j] = rule.placeholder_center_px[k]
+        elif gt_size[j] < rule.tiny_size_px:
+            limit[j] = rule.tiny_center_px
+    by_centre = (limit > 0)[None, :]
+    feasible = np.where(by_centre, dist <= limit[None, :], iou >= rule.iou)
     with np.errstate(divide="ignore", invalid="ignore"):
-        tiny_cost = dist / rule.tiny_center_px if rule.tiny_center_px > 0 else dist
-    cost = np.where(tiny, tiny_cost, 1.0 - iou)
+        centre_cost = np.where(limit[None, :] > 0, dist / limit[None, :], dist)
+    cost = np.where(by_centre, centre_cost, 1.0 - iou)
     return feasible, cost
 
 
@@ -394,13 +429,18 @@ def evaluate_detection(
     distance_edges: Sequence[float],
     score_threshold: float,
 ) -> dict[str, Any]:
-    """Q2 metrics: AP, the operating point, recall by size and distance, range error."""
+    """Q2 metrics: AP, the operating point, recall by size and distance, range error.
+
+    Recall by size uses real boxes only; placeholder boxes get their own recall.
+    """
     preds = _index_predictions(gt_frames, pred_frames)
     all_scores: list[float] = []
     all_tp: list[bool] = []
     tp = fp = 0
     gt_sizes: list[float] = []
     gt_hit: list[bool] = []
+    placeholder_hits: dict[str, list[bool]] = {f"{s:g}": [] for s in rule.placeholder_sides}
+    n_gt = 0
     dist_keys: list[float] = []
     dist_hit: list[bool] = []
     range_true: list[float] = []
@@ -430,13 +470,18 @@ def evaluate_detection(
                 range_true.append(r_true)
                 range_pred.append(r_pred)
         for j, d in enumerate(gt.drones):
-            gt_sizes.append(d.size_px)
-            gt_hit.append(bool(hit[j]))
+            n_gt += 1
+            x0, y0, x1, y1 = d.bbox_xyxy
+            k = rule.placeholder_index(x1 - x0, y1 - y0)
+            if k is None:
+                gt_sizes.append(d.size_px)
+                gt_hit.append(bool(hit[j]))
+            else:
+                placeholder_hits[f"{rule.placeholder_sides[k]:g}"].append(bool(hit[j]))
             if d.distance_m is not None:
                 dist_keys.append(d.distance_m)
                 dist_hit.append(bool(hit[j]))
 
-    n_gt = len(gt_sizes)
     r_true = np.asarray(range_true, dtype=float)
     abs_err = np.abs(np.asarray(range_pred, dtype=float) - r_true)
     rel_err = abs_err / r_true if r_true.size else abs_err
@@ -454,6 +499,10 @@ def evaluate_detection(
             "false_positives_per_frame": safe_ratio(fp, len(gt_frames)),
         },
         "recall_by_size": binned_rates(gt_hit, gt_sizes, size_edges),
+        "recall_placeholder_boxes": {
+            side: {"count": len(h), "rate": safe_ratio(sum(h), len(h))}
+            for side, h in placeholder_hits.items()
+        },
         "recall_by_distance": binned_rates(dist_hit, dist_keys, distance_edges),
         "range_error_m": summarize(abs_err),
         "relative_range_error": summarize(rel_err),
@@ -504,10 +553,10 @@ def evaluate_events(
         "precision": safe_ratio(pred_matched.sum(), len(pred_events)),
         "recall_by_kind": {
             k: safe_ratio(gt_matched[gt_kinds == k].sum(), int(np.sum(gt_kinds == k)))
-            for k in (INTERFERENCE, COLLISION)
+            for k in (NEAR_MISS, COLLISION)
         },
         "precision_by_kind": {
             k: safe_ratio(pred_matched[pred_kinds == k].sum(), int(np.sum(pred_kinds == k)))
-            for k in (INTERFERENCE, COLLISION)
+            for k in (NEAR_MISS, COLLISION)
         },
     }

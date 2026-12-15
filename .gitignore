@@ -3,6 +3,9 @@ wingman-kickoff.md
 CLAUDE.md
 .claude/
 
+# Papers are copyrighted; cite them, never commit them
+*.pdf
+
 # Datasets, checkpoints and model weights live on Colab / Google Drive only
 data/
 checkpoints/

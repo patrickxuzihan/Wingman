@@ -25,7 +25,8 @@ DEFAULT_PROTOCOL_PATH = REPO_ROOT / "configs" / "protocol.yaml"
 
 @dataclass(frozen=True)
 class ProximityParams:
-    tau_over_span: tuple[float, float, float]
+    near_miss_horizontal_m: float
+    near_miss_vertical_m: float
     sim_dt_s: float
 
 
@@ -35,6 +36,8 @@ class MatchingParams:
     q2_iou: float
     q2_tiny_size_px: float
     q2_tiny_center_px: float
+    q2_placeholder_sides_px: tuple[float, ...]
+    q2_placeholder_center_px: tuple[float, ...]
     detfly_ap_iou: float
     event_tolerance_s: float
 
@@ -95,14 +98,12 @@ def parse_protocol(raw: Any) -> Protocol:
     )
     configuration = ConfigurationThresholds(**{k: _number(cfg, k) for k in cfg})
 
-    prox = _section(root["proximity"], "proximity", ["tau_over_span", "sim_dt_s"])
-    tau = _numbers(prox, "tau_over_span", length=3)
-    if any(t <= 0 for t in tau):
-        raise ValueError("proximity.tau_over_span must be positive")
-    proximity = ProximityParams(
-        tau_over_span=(tau[0], tau[1], tau[2]),
-        sim_dt_s=_number(prox, "sim_dt_s", positive=True),
+    prox = _section(
+        root["proximity"],
+        "proximity",
+        ["near_miss_horizontal_m", "near_miss_vertical_m", "sim_dt_s"],
     )
+    proximity = ProximityParams(**{k: _number(prox, k, positive=True) for k in prox})
 
     match = _section(
         root["matching"],
@@ -112,15 +113,23 @@ def parse_protocol(raw: Any) -> Protocol:
             "q2_iou",
             "q2_tiny_size_px",
             "q2_tiny_center_px",
+            "q2_placeholder_sides_px",
+            "q2_placeholder_center_px",
             "detfly_ap_iou",
             "event_tolerance_s",
         ],
     )
+    sides = _numbers(match, "q2_placeholder_sides_px")
+    limits = _numbers(match, "q2_placeholder_center_px", length=len(sides))
+    if any(v <= 0 for v in sides + limits):
+        raise ValueError("placeholder sides and centre limits must be positive")
     matching = MatchingParams(
         q1_center_px=_number(match, "q1_center_px", positive=True),
         q2_iou=_fraction(match, "q2_iou"),
         q2_tiny_size_px=_number(match, "q2_tiny_size_px", positive=True),
         q2_tiny_center_px=_number(match, "q2_tiny_center_px", positive=True),
+        q2_placeholder_sides_px=tuple(sides),
+        q2_placeholder_center_px=tuple(limits),
         detfly_ap_iou=_fraction(match, "detfly_ap_iou"),
         event_tolerance_s=_number(match, "event_tolerance_s", non_negative=True),
     )

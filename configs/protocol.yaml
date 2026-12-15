@@ -1,11 +1,12 @@
 # Unified evaluation protocol (GUIDE.md, section 5).
 #
 # Every experiment reads its thresholds, bins and matching rules from this file.
-# The values are initial design choices; they are frozen as version v1 at the end of
-# phase 0b. After that, any change bumps the version and is recorded in notes/.
-# The protocol digest ignores comments and formatting, so only value changes count.
+# Frozen at the end of phase 0b (v2, 2026-12-15). Any later change bumps the version,
+# is recorded in notes/protocol.md, and means re-running the affected experiments.
+# The protocol digest ignores comments and formatting, so only value changes count;
+# tests/test_protocol.py pins the digest of every frozen version.
 
-version: v0
+version: v2
 
 # GUIDE 5.3: configuration classes, derived from the relative position in the
 # observer level frame O.
@@ -15,10 +16,16 @@ configuration:
   phi_0_deg: 30.0     # half-width of the ahead / behind / side sectors
   r_cfg_m: 1.0        # configuration radius; farther neighbours are labelled "far"
 
-# GUIDE 5.4: proximity interference and collision.
+# GUIDE 5.4: near misses and collisions.
 proximity:
-  tau_over_span: [2.0, 2.0, 2.0]   # tau_x, tau_y, tau_z in units of the airframe span D
-  sim_dt_s: 0.5                    # simulation time step
+  # A near miss is a simultaneous loss of both separations between the body centres:
+  # 50 ft and 15 ft, the smallest sNMAC candidate of Weinert et al. (2020) for drones
+  # up to 25 ft wide. It is a published proposal, not an adopted standard.
+  near_miss_horizontal_m: 15.24
+  near_miss_vertical_m: 4.572
+  # Trajectory step. Motion between steps is linear and checked in continuous time, so a
+  # fast head-on pass cannot slip between two samples.
+  sim_dt_s: 0.5
 
 # GUIDE 5.7: matching rules.
 matching:
@@ -26,14 +33,19 @@ matching:
   q2_iou: 0.2                # Q2: min IoU for a match
   q2_tiny_size_px: 8.0       # Q2: ground-truth boxes smaller than this use centre distance
   q2_tiny_center_px: 4.0     # Q2: max centre distance for tiny targets
+  # Q2: AOT approximates small objects by circles of radius 3 and 8 px, i.e. 6x6 and 16x16
+  # boxes. Those placeholder boxes always match on centre distance, with these limits.
+  q2_placeholder_sides_px: [6.0, 16.0]
+  q2_placeholder_center_px: [4.0, 8.0]
   detfly_ap_iou: 0.5         # Q2b: IoU threshold for Det-Fly AP
   event_tolerance_s: 1.0     # Q3: time tolerance when matching events
 
 # GUIDE 5.7: bin edges. Bins are half-open [a, b); the last bin is open-ended.
+# Set from the phase 0b distributions (notes/protocol.md).
 bins:
-  q1_distance_m: [0.0, 0.5, 1.0, 2.0]
-  q2_size_px: [0.0, 8.0, 16.0, 32.0, 64.0]
-  q2_distance_m: [0.0, 100.0, 200.0, 400.0, 800.0]
+  q1_distance_m: [0.0, 0.5, 0.75, 1.0]
+  q2_size_px: [0.0, 8.0, 16.0, 32.0, 64.0]  # real boxes only; placeholders reported apart
+  q2_distance_m: [0.0, 100.0, 200.0, 400.0, 700.0, 1000.0, 2000.0]
 
 # GUIDE 5.6: input resolution.
 input:

@@ -357,7 +357,7 @@ def test_round2_probes_run_end_to_end(round2, tmp_path, probe: str) -> None:
         assert flight["frames"]["best"] == "wxyz/rad/body_to_camera"
         assert flight["level_frame"]["configuration_counts"] == {
             "ahead": 1,
-            "staggered": 1,
+            "vertical_offset": 1,
             "side": 1,
         }
         assert "physical_all/downwash/downwash_all.yaml" not in physical["labels"]

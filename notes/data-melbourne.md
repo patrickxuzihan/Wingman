@@ -10,7 +10,7 @@
 ## 2023 Building Footprints
 
 - 数据集 id：`2023-building-footprints`。
-- 许可：门户写 "CC BY"，链接是 CC BY 4.0 的法律条文。门户的署名字段是空的。TODO：我要确认署名文本，用的时候写进 README。
+- 许可：门户写 "CC BY"，链接是 CC BY 4.0 的法律条文。门户的署名字段是空的，所以第 3 阶段用到时，我按 CC BY 的要求署名 City of Melbourne，并附上数据集链接和许可链接。
 - 记录数：41,701（门户元数据，不是我的结果）。
 - 采集时间：2023 年 5 月；不再更新。门户给的可靠性等级是 "Useful with caveats"。
 - 字段：
@@ -38,4 +38,4 @@
 
 ## 结论
 
-TODO（Colab 探查后填写）
+能用。主要用 2023 Building Footprints，许可 CC BY 4.0，门户提供直接导出。高度单位和坐标参考系在第 3 阶段使用前再确认。
