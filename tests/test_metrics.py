@@ -25,7 +25,7 @@ from wingman.metrics import (
     summarize,
 )
 from wingman.protocol import load_protocol
-from wingman.proximity import COLLISION, INTERFERENCE, Event
+from wingman.proximity import COLLISION, NEAR_MISS, Event
 
 PROTOCOL = load_protocol()
 
@@ -256,23 +256,23 @@ def test_score_threshold_drops_low_confidence_detections() -> None:
 def test_event_matching() -> None:
     tol = PROTOCOL.matching.event_tolerance_s
     gt = [
-        Event(("a", "b"), 0.0, 2.0, INTERFERENCE),
+        Event(("a", "b"), 0.0, 2.0, NEAR_MISS),
         Event(("a", "c"), 5.0, 6.0, COLLISION),
     ]
     pred = [
-        Event(("a", "b"), 2.0 + tol, 4.0, INTERFERENCE),  # gap equal to the tolerance: match
+        Event(("a", "b"), 2.0 + tol, 4.0, NEAR_MISS),  # gap equal to the tolerance: match
         Event(("a", "c"), 6.0 + tol + 0.5, 9.0, COLLISION),  # too late
-        Event(("b", "c"), 0.0, 1.0, INTERFERENCE),  # wrong pair
+        Event(("b", "c"), 0.0, 1.0, NEAR_MISS),  # wrong pair
     ]
     result = evaluate_events(gt, pred, tol)
     assert result["recall"] == 0.5
     assert result["precision"] == pytest.approx(1 / 3)
-    assert result["recall_by_kind"] == {INTERFERENCE: 1.0, COLLISION: 0.0}
-    assert result["precision_by_kind"] == {INTERFERENCE: 0.5, COLLISION: 0.0}
+    assert result["recall_by_kind"] == {NEAR_MISS: 1.0, COLLISION: 0.0}
+    assert result["precision_by_kind"] == {NEAR_MISS: 0.5, COLLISION: 0.0}
 
 
 def test_identical_events_match_perfectly() -> None:
-    events = [Event(("a", "b"), 0.0, 1.0, COLLISION), Event(("a", "b"), 3.0, 4.0, INTERFERENCE)]
+    events = [Event(("a", "b"), 0.0, 1.0, COLLISION), Event(("a", "b"), 3.0, 4.0, NEAR_MISS)]
     result = evaluate_events(events, events, 0.0)
     assert result["recall"] == 1.0
     assert result["precision"] == 1.0

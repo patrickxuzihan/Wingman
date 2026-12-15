@@ -25,7 +25,8 @@ DEFAULT_PROTOCOL_PATH = REPO_ROOT / "configs" / "protocol.yaml"
 
 @dataclass(frozen=True)
 class ProximityParams:
-    tau_over_span: tuple[float, float, float]
+    near_miss_horizontal_m: float
+    near_miss_vertical_m: float
     sim_dt_s: float
 
 
@@ -97,14 +98,12 @@ def parse_protocol(raw: Any) -> Protocol:
     )
     configuration = ConfigurationThresholds(**{k: _number(cfg, k) for k in cfg})
 
-    prox = _section(root["proximity"], "proximity", ["tau_over_span", "sim_dt_s"])
-    tau = _numbers(prox, "tau_over_span", length=3)
-    if any(t <= 0 for t in tau):
-        raise ValueError("proximity.tau_over_span must be positive")
-    proximity = ProximityParams(
-        tau_over_span=(tau[0], tau[1], tau[2]),
-        sim_dt_s=_number(prox, "sim_dt_s", positive=True),
+    prox = _section(
+        root["proximity"],
+        "proximity",
+        ["near_miss_horizontal_m", "near_miss_vertical_m", "sim_dt_s"],
     )
+    proximity = ProximityParams(**{k: _number(prox, k, positive=True) for k in prox})
 
     match = _section(
         root["matching"],

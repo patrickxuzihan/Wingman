@@ -15,7 +15,7 @@ def test_default_protocol_loads() -> None:
     assert protocol.version.startswith("v")
     assert protocol.configuration.theta_s_deg < protocol.configuration.theta_v_deg
     assert protocol.q1_size_wh == (320, 320)
-    assert len(protocol.proximity.tau_over_span) == 3
+    assert protocol.proximity.near_miss_vertical_m < protocol.proximity.near_miss_horizontal_m
     assert len(protocol.digest) == 64
 
 
@@ -59,8 +59,8 @@ def _delete(section: str, key: str):
         (_set("matching", "q2_iou", 1.5), "must be in (0, 1]"),
         (_set("matching", "q1_center_px", "16"), "must be a number"),
         (_set("latency", "timed_runs", True), "positive integer"),
-        (_set("proximity", "tau_over_span", [2.0, 2.0]), "must have 3 entries"),
-        (_set("proximity", "tau_over_span", [2.0, -1.0, 2.0]), "must be positive"),
+        (_set("proximity", "near_miss_horizontal_m", 0.0), "must be positive"),
+        (_set("proximity", "near_miss_vertical_m", "4.5"), "must be a number"),
         (_set("input", "q1_size_wh", [320.5, 320]), "two positive integers"),
         (_set("matching", "q2_placeholder_center_px", [4.0]), "must have 2 entries"),
         (_set("matching", "q2_placeholder_sides_px", [6.0, -16.0]), "must be positive"),
@@ -82,7 +82,10 @@ def test_version_must_be_a_string() -> None:
 
 # Digest of every frozen protocol version. A value change without a version bump fails
 # here; after a bump, add the new version and keep the old ones.
-FROZEN_DIGESTS = {"v1": "d12902e5d00db95f8ab568b3bbd016d096084658ba664c3ebf3e563613e89815"}
+FROZEN_DIGESTS = {
+    "v1": "d12902e5d00db95f8ab568b3bbd016d096084658ba664c3ebf3e563613e89815",
+    "v2": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+}
 
 
 def test_frozen_protocol_has_not_changed() -> None:

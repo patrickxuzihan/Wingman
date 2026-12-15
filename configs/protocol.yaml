@@ -1,12 +1,12 @@
 # Unified evaluation protocol (GUIDE.md, section 5).
 #
 # Every experiment reads its thresholds, bins and matching rules from this file.
-# Frozen as v1 on 2026-12-15, at the end of phase 0b. Any later change bumps the version,
+# Frozen at the end of phase 0b (v2, 2026-12-15). Any later change bumps the version,
 # is recorded in notes/protocol.md, and means re-running the affected experiments.
 # The protocol digest ignores comments and formatting, so only value changes count;
 # tests/test_protocol.py pins the digest of every frozen version.
 
-version: v1
+version: v2
 
 # GUIDE 5.3: configuration classes, derived from the relative position in the
 # observer level frame O.
@@ -16,11 +16,13 @@ configuration:
   phi_0_deg: 30.0     # half-width of the ahead / behind / side sectors
   r_cfg_m: 1.0        # configuration radius; farther neighbours are labelled "far"
 
-# GUIDE 5.4: proximity interference and collision.
+# GUIDE 5.4: near misses and collisions.
 proximity:
-  # tau_x, tau_y, tau_z in units of the airframe span D. Rizvi et al. (2025) give no value;
-  # 6 covers their worked examples (Crazyflie, 30 cm and 50 cm apart). See notes/protocol.md.
-  tau_over_span: [6.0, 6.0, 6.0]
+  # A near miss is a simultaneous loss of both separations between the body centres:
+  # 50 ft and 15 ft, the smallest sNMAC candidate of Weinert et al. (2020) for drones
+  # up to 25 ft wide. It is a published proposal, not an adopted standard.
+  near_miss_horizontal_m: 15.24
+  near_miss_vertical_m: 4.572
   # Trajectory step. Motion between steps is linear and checked in continuous time, so a
   # fast head-on pass cannot slip between two samples.
   sim_dt_s: 0.5

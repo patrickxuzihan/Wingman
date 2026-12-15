@@ -18,7 +18,7 @@ from wingman.assignment import match_with_gate
 from wingman.geometry import angle_between_deg
 from wingman.labels import ALL_LABELS, CONFIG_CLASSES, FAR, configuration_label
 from wingman.protocol import Protocol
-from wingman.proximity import COLLISION, INTERFERENCE, Event
+from wingman.proximity import COLLISION, NEAR_MISS, Event
 
 FloatArray = NDArray[np.float64]
 
@@ -553,10 +553,10 @@ def evaluate_events(
         "precision": safe_ratio(pred_matched.sum(), len(pred_events)),
         "recall_by_kind": {
             k: safe_ratio(gt_matched[gt_kinds == k].sum(), int(np.sum(gt_kinds == k)))
-            for k in (INTERFERENCE, COLLISION)
+            for k in (NEAR_MISS, COLLISION)
         },
         "precision_by_kind": {
             k: safe_ratio(pred_matched[pred_kinds == k].sum(), int(np.sum(pred_kinds == k)))
-            for k in (INTERFERENCE, COLLISION)
+            for k in (NEAR_MISS, COLLISION)
         },
     }
