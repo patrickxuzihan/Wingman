@@ -14,7 +14,7 @@ model stays outside the network. Everything here is numpy; the training code wra
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -22,6 +22,7 @@ from numpy.typing import ArrayLike, NDArray
 from wingman.annotations import DroneAnnotation, FrameAnnotation
 from wingman.datasets.imrclab import LabelledFrame, camera_to_level
 from wingman.opencv_camera import unproject_opencv
+from wingman.q1_config import Augment
 
 STRIDE = 8
 CHANNELS = 4
@@ -44,6 +45,47 @@ def grid_shape(height: int, width: int) -> tuple[int, int]:
     if height % STRIDE or width % STRIDE:
         raise ValueError(f"image sides must be multiples of {STRIDE}")
     return height // STRIDE, width // STRIDE
+
+
+def prepare_input(images: NDArray[np.uint8]) -> Float32:
+    """Network input (N, 1, H, W) in [0, 1] from gray images (N, H, W)."""
+    return images[:, None].astype(np.float32) / 255.0
+
+
+def flip(
+    image: NDArray[np.uint8], frame: FrameAnnotation
+) -> tuple[NDArray[np.uint8], FrameAnnotation]:
+    """Mirror left to right. Distances stay the same; level-frame positions are dropped."""
+    last = frame.width - 1
+    drones = []
+    for d in frame.drones:
+        x0, y0, x1, y1 = d.bbox_xyxy
+        p_camera = None if d.p_camera is None else (-d.p_camera[0], *d.p_camera[1:])
+        drones.append(
+            replace(
+                d,
+                center_uv=(last - d.center_uv[0], d.center_uv[1]),
+                bbox_xyxy=(last - x1, y0, last - x0, y1),
+                p_camera=p_camera,
+                p_level=None,
+            )
+        )
+    return image[:, ::-1], replace(frame, drones=tuple(drones))
+
+
+def augment(
+    image: NDArray[np.uint8], frame: FrameAnnotation, settings: Augment, rng: np.random.Generator
+) -> tuple[NDArray[np.uint8], FrameAnnotation]:
+    """Random mirror, contrast, brightness and noise for training images."""
+    if rng.random() < settings.flip_probability:
+        image, frame = flip(image, frame)
+    pixels = image.astype(np.float32)
+    mean = pixels.mean()
+    pixels = (pixels - mean) * rng.uniform(*settings.contrast) + mean
+    pixels += rng.uniform(*settings.brightness)
+    noise_std = rng.uniform(0.0, settings.max_noise_std)
+    pixels += rng.standard_normal(pixels.shape, dtype=np.float32) * noise_std
+    return np.clip(np.rint(pixels), 0, 255).astype(np.uint8), frame
 
 
 def encode(frame: FrameAnnotation) -> Targets:

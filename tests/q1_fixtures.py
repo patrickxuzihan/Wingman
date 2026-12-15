@@ -2,9 +2,10 @@
 
 import numpy as np
 
-from wingman.datasets.imrclab import rodrigues
+from wingman.datasets.imrclab import labelled_frames, rodrigues
 from wingman.geometry import body_to_world_rotation
 from wingman.opencv_camera import project_opencv
+from wingman.pack import PackedSplit, write_pack
 
 K = [[176.0, 0.0, 158.0], [0.0, 176.3, 161.0], [0.0, 0.0, 1.0]]
 DIST = [-0.081, 0.0, -0.001, -0.0017, 0.0]
@@ -58,3 +59,22 @@ def flight_labels(n: int, seed: int, robot: str = "cf1", max_neighbours: int = 2
         }
     calibration = {robot: {"camera_matrix": K, "dist_coeff": DIST, "rvec": RVEC, "tvec": TVEC}}
     return {"calibration": calibration, "images": images}
+
+
+def draw(frame) -> np.ndarray:
+    """A dark image with a bright square where each neighbour is."""
+    image = np.full((320, 320), 40, np.uint8)
+    for d in frame.annotation.drones:
+        x0, y0, x1, y1 = (int(np.clip(round(x), 0, 320)) for x in d.bbox_xyxy)
+        image[y0:y1, x0:x1] = 220
+    return image
+
+
+def make_pack(directory, name: str, flights: dict[str, int], frames: int = 9) -> PackedSplit:
+    """A packed split with the given flights (name -> seed)."""
+    labelled = []
+    for flight, seed in flights.items():
+        labels = flight_labels(frames, seed)
+        labelled += labelled_frames(labels, sequence_id=flight, image_root=flight)[0]
+    write_pack(directory, name, labelled, draw)
+    return PackedSplit(directory, name)

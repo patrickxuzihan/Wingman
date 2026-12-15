@@ -1,0 +1,5 @@
+# Export, quantization and inference for the models, on top of requirements.txt.
+# PyTorch itself is the version preinstalled on Colab (2.14.1 in December 2026).
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
