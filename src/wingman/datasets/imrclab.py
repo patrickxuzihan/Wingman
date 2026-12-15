@@ -33,13 +33,15 @@ extrinsics convention reproduce ``pos`` before that is relied on.
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
+from dataclasses import dataclass, replace
 from typing import Any
 
 import numpy as np
 
 from wingman.annotations import DroneAnnotation, FrameAnnotation
-from wingman.probe import bin_counts, numeric_summary, project_opencv, top_counts
+from wingman.opencv_camera import project_opencv
+from wingman.probe import bin_counts, numeric_summary, top_counts
 
 SHARE_HOST = "tubcloud.tu-berlin.de"
 SHARE_TOKEN = "Sa5rN5JK7poGawr"
@@ -49,6 +51,7 @@ IMAGE_SIZE_WH = (320, 320)
 
 
 SYNTHETIC_LABEL_FILE_NAME = "dataset.yaml"
+EXCLUSION_FILE_NAME = "filter.yaml"
 
 
 def choose_label_files(yaml_paths: Sequence[str]) -> list[str]:
@@ -76,6 +79,46 @@ def flight_id(label_path: str) -> str:
         i = parts.index("Synchronized-Dataset")
         return "/".join(parts[max(1, i - 2) : i])
     return "/".join(parts[:-1])
+
+
+def flight_label_files(yaml_paths: Sequence[str]) -> dict[str, str]:
+    """Flight (or synthetic set) -> its full label file.
+
+    Most flights use ``dataset_all.yaml``. Downwash flights 12-23 use ``downwash<NN>.yaml``
+    instead, so any other label file next to the images is accepted when it is the only one.
+    """
+    by_flight: dict[str, list[str]] = {}
+    for path in yaml_paths:
+        parts = path.split("/")
+        in_flight = len(parts) >= 2 and parts[-2] == "Synchronized-Dataset"
+        if (in_flight and parts[-1] != EXCLUSION_FILE_NAME) or parts[
+            -1
+        ] == SYNTHETIC_LABEL_FILE_NAME:
+            by_flight.setdefault(flight_id(path), []).append(path)
+    chosen = {}
+    for flight, paths in sorted(by_flight.items()):
+        standard = [p for p in paths if p.endswith("/" + LABEL_FILE_NAME)]
+        candidates = standard or paths
+        if len(candidates) != 1:
+            raise ValueError(f"{flight}: expected one label file, found {sorted(paths)}")
+        chosen[flight] = candidates[0]
+    return chosen
+
+
+def exclusion_file(label_path: str) -> str:
+    """Where the authors list the outlier images of a flight; some flights have no list."""
+    return label_path.rsplit("/", 1)[0] + "/" + EXCLUSION_FILE_NAME
+
+
+def excluded_images(data: Any) -> set[str]:
+    """Image keys in a flight's ``filter.yaml``, which lists the images to leave out.
+
+    The group-level ``*_filter.yaml`` and ``teleop1000.yaml`` are something else: random
+    subsets balanced by the number of visible neighbours. They are not used here.
+    """
+    if not isinstance(data, Mapping) or not isinstance(data.get("exclude"), list):
+        raise ValueError("expected an 'exclude' list")
+    return {str(name) for name in data["exclude"]}
 
 
 def _vector(value: Any, n: int) -> np.ndarray | None:
@@ -427,3 +470,77 @@ def to_frame_annotations(
             )
         )
     return frames, dict(skipped)
+
+
+# ---------------------------------------------------------------------------
+# Labelled frames for training and evaluation
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True, eq=False)
+class LabelledFrame:
+    """One image with its annotation and everything needed to interpret predictions."""
+
+    annotation: FrameAnnotation
+    image_path: str
+    camera_matrix: np.ndarray
+    dist_coeffs: np.ndarray
+    rvec: np.ndarray
+    tvec: np.ndarray
+    quaternion: np.ndarray  # observer attitude, (w, x, y, z)
+
+
+def labelled_frames(
+    data: Any,
+    *,
+    sequence_id: str,
+    image_root: str,
+    exclude: Collection[str] = (),
+) -> tuple[list[LabelledFrame], dict[str, int]]:
+    """Usable frames of one label file, and how many were dropped for which reason.
+
+    ``exclude`` holds image keys the authors marked as outliers. Frames without a
+    calibration or pose are dropped, and so are frames where a neighbour lost its label,
+    because an unlabelled drone in the picture would count as a false detection.
+    """
+    images = {k: e for k, e in (_images(data) or {}).items() if isinstance(e, Mapping)}
+    calibration = data.get("calibration") if isinstance(data, Mapping) else None
+    calibration = calibration if isinstance(calibration, Mapping) else {}
+    annotations, _ = to_frame_annotations({**data, "images": images}, quaternion_order="wxyz")
+    frames: list[LabelledFrame] = []
+    dropped: Counter[str] = Counter()
+    for (key, entry), annotation in zip(images.items(), annotations, strict=True):
+        if key in exclude:
+            dropped["excluded_by_authors"] += 1
+            continue
+        calib = calibration.get(entry.get("calibration"))
+        calib = calib if isinstance(calib, Mapping) else {}
+        k = _vector(calib.get("camera_matrix"), 9)
+        dist = _vector(calib.get("dist_coeff"), 5)
+        rvec, tvec = _vector(calib.get("rvec"), 3), _vector(calib.get("tvec"), 3)
+        pose = _vector(entry.get("pose"), 7)
+        if any(v is None for v in (k, dist, rvec, tvec)):
+            dropped["no_calibration"] += 1
+            continue
+        if pose is None or np.linalg.norm(pose[3:]) < 0.5:
+            dropped["no_pose"] += 1
+            continue
+        if len(annotation.drones) != len(entry.get("visible_neighbors") or []) or any(
+            d.p_level is None for d in annotation.drones
+        ):
+            dropped["incomplete_neighbour"] += 1
+            continue
+        frames.append(
+            LabelledFrame(
+                annotation=replace(
+                    annotation, frame_id=f"{sequence_id}/{key}", sequence_id=sequence_id
+                ),
+                image_path=f"{image_root}/{key}",
+                camera_matrix=k.reshape(3, 3),
+                dist_coeffs=dist,
+                rvec=rvec,
+                tvec=tvec,
+                quaternion=pose[3:],
+            )
+        )
+    return frames, dict(dropped)

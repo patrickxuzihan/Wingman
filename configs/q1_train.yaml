@@ -1,0 +1,30 @@
+# Training and export settings for the Q1 models (IMRCLab). Read by scripts/train_q1.py,
+# scripts/evaluate_q1.py and scripts/latency_q1.py. Accuracy rules live in protocol.yaml.
+
+widths: [8, 16, 32]     # channel multiplier of the small network, one model each
+batch_size: 64
+num_workers: 2
+weight_decay: 1.0e-4
+warmup_steps: 200
+
+# Stages run in order, each starting from the weights of the one before.
+stages:
+  - {name: synthetic, split: synthetic_train, epochs: 10, lr: 2.0e-3}
+  - {name: real, split: train, epochs: 40, lr: 1.0e-3}
+
+loss:
+  offset_weight: 1.0
+  distance_weight: 1.0
+
+augment:
+  flip_probability: 0.5
+  contrast: [0.6, 1.4]
+  brightness: [-30.0, 30.0]   # in gray levels, 0-255
+  max_noise_std: 8.0
+
+# int8: activations uint8, weights int8 per channel. 7-bit weight range, because CPUs
+# without VNNI instructions can overflow with the full range and Colab's CPU varies.
+quantization:
+  calibration_split: train
+  calibration_frames: 256     # evenly spaced over the split; ids are stored with the results
+  reduce_range: true

@@ -31,5 +31,5 @@
 
 - `requirements.txt` 按上表锁定 numpy、pyyaml、matplotlib、pillow，这样在 Colab 上安装时不会换掉预装版本。
 - torch 用 Colab 预装的版本。GPU 运行时的 torch 是 CUDA 版，版本号可能和 CPU 运行时不同；第 1 阶段第一次用 GPU 运行时，我会再记录一次。
-- onnx 和 onnxruntime 在第 1 阶段加入，到时锁版本。
+- 第 1 阶段加入 onnx 1.23.2、onnxscript 0.7.2、onnxruntime 1.32.0，锁在 `requirements-ml.txt`（2026-12-16 查的最新稳定版，支持 Python 3.13；在 Colab 上是否能一起工作，第一次运行后补记）。torch 2.14 的 ONNX 导出需要 onnxscript。
 - 本地开发环境用同样的版本，Python 用 3.12（项目支持 3.10–3.13）。

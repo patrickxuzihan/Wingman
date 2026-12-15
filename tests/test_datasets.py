@@ -6,7 +6,8 @@ import yaml
 
 from wingman.datasets import aot, detfly, dronedet, imrclab, melbourne
 from wingman.geometry import body_to_world_rotation
-from wingman.probe import load_yaml_lenient, project_opencv
+from wingman.opencv_camera import project_opencv
+from wingman.probe import load_yaml_lenient
 from wingman.protocol import load_protocol
 
 PROTOCOL = load_protocol()
