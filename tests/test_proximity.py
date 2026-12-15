@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from wingman.protocol import load_protocol
 from wingman.proximity import (
     COLLISION,
     INTERFERENCE,
@@ -99,3 +100,20 @@ def test_event_validation() -> None:
         Event(("a", "b"), 2.0, 1.0, COLLISION)
     with pytest.raises(ValueError, match="two different drones"):
         extract_events([0.0], [1], ("a", "a"))
+
+
+@pytest.mark.parametrize(
+    ("offset_m", "expected"),
+    [
+        ((0.0, 0.0, 0.3), ProximityState.INTERFERENCE),  # Rizvi et al. 2025, Fig. 8a
+        ((0.3, 0.3, 0.3), ProximityState.INTERFERENCE),  # Fig. 8b, with a 30 cm offset
+        ((0.0, 0.0, 0.5), ProximityState.INTERFERENCE),  # Section I scenario
+        ((0.0, 0.0, 0.02), ProximityState.COLLISION),
+        ((0.0, 0.0, 0.8), ProximityState.CLEAR),
+    ],
+)
+def test_protocol_thresholds_cover_the_published_examples(offset_m, expected) -> None:
+    span, height = 0.092, 0.029  # Crazyflie 2.1, Table II of the paper
+    half = half_extents(span, height)
+    tau = interference_thresholds(span, span, load_protocol().proximity.tau_over_span)
+    assert proximity_state(offset_m, half, half, tau) == expected

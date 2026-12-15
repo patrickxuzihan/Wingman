@@ -78,3 +78,14 @@ def test_version_must_be_a_string() -> None:
     raw["version"] = 1
     with pytest.raises(ValueError, match="version"):
         parse_protocol(raw)
+
+
+# Digest of every frozen protocol version. A value change without a version bump fails
+# here; after a bump, add the new version and keep the old ones.
+FROZEN_DIGESTS = {"v1": "d12902e5d00db95f8ab568b3bbd016d096084658ba664c3ebf3e563613e89815"}
+
+
+def test_frozen_protocol_has_not_changed() -> None:
+    protocol = load_protocol()
+    assert protocol.version in FROZEN_DIGESTS
+    assert protocol.digest == FROZEN_DIGESTS[protocol.version]

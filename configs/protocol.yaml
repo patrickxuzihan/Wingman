@@ -1,11 +1,12 @@
 # Unified evaluation protocol (GUIDE.md, section 5).
 #
 # Every experiment reads its thresholds, bins and matching rules from this file.
-# The values are initial design choices; they are frozen as version v1 at the end of
-# phase 0b. After that, any change bumps the version and is recorded in notes/.
-# The protocol digest ignores comments and formatting, so only value changes count.
+# Frozen as v1 on 2026-12-15, at the end of phase 0b. Any later change bumps the version,
+# is recorded in notes/protocol.md, and means re-running the affected experiments.
+# The protocol digest ignores comments and formatting, so only value changes count;
+# tests/test_protocol.py pins the digest of every frozen version.
 
-version: v0
+version: v1
 
 # GUIDE 5.3: configuration classes, derived from the relative position in the
 # observer level frame O.
@@ -17,8 +18,12 @@ configuration:
 
 # GUIDE 5.4: proximity interference and collision.
 proximity:
-  tau_over_span: [2.0, 2.0, 2.0]   # tau_x, tau_y, tau_z in units of the airframe span D
-  sim_dt_s: 0.5                    # simulation time step
+  # tau_x, tau_y, tau_z in units of the airframe span D. Rizvi et al. (2025) give no value;
+  # 6 covers their worked examples (Crazyflie, 30 cm and 50 cm apart). See notes/protocol.md.
+  tau_over_span: [6.0, 6.0, 6.0]
+  # Trajectory step. Motion between steps is linear and checked in continuous time, so a
+  # fast head-on pass cannot slip between two samples.
+  sim_dt_s: 0.5
 
 # GUIDE 5.7: matching rules.
 matching:
