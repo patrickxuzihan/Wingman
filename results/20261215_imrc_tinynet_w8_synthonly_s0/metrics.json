@@ -1,0 +1,9249 @@
+{
+ "model": {
+  "name": "tinynet_w8_synthonly",
+  "width": 8,
+  "variant": "synthonly",
+  "n_parameters": 18436,
+  "onnx_bytes": 144112,
+  "onnx_sha256": "04ca15057f258cfe6bcdc8cb2d24b7ef6854104d4983d577a1a9ac3ad206db9e"
+ },
+ "threshold": 0.41297420859336853,
+ "splits": {
+  "val": {
+   "frames": 2322,
+   "overall": {
+    "protocol_version": "v2",
+    "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+    "detection": {
+     "true_positives": 89,
+     "false_positives": 1087,
+     "false_negatives": 906,
+     "precision": 0.07568027210884354,
+     "recall": 0.08944723618090453
+    },
+    "errors": {
+     "distance_m": {
+      "count": 89,
+      "mean": 0.2777530768232969,
+      "median": 0.28647545396530766,
+      "p90": 0.4590296891932202
+     },
+     "relative_distance": {
+      "count": 89,
+      "mean": 0.4306246036876138,
+      "median": 0.4128614162645927,
+      "p90": 0.7263444085420261
+     },
+     "bearing_deg": {
+      "count": 89,
+      "mean": 1.4455616384234227,
+      "median": 1.3860128414915494,
+      "p90": 2.4921566896311824
+     },
+     "position_m": {
+      "count": 89,
+      "mean": 0.2790611949069351,
+      "median": 0.28708568497590164,
+      "p90": 0.4606120834296684
+     }
+    },
+    "errors_by_distance": {
+     "distance_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 0.3296511361003804,
+       "median": 0.3296511361003804,
+       "p90": 0.3296511361003804
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 65,
+       "mean": 0.29587455004197616,
+       "median": 0.29233078676883206,
+       "p90": 0.47955255160116966
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 22,
+       "mean": 0.23371655169569613,
+       "median": 0.2512587599530355,
+       "p90": 0.3672790679981892
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 1,
+       "mean": 0.016762811139280354,
+       "median": 0.016762811139280354,
+       "p90": 0.016762811139280354
+      }
+     ],
+     "relative_distance": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 0.6613287476045556,
+       "median": 0.6613287476045556,
+       "p90": 0.6613287476045556
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 65,
+       "mean": 0.48381962134035744,
+       "median": 0.49086674543053294,
+       "p90": 0.7803278265127316
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 22,
+       "mean": 0.281805139716419,
+       "median": 0.3094244155606755,
+       "p90": 0.46018373395271306
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 1,
+       "mean": 0.016272519708617948,
+       "median": 0.016272519708617948,
+       "p90": 0.016272519708617948
+      }
+     ],
+     "bearing_deg": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 2.6715077842836727,
+       "median": 2.6715077842836727,
+       "p90": 2.6715077842836727
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 65,
+       "mean": 1.4045444143022516,
+       "median": 1.3860128414915494,
+       "p90": 2.2217306712972555
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 22,
+       "mean": 1.513032689686723,
+       "median": 1.3139257307995913,
+       "p90": 2.5180498483842824
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 1,
+       "mean": 1.4013719326466647,
+       "median": 1.4013719326466647,
+       "p90": 1.4013719326466647
+      }
+     ],
+     "position_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 0.3310092637631871,
+       "median": 0.3310092637631871,
+       "p90": 0.3310092637631871
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 65,
+       "mean": 0.2967288922082122,
+       "median": 0.29299471559587315,
+       "p90": 0.48025779187250556
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 22,
+       "mean": 0.23581675007208228,
+       "median": 0.2523471890231625,
+       "p90": 0.3685643900873783
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 1,
+       "mean": 0.030090587834434072,
+       "median": 0.030090587834434072,
+       "p90": 0.030090587834434072
+      }
+     ]
+    },
+    "configuration": {
+     "count": 88,
+     "accuracy": 0.7045454545454546,
+     "macro_f1": 0.5583190394511149,
+     "classes": [
+      "above",
+      "below",
+      "ahead",
+      "behind",
+      "side",
+      "level_offset",
+      "vertical_offset",
+      "far"
+     ],
+     "confusion_matrix": [
+      [
+       19,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       43,
+       19
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "per_sequence": {
+    "random_flight/13": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 301,
+      "false_negatives": 33,
+      "precision": 0.0033112582781456954,
+      "recall": 0.029411764705882353
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.25166817597203783,
+       "median": 0.25166817597203783,
+       "p90": 0.25166817597203783
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 0.33850729388028505,
+       "median": 0.33850729388028505,
+       "p90": 0.33850729388028505
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 1.0274896398423685,
+       "median": 1.0274896398423685,
+       "p90": 1.0274896398423685
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.2521404278598129,
+       "median": 0.2521404278598129,
+       "p90": 0.2521404278598129
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.25166817597203783,
+        "median": 0.25166817597203783,
+        "p90": 0.25166817597203783
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.33850729388028505,
+        "median": 0.33850729388028505,
+        "p90": 0.33850729388028505
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 1.0274896398423685,
+        "median": 1.0274896398423685,
+        "p90": 1.0274896398423685
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.2521404278598129,
+        "median": 0.2521404278598129,
+        "p90": 0.2521404278598129
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight/21": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 3,
+      "false_negatives": 70,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight/29": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 8,
+      "false_negatives": 80,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/03": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 36,
+      "false_negatives": 65,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/13": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 29,
+      "false_negatives": 117,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/15": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 7,
+      "false_positives": 248,
+      "false_negatives": 129,
+      "precision": 0.027450980392156862,
+      "recall": 0.051470588235294115
+     },
+     "errors": {
+      "distance_m": {
+       "count": 7,
+       "mean": 0.4218608345639831,
+       "median": 0.4150034884492799,
+       "p90": 0.5203461808021004
+      },
+      "relative_distance": {
+       "count": 7,
+       "mean": 0.6870359644296231,
+       "median": 0.6732304267225766,
+       "p90": 0.8125540632891116
+      },
+      "bearing_deg": {
+       "count": 7,
+       "mean": 2.0940796350872573,
+       "median": 1.9198936424886324,
+       "p90": 2.8144087554961215
+      },
+      "position_m": {
+       "count": 7,
+       "mean": 0.4229788602341508,
+       "median": 0.4158626387812729,
+       "p90": 0.5219564148063415
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.3296511361003804,
+        "median": 0.3296511361003804,
+        "p90": 0.3296511361003804
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 6,
+        "mean": 0.43722911764125033,
+        "median": 0.4358504074372783,
+        "p90": 0.5264049500549368
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.6613287476045556,
+        "median": 0.6613287476045556,
+        "p90": 0.6613287476045556
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 6,
+        "mean": 0.6913205005671342,
+        "median": 0.6880014468678796,
+        "p90": 0.8397273197162841
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 2.6715077842836727,
+        "median": 2.6715077842836727,
+        "p90": 2.6715077842836727
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 6,
+        "mean": 1.9978416102211878,
+        "median": 1.850705799308232,
+        "p90": 2.844166982828259
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.3310092637631871,
+        "median": 0.3310092637631871,
+        "p90": 0.3310092637631871
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 6,
+        "mean": 0.4383071263126448,
+        "median": 0.43714718052321944,
+        "p90": 0.5278358326571835
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 7,
+      "accuracy": 0.2857142857142857,
+      "macro_f1": 0.4,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/13": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 8,
+      "false_positives": 23,
+      "false_negatives": 255,
+      "precision": 0.25806451612903225,
+      "recall": 0.030418250950570342
+     },
+     "errors": {
+      "distance_m": {
+       "count": 8,
+       "mean": 0.3380272286035312,
+       "median": 0.3687099594481381,
+       "p90": 0.4418245977758156
+      },
+      "relative_distance": {
+       "count": 8,
+       "mean": 0.6232692029056277,
+       "median": 0.6407290570646391,
+       "p90": 0.846059623786293
+      },
+      "bearing_deg": {
+       "count": 8,
+       "mean": 1.5334695479241665,
+       "median": 1.4714236646702947,
+       "p90": 2.3893049778786417
+      },
+      "position_m": {
+       "count": 8,
+       "mean": 0.3389611399891341,
+       "median": 0.3691969345286216,
+       "p90": 0.44213613864092083
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 8,
+        "mean": 0.3380272286035312,
+        "median": 0.3687099594481381,
+        "p90": 0.4418245977758156
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 8,
+        "mean": 0.6232692029056277,
+        "median": 0.6407290570646391,
+        "p90": 0.846059623786293
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 8,
+        "mean": 1.5334695479241665,
+        "median": 1.4714236646702947,
+        "p90": 2.3893049778786417
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 8,
+        "mean": 0.3389611399891341,
+        "median": 0.3691969345286216,
+        "p90": 0.44213613864092083
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.9333333333333333,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/teleop4": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 3,
+      "false_negatives": 99,
+      "precision": 0.25,
+      "recall": 0.01
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.6031013106587579,
+       "median": 0.6031013106587579,
+       "p90": 0.6031013106587579
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 1.0771056382067126,
+       "median": 1.0771056382067126,
+       "p90": 1.0771056382067126
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 1.3148652054737981,
+       "median": 1.3148652054737981,
+       "p90": 1.3148652054737981
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.6033855590871369,
+       "median": 0.6033855590871369,
+       "p90": 0.6033855590871369
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.6031013106587579,
+        "median": 0.6031013106587579,
+        "p90": 0.6031013106587579
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 1.0771056382067126,
+        "median": 1.0771056382067126,
+        "p90": 1.0771056382067126
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 1.3148652054737981,
+        "median": 1.3148652054737981,
+        "p90": 1.3148652054737981
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.6033855590871369,
+        "median": 0.6033855590871369,
+        "p90": 0.6033855590871369
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/teleop8": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 72,
+      "false_positives": 436,
+      "false_negatives": 58,
+      "precision": 0.14173228346456693,
+      "recall": 0.5538461538461539
+     },
+     "errors": {
+      "distance_m": {
+       "count": 72,
+       "mean": 0.25288903722036804,
+       "median": 0.2537411093533886,
+       "p90": 0.4138157115181763
+      },
+      "relative_distance": {
+       "count": 72,
+       "mean": 0.37659126974803125,
+       "median": 0.36178960859345094,
+       "p90": 0.6389136509751268
+      },
+      "bearing_deg": {
+       "count": 72,
+       "mean": 1.3803655159078376,
+       "median": 1.3244229827245795,
+       "p90": 2.319808832348346
+      },
+      "position_m": {
+       "count": 72,
+       "mean": 0.2542830446974742,
+       "median": 0.25401149963310615,
+       "p90": 0.4141622049870586
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 49,
+        "mean": 0.2663159945188144,
+        "median": 0.2544840810939727,
+        "p90": 0.44359602014681415
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 22,
+        "mean": 0.23371655169569613,
+        "median": 0.2512587599530355,
+        "p90": 0.3672790679981892
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 1,
+        "mean": 0.016762811139280354,
+        "median": 0.016762811139280354,
+        "p90": 0.016762811139280354
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 49,
+        "mean": 0.4265017515997635,
+        "median": 0.43175302278352057,
+        "p90": 0.7196495599085917
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 22,
+        "mean": 0.281805139716419,
+        "median": 0.3094244155606755,
+        "p90": 0.46018373395271306
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 1,
+        "mean": 0.016272519708617948,
+        "median": 0.016272519708617948,
+        "p90": 0.016272519708617948
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 49,
+        "mean": 1.3203719599920354,
+        "median": 1.3200539692424382,
+        "p90": 2.0919664096288364
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 22,
+        "mean": 1.513032689686723,
+        "median": 1.3139257307995913,
+        "p90": 2.5180498483842824
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 1,
+        "mean": 1.4013719326466647,
+        "median": 1.4013719326466647,
+        "p90": 1.4013719326466647
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 49,
+        "mean": 0.2671493903836306,
+        "median": 0.25470832871727644,
+        "p90": 0.44386718233778566
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 22,
+        "mean": 0.23581675007208228,
+        "median": 0.2523471890231625,
+        "p90": 0.3685643900873783
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 1,
+        "mean": 0.030090587834434072,
+        "median": 0.030090587834434072,
+        "p90": 0.030090587834434072
+       }
+      ]
+     },
+     "configuration": {
+      "count": 71,
+      "accuracy": 0.7323943661971831,
+      "macro_f1": 0.8476621417797888,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        14
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "test": {
+   "frames": 2799,
+   "overall": {
+    "protocol_version": "v2",
+    "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+    "detection": {
+     "true_positives": 65,
+     "false_positives": 1253,
+     "false_negatives": 1849,
+     "precision": 0.04931714719271624,
+     "recall": 0.03396029258098224
+    },
+    "errors": {
+     "distance_m": {
+      "count": 65,
+      "mean": 0.32963742457905193,
+      "median": 0.34300317895502985,
+      "p90": 0.5030670359009256
+     },
+     "relative_distance": {
+      "count": 65,
+      "mean": 0.4993687217100212,
+      "median": 0.48346157401485934,
+      "p90": 0.7949131906804012
+     },
+     "bearing_deg": {
+      "count": 65,
+      "mean": 1.494552024397092,
+      "median": 1.198466931710813,
+      "p90": 3.155097230766129
+     },
+     "position_m": {
+      "count": 65,
+      "mean": 0.33116357150958114,
+      "median": 0.3436428524397323,
+      "p90": 0.5037163768464155
+     }
+    },
+    "errors_by_distance": {
+     "distance_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 6,
+       "mean": 0.3615503834178875,
+       "median": 0.30269429132519476,
+       "p90": 0.6587139301111563
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 36,
+       "mean": 0.3559229490767386,
+       "median": 0.3790177590086318,
+       "p90": 0.5013427903497987
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 20,
+       "mean": 0.2940750636978725,
+       "median": 0.2830180267027044,
+       "p90": 0.45623253931942537
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 3,
+       "mean": 0.18746761880366877,
+       "median": 0.1891420640414313,
+       "p90": 0.2591919483657481
+      }
+     ],
+     "relative_distance": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 6,
+       "mean": 0.7490831071437642,
+       "median": 0.6321253633168498,
+       "p90": 1.3267634532427377
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 36,
+       "mean": 0.5595734325591507,
+       "median": 0.5926092817441431,
+       "p90": 0.8124961018007965
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 20,
+       "mean": 0.3658321134667012,
+       "median": 0.3416869572689116,
+       "p90": 0.5722822722436238
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 3,
+       "mean": 0.16772747560845036,
+       "median": 0.16931663781954145,
+       "p90": 0.23082456890949743
+      }
+     ],
+     "bearing_deg": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 6,
+       "mean": 2.2756455813847873,
+       "median": 2.389909791814973,
+       "p90": 3.903060512659043
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 36,
+       "mean": 1.304238648930957,
+       "median": 1.0501813008331338,
+       "p90": 2.308769412354122
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 20,
+       "mean": 1.577619013020109,
+       "median": 1.2645689444478487,
+       "p90": 2.585267164322998
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 3,
+       "mean": 1.6623454918618765,
+       "median": 0.9132886529537658,
+       "p90": 2.7826261358302986
+      }
+     ],
+     "position_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 6,
+       "mean": 0.3633374918441996,
+       "median": 0.3029066147825188,
+       "p90": 0.6604923908177871
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 36,
+       "mean": 0.356880718378233,
+       "median": 0.379697441659547,
+       "p90": 0.5018557896600442
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 20,
+       "mean": 0.29587499935416517,
+       "median": 0.2836648306981981,
+       "p90": 0.4569267043922691
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 3,
+       "mean": 0.19346711611929482,
+       "median": 0.18983702259851726,
+       "p90": 0.2596152868925015
+      }
+     ]
+    },
+    "configuration": {
+     "count": 62,
+     "accuracy": 0.4032258064516129,
+     "macro_f1": 0.4868191721132898,
+     "classes": [
+      "above",
+      "below",
+      "ahead",
+      "behind",
+      "side",
+      "level_offset",
+      "vertical_offset",
+      "far"
+     ],
+     "confusion_matrix": [
+      [
+       10,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       14,
+       17
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "per_sequence": {
+    "random_flight/10": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 2,
+      "false_positives": 341,
+      "false_negatives": 38,
+      "precision": 0.0058309037900874635,
+      "recall": 0.05
+     },
+     "errors": {
+      "distance_m": {
+       "count": 2,
+       "mean": 0.30065671633543667,
+       "median": 0.30065671633543667,
+       "p90": 0.3240765179975629
+      },
+      "relative_distance": {
+       "count": 2,
+       "mean": 0.4417939824472765,
+       "median": 0.4417939824472765,
+       "p90": 0.4592772008852901
+      },
+      "bearing_deg": {
+       "count": 2,
+       "mean": 0.40711154515362524,
+       "median": 0.40711154515362524,
+       "p90": 0.4984336348994254
+      },
+      "position_m": {
+       "count": 2,
+       "mean": 0.30071747353684475,
+       "median": 0.30071747353684475,
+       "p90": 0.32416303123518475
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 2,
+        "mean": 0.30065671633543667,
+        "median": 0.30065671633543667,
+        "p90": 0.3240765179975629
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 2,
+        "mean": 0.4417939824472765,
+        "median": 0.4417939824472765,
+        "p90": 0.4592772008852901
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 2,
+        "mean": 0.40711154515362524,
+        "median": 0.40711154515362524,
+        "p90": 0.4984336348994254
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 2,
+        "mean": 0.30071747353684475,
+        "median": 0.30071747353684475,
+        "p90": 0.32416303123518475
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.6666666666666666,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight/18": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 2,
+      "false_positives": 358,
+      "false_negatives": 83,
+      "precision": 0.005555555555555556,
+      "recall": 0.023529411764705882
+     },
+     "errors": {
+      "distance_m": {
+       "count": 2,
+       "mean": 0.31814565437069486,
+       "median": 0.31814565437069486,
+       "p90": 0.37504859247693695
+      },
+      "relative_distance": {
+       "count": 2,
+       "mean": 0.3949826017602284,
+       "median": 0.3949826017602284,
+       "p90": 0.46854754535361537
+      },
+      "bearing_deg": {
+       "count": 2,
+       "mean": 2.586569054792014,
+       "median": 2.586569054792014,
+       "p90": 3.7604225707276377
+      },
+      "position_m": {
+       "count": 2,
+       "mean": 0.3195304963086506,
+       "median": 0.3195304963086506,
+       "p90": 0.37700700312132523
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.31814565437069486,
+        "median": 0.31814565437069486,
+        "p90": 0.37504859247693695
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.3949826017602284,
+        "median": 0.3949826017602284,
+        "p90": 0.46854754535361537
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 2.586569054792014,
+        "median": 2.586569054792014,
+        "p90": 3.7604225707276377
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.3195304963086506,
+        "median": 0.3195304963086506,
+        "p90": 0.37700700312132523
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.6666666666666666,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight/25": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 10,
+      "false_negatives": 97,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight/30": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 6,
+      "false_negatives": 86,
+      "precision": 0.14285714285714285,
+      "recall": 0.011494252873563218
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.6986539132630498,
+       "median": 0.6986539132630498,
+       "p90": 0.6986539132630498
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 1.4028718306737593,
+       "median": 1.4028718306737593,
+       "p90": 1.4028718306737593
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 3.475894737816176,
+       "median": 3.475894737816176,
+       "p90": 3.475894737816176
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.7002213664531212,
+       "median": 0.7002213664531212,
+       "p90": 0.7002213664531212
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.6986539132630498,
+        "median": 0.6986539132630498,
+        "p90": 0.6986539132630498
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 1.4028718306737593,
+        "median": 1.4028718306737593,
+        "p90": 1.4028718306737593
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 3.475894737816176,
+        "median": 3.475894737816176,
+        "p90": 3.475894737816176
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.7002213664531212,
+        "median": 0.7002213664531212,
+        "p90": 0.7002213664531212
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/06": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 11,
+      "false_negatives": 245,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/11": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 40,
+      "false_negatives": 153,
+      "precision": 0.024390243902439025,
+      "recall": 0.006493506493506494
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.05082267039810956,
+       "median": 0.05082267039810956,
+       "p90": 0.05082267039810956
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 0.12275618557815404,
+       "median": 0.12275618557815404,
+       "p90": 0.12275618557815404
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 3.972112832029579,
+       "median": 3.972112832029579,
+       "p90": 3.972112832029579
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.05749204315286139,
+       "median": 0.05749204315286139,
+       "p90": 0.05749204315286139
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.05082267039810956,
+        "median": 0.05082267039810956,
+        "p90": 0.05082267039810956
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.12275618557815404,
+        "median": 0.12275618557815404,
+        "p90": 0.12275618557815404
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 3.972112832029579,
+        "median": 3.972112832029579,
+        "p90": 3.972112832029579
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.05749204315286139,
+        "median": 0.05749204315286139,
+        "p90": 0.05749204315286139
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "random_flight_ng/16": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 10,
+      "false_positives": 209,
+      "false_negatives": 204,
+      "precision": 0.045662100456621,
+      "recall": 0.04672897196261682
+     },
+     "errors": {
+      "distance_m": {
+       "count": 10,
+       "mean": 0.3521970210987429,
+       "median": 0.3529082045228843,
+       "p90": 0.48254366991445385
+      },
+      "relative_distance": {
+       "count": 10,
+       "mean": 0.6073328470340986,
+       "median": 0.5435858280230201,
+       "p90": 0.839687226133574
+      },
+      "bearing_deg": {
+       "count": 10,
+       "mean": 1.5529174119076468,
+       "median": 1.453466142453989,
+       "p90": 2.9056552676018934
+      },
+      "position_m": {
+       "count": 10,
+       "mean": 0.35309204410771156,
+       "median": 0.35369466423350515,
+       "p90": 0.48276315190394387
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 4,
+        "mean": 0.3549564292115413,
+        "median": 0.30269429132519476,
+        "p90": 0.5474474061775245
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 4,
+        "mean": 0.3649726121790628,
+        "median": 0.3529082045228843,
+        "p90": 0.43377974521932255
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.32112702271250626,
+        "median": 0.32112702271250626,
+        "p90": 0.42588946263910066
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 4,
+        "mean": 0.7422176566526679,
+        "median": 0.6321253633168498,
+        "p90": 1.1136657925856688
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 4,
+        "mean": 0.5856585561451477,
+        "median": 0.5616022912681985,
+        "p90": 0.715599293862131
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.38091180957486187,
+        "median": 0.38091180957486187,
+        "p90": 0.5267205339693045
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 4,
+        "mean": 1.5514664796157422,
+        "median": 0.9439929591022247,
+        "p90": 3.074983189046086
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 4,
+        "mean": 1.0935926509035676,
+        "median": 1.1056126862390743,
+        "p90": 1.7667937044544844
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 2.4744687984996134,
+        "median": 2.4744687984996134,
+        "p90": 2.736897713720406
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 4,
+        "mean": 0.3555778853648037,
+        "median": 0.3029066147825188,
+        "p90": 0.5488516320995421
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 4,
+        "mean": 0.36540003072910454,
+        "median": 0.35369466423350515,
+        "p90": 0.43403943786967486
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 2,
+        "mean": 0.3235043883507411,
+        "median": 0.3235043883507411,
+        "p90": 0.4269601942172848
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 10,
+      "accuracy": 0.6,
+      "macro_f1": 0.7636363636363637,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/12": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 37,
+      "false_positives": 225,
+      "false_negatives": 293,
+      "precision": 0.14122137404580154,
+      "recall": 0.11212121212121212
+     },
+     "errors": {
+      "distance_m": {
+       "count": 37,
+       "mean": 0.33038271549463843,
+       "median": 0.3459607257793891,
+       "p90": 0.48969921919878595
+      },
+      "relative_distance": {
+       "count": 37,
+       "mean": 0.47127377232616163,
+       "median": 0.5135491061520041,
+       "p90": 0.7228927393482295
+      },
+      "bearing_deg": {
+       "count": 37,
+       "mean": 1.2206074801845876,
+       "median": 1.084479522185081,
+       "p90": 2.076107576664801
+      },
+      "position_m": {
+       "count": 37,
+       "mean": 0.33173906042541157,
+       "median": 0.34661253491173116,
+       "p90": 0.4905038036141578
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 24,
+        "mean": 0.3349306092280428,
+        "median": 0.3790177590086318,
+        "p90": 0.48346827790664487
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 10,
+        "mean": 0.3623422995417586,
+        "median": 0.34448195236720947,
+        "p90": 0.5030751997796638
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 3,
+        "mean": 0.18746761880366877,
+        "median": 0.1891420640414313,
+        "p90": 0.2591919483657481
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 24,
+        "mean": 0.5134911788104405,
+        "median": 0.5714129419374621,
+        "p90": 0.7391496316892916
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 10,
+        "mean": 0.4610158857792057,
+        "median": 0.4289366801899138,
+        "p90": 0.6631712748934401
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 3,
+        "mean": 0.16772747560845036,
+        "median": 0.16931663781954145,
+        "p90": 0.23082456890949743
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 24,
+        "mean": 1.2234362702545247,
+        "median": 0.968076885661274,
+        "p90": 2.1696569572494093
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 10,
+        "mean": 1.0812969805135513,
+        "median": 1.168049526757025,
+        "p90": 1.32784715601104
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 3,
+        "mean": 1.6623454918618765,
+        "median": 0.9132886529537658,
+        "p90": 2.7826261358302986
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 24,
+        "mean": 0.33604217991768537,
+        "median": 0.379697441659547,
+        "p90": 0.4838618007049902
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 10,
+        "mean": 0.3628931569357894,
+        "median": 0.3451276936757317,
+        "p90": 0.5033394079946106
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 3,
+        "mean": 0.19346711611929482,
+        "median": 0.18983702259851726,
+        "p90": 0.2596152868925015
+       }
+      ]
+     },
+     "configuration": {
+      "count": 34,
+      "accuracy": 0.38235294117647056,
+      "macro_f1": 0.552536231884058,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/15": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 11,
+      "false_positives": 53,
+      "false_negatives": 467,
+      "precision": 0.171875,
+      "recall": 0.02301255230125523
+     },
+     "errors": {
+      "distance_m": {
+       "count": 11,
+       "mean": 0.28913404366551027,
+       "median": 0.21946771936451792,
+       "p90": 0.5234513664565796
+      },
+      "relative_distance": {
+       "count": 11,
+       "mean": 0.4355732418373767,
+       "median": 0.2580238629242008,
+       "p90": 0.8698833152995412
+      },
+      "bearing_deg": {
+       "count": 11,
+       "mean": 1.791561951780843,
+       "median": 1.8488415617243623,
+       "p90": 2.5611296334115967
+      },
+      "position_m": {
+       "count": 11,
+       "mean": 0.291598867844208,
+       "median": 0.220945880676419,
+       "p90": 0.5240895716501793
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 5,
+        "mean": 0.44018831118942997,
+        "median": 0.5093752334298693,
+        "p90": 0.568595223988246
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 6,
+        "mean": 0.16325548739557708,
+        "median": 0.16932164612756284,
+        "p90": 0.2314061197804727
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 5,
+        "mean": 0.7273222142678718,
+        "median": 0.829486306950852,
+        "p90": 0.9460862633768166
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 6,
+        "mean": 0.19244909814529754,
+        "median": 0.2001127519831971,
+        "p90": 0.27201452537361687
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 5,
+        "mean": 1.8179693441811722,
+        "median": 1.8004604275018543,
+        "p90": 2.868444207861357
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 6,
+        "mean": 1.7695557914472353,
+        "median": 1.8537907356199508,
+        "p90": 2.5068886719274333
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 5,
+        "mean": 0.44101777957593236,
+        "median": 0.5102941395657564,
+        "p90": 0.5700987182655575
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 6,
+        "mean": 0.16708310806777116,
+        "median": 0.17288804880640934,
+        "p90": 0.23218370707199637
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 11,
+      "accuracy": 0.2727272727272727,
+      "macro_f1": 0.41666666666666663,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "teleop/teleop5": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 183,
+      "precision": 1.0,
+      "recall": 0.005434782608695652
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.5127461079552867,
+       "median": 0.5127461079552867,
+       "p90": 0.5127461079552867
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 0.958022019864348,
+       "median": 0.958022019864348,
+       "p90": 0.958022019864348
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 3.3116804605784718,
+       "median": 3.3116804605784718,
+       "p90": 3.3116804605784718
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.5145695757221715,
+       "median": 0.5145695757221715,
+       "p90": 0.5145695757221715
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.5127461079552867,
+        "median": 0.5127461079552867,
+        "p90": 0.5127461079552867
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.958022019864348,
+        "median": 0.958022019864348,
+        "p90": 0.958022019864348
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 3.3116804605784718,
+        "median": 3.3116804605784718,
+        "p90": 3.3116804605784718
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.5145695757221715,
+        "median": 0.5145695757221715,
+        "p90": 0.5145695757221715
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "test_downwash": {
+   "frames": 3959,
+   "overall": {
+    "protocol_version": "v2",
+    "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+    "detection": {
+     "true_positives": 2,
+     "false_positives": 1212,
+     "false_negatives": 667,
+     "precision": 0.0016474464579901153,
+     "recall": 0.0029895366218236174
+    },
+    "errors": {
+     "distance_m": {
+      "count": 2,
+      "mean": 0.5795968180081696,
+      "median": 0.5795968180081696,
+      "p90": 0.6553042173826416
+     },
+     "relative_distance": {
+      "count": 2,
+      "mean": 1.3403195505485486,
+      "median": 1.3403195505485486,
+      "p90": 1.751899977013813
+     },
+     "bearing_deg": {
+      "count": 2,
+      "mean": 2.840043430986843,
+      "median": 2.840043430986843,
+      "p90": 3.5399785084803415
+     },
+     "position_m": {
+      "count": 2,
+      "mean": 0.5805656004418777,
+      "median": 0.5805656004418777,
+      "p90": 0.6564376648935769
+     }
+    },
+    "errors_by_distance": {
+     "distance_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 0.6742310672262595,
+       "median": 0.6742310672262595,
+       "p90": 0.6742310672262595
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 1,
+       "mean": 0.4849625687900797,
+       "median": 0.4849625687900797,
+       "p90": 0.4849625687900797
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     ],
+     "relative_distance": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 1.8547950836301292,
+       "median": 1.8547950836301292,
+       "p90": 1.8547950836301292
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 1,
+       "mean": 0.8258440174669678,
+       "median": 0.8258440174669678,
+       "p90": 0.8258440174669678
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     ],
+     "bearing_deg": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 3.714962277853716,
+       "median": 3.714962277853716,
+       "p90": 3.714962277853716
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 1,
+       "mean": 1.96512458411997,
+       "median": 1.96512458411997,
+       "p90": 1.96512458411997
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     ],
+     "position_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 1,
+       "mean": 0.6754056810065017,
+       "median": 0.6754056810065017,
+       "p90": 0.6754056810065017
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 1,
+       "mean": 0.48572551987725365,
+       "median": 0.48572551987725365,
+       "p90": 0.48572551987725365
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     ]
+    },
+    "configuration": {
+     "count": 2,
+     "accuracy": 0.0,
+     "macro_f1": 0.0,
+     "classes": [
+      "above",
+      "below",
+      "ahead",
+      "behind",
+      "side",
+      "level_offset",
+      "vertical_offset",
+      "far"
+     ],
+     "confusion_matrix": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "per_sequence": {
+    "downwash/12": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 289,
+      "false_negatives": 63,
+      "precision": 0.0034482758620689655,
+      "recall": 0.015625
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.6742310672262595,
+       "median": 0.6742310672262595,
+       "p90": 0.6742310672262595
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 1.8547950836301292,
+       "median": 1.8547950836301292,
+       "p90": 1.8547950836301292
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 3.714962277853716,
+       "median": 3.714962277853716,
+       "p90": 3.714962277853716
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.6754056810065017,
+       "median": 0.6754056810065017,
+       "p90": 0.6754056810065017
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.6742310672262595,
+        "median": 0.6742310672262595,
+        "p90": 0.6742310672262595
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 1.8547950836301292,
+        "median": 1.8547950836301292,
+        "p90": 1.8547950836301292
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 3.714962277853716,
+        "median": 3.714962277853716,
+        "p90": 3.714962277853716
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 1,
+        "mean": 0.6754056810065017,
+        "median": 0.6754056810065017,
+        "p90": 0.6754056810065017
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/13": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 279,
+      "false_negatives": 69,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/14": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 259,
+      "false_negatives": 84,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/15": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 241,
+      "false_negatives": 37,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/16": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1,
+      "false_positives": 41,
+      "false_negatives": 74,
+      "precision": 0.023809523809523808,
+      "recall": 0.013333333333333334
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1,
+       "mean": 0.4849625687900797,
+       "median": 0.4849625687900797,
+       "p90": 0.4849625687900797
+      },
+      "relative_distance": {
+       "count": 1,
+       "mean": 0.8258440174669678,
+       "median": 0.8258440174669678,
+       "p90": 0.8258440174669678
+      },
+      "bearing_deg": {
+       "count": 1,
+       "mean": 1.96512458411997,
+       "median": 1.96512458411997,
+       "p90": 1.96512458411997
+      },
+      "position_m": {
+       "count": 1,
+       "mean": 0.48572551987725365,
+       "median": 0.48572551987725365,
+       "p90": 0.48572551987725365
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.4849625687900797,
+        "median": 0.4849625687900797,
+        "p90": 0.4849625687900797
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.8258440174669678,
+        "median": 0.8258440174669678,
+        "p90": 0.8258440174669678
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 1.96512458411997,
+        "median": 1.96512458411997,
+        "p90": 1.96512458411997
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 1,
+        "mean": 0.48572551987725365,
+        "median": 0.48572551987725365,
+        "p90": 0.48572551987725365
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/17": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 56,
+      "false_negatives": 67,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/18": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 29,
+      "false_negatives": 70,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/19": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 18,
+      "false_negatives": 70,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/20": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 31,
+      "precision": null,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/21": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 33,
+      "precision": null,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/22": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 50,
+      "precision": null,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    "downwash/23": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 19,
+      "precision": null,
+      "recall": 0.0
+     },
+     "errors": {
+      "distance_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "relative_distance": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "bearing_deg": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      },
+      "position_m": {
+       "count": 0,
+       "mean": null,
+       "median": null,
+       "p90": null
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "p90": null
+       }
+      ]
+     },
+     "configuration": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "synthetic_test": {
+   "frames": 1500,
+   "overall": {
+    "protocol_version": "v2",
+    "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+    "detection": {
+     "true_positives": 1434,
+     "false_positives": 105,
+     "false_negatives": 66,
+     "precision": 0.9317738791423001,
+     "recall": 0.956
+    },
+    "errors": {
+     "distance_m": {
+      "count": 1434,
+      "mean": 0.06109940543904504,
+      "median": 0.04239596239152668,
+      "p90": 0.13346197765296583
+     },
+     "relative_distance": {
+      "count": 1434,
+      "mean": 0.09758005529533978,
+      "median": 0.07026546022349126,
+      "p90": 0.19911656558336555
+     },
+     "bearing_deg": {
+      "count": 1434,
+      "mean": 0.39665097420249884,
+      "median": 0.31343132630499304,
+      "p90": 0.7306130680973586
+     },
+     "position_m": {
+      "count": 1434,
+      "mean": 0.06156664187839223,
+      "median": 0.042722170750079044,
+      "p90": 0.1337066623651293
+     }
+    },
+    "errors_by_distance": {
+     "distance_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 375,
+       "mean": 0.046963002206320166,
+       "median": 0.03264300740614123,
+       "p90": 0.09238538883698992
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 484,
+       "mean": 0.05371089654311975,
+       "median": 0.03851780205565769,
+       "p90": 0.12258749079841222
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 422,
+       "mean": 0.06834582823388699,
+       "median": 0.055519958304176664,
+       "p90": 0.14093594196701134
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 153,
+       "mean": 0.09913338647483817,
+       "median": 0.08659593973287416,
+       "p90": 0.221582393816549
+      }
+     ],
+     "relative_distance": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 375,
+       "mean": 0.13646655875145924,
+       "median": 0.08641646627643919,
+       "p90": 0.26138423901247454
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 484,
+       "mean": 0.08604865287310914,
+       "median": 0.0629261126955741,
+       "p90": 0.19245114686479398
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 422,
+       "mean": 0.0797298998463287,
+       "median": 0.0648660894257786,
+       "p90": 0.16608875030740916
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 153,
+       "mean": 0.08798218324172864,
+       "median": 0.07581976416788591,
+       "p90": 0.19985016725074728
+      }
+     ],
+     "bearing_deg": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 375,
+       "mean": 0.5205004225298622,
+       "median": 0.38846514389331965,
+       "p90": 1.025378746568873
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 484,
+       "mean": 0.35904893582956204,
+       "median": 0.2911861113050208,
+       "p90": 0.6444492632655757
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 422,
+       "mean": 0.3506610930204346,
+       "median": 0.3003802423320596,
+       "p90": 0.6582781087973565
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 153,
+       "mean": 0.33889655138270325,
+       "median": 0.30156890573756434,
+       "p90": 0.629465851710694
+      }
+     ],
+     "position_m": [
+      {
+       "bin": "[0, 0.5)",
+       "count": 375,
+       "mean": 0.047276223092292305,
+       "median": 0.03278084548873433,
+       "p90": 0.09241867644920923
+      },
+      {
+       "bin": "[0.5, 0.75)",
+       "count": 484,
+       "mean": 0.05414827632007183,
+       "median": 0.03876445577155556,
+       "p90": 0.1226302429299641
+      },
+      {
+       "bin": "[0.75, 1)",
+       "count": 422,
+       "mean": 0.06891924826682674,
+       "median": 0.05598330396078585,
+       "p90": 0.1409465672009061
+      },
+      {
+       "bin": "[1, inf)",
+       "count": 153,
+       "mean": 0.09977968814698811,
+       "median": 0.08662623479258383,
+       "p90": 0.2217557676727759
+      }
+     ]
+    },
+    "configuration": {
+     "count": 1281,
+     "accuracy": 0.9640905542544886,
+     "macro_f1": 0.9727251978238487,
+     "classes": [
+      "above",
+      "below",
+      "ahead",
+      "behind",
+      "side",
+      "level_offset",
+      "vertical_offset",
+      "far"
+     ],
+     "confusion_matrix": [
+      [
+       229,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       241,
+       0,
+       0,
+       4,
+       0,
+       15
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       110,
+       0,
+       2
+      ],
+      [
+       3,
+       0,
+       4,
+       0,
+       0,
+       0,
+       655,
+       13
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "per_sequence": {
+    "blender_test500": {
+     "protocol_version": "v2",
+     "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+     "detection": {
+      "true_positives": 1434,
+      "false_positives": 105,
+      "false_negatives": 66,
+      "precision": 0.9317738791423001,
+      "recall": 0.956
+     },
+     "errors": {
+      "distance_m": {
+       "count": 1434,
+       "mean": 0.06109940543904504,
+       "median": 0.04239596239152668,
+       "p90": 0.13346197765296583
+      },
+      "relative_distance": {
+       "count": 1434,
+       "mean": 0.09758005529533978,
+       "median": 0.07026546022349126,
+       "p90": 0.19911656558336555
+      },
+      "bearing_deg": {
+       "count": 1434,
+       "mean": 0.39665097420249884,
+       "median": 0.31343132630499304,
+       "p90": 0.7306130680973586
+      },
+      "position_m": {
+       "count": 1434,
+       "mean": 0.06156664187839223,
+       "median": 0.042722170750079044,
+       "p90": 0.1337066623651293
+      }
+     },
+     "errors_by_distance": {
+      "distance_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 375,
+        "mean": 0.046963002206320166,
+        "median": 0.03264300740614123,
+        "p90": 0.09238538883698992
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 484,
+        "mean": 0.05371089654311975,
+        "median": 0.03851780205565769,
+        "p90": 0.12258749079841222
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 422,
+        "mean": 0.06834582823388699,
+        "median": 0.055519958304176664,
+        "p90": 0.14093594196701134
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 153,
+        "mean": 0.09913338647483817,
+        "median": 0.08659593973287416,
+        "p90": 0.221582393816549
+       }
+      ],
+      "relative_distance": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 375,
+        "mean": 0.13646655875145924,
+        "median": 0.08641646627643919,
+        "p90": 0.26138423901247454
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 484,
+        "mean": 0.08604865287310914,
+        "median": 0.0629261126955741,
+        "p90": 0.19245114686479398
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 422,
+        "mean": 0.0797298998463287,
+        "median": 0.0648660894257786,
+        "p90": 0.16608875030740916
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 153,
+        "mean": 0.08798218324172864,
+        "median": 0.07581976416788591,
+        "p90": 0.19985016725074728
+       }
+      ],
+      "bearing_deg": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 375,
+        "mean": 0.5205004225298622,
+        "median": 0.38846514389331965,
+        "p90": 1.025378746568873
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 484,
+        "mean": 0.35904893582956204,
+        "median": 0.2911861113050208,
+        "p90": 0.6444492632655757
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 422,
+        "mean": 0.3506610930204346,
+        "median": 0.3003802423320596,
+        "p90": 0.6582781087973565
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 153,
+        "mean": 0.33889655138270325,
+        "median": 0.30156890573756434,
+        "p90": 0.629465851710694
+       }
+      ],
+      "position_m": [
+       {
+        "bin": "[0, 0.5)",
+        "count": 375,
+        "mean": 0.047276223092292305,
+        "median": 0.03278084548873433,
+        "p90": 0.09241867644920923
+       },
+       {
+        "bin": "[0.5, 0.75)",
+        "count": 484,
+        "mean": 0.05414827632007183,
+        "median": 0.03876445577155556,
+        "p90": 0.1226302429299641
+       },
+       {
+        "bin": "[0.75, 1)",
+        "count": 422,
+        "mean": 0.06891924826682674,
+        "median": 0.05598330396078585,
+        "p90": 0.1409465672009061
+       },
+       {
+        "bin": "[1, inf)",
+        "count": 153,
+        "mean": 0.09977968814698811,
+        "median": 0.08662623479258383,
+        "p90": 0.2217557676727759
+       }
+      ]
+     },
+     "configuration": {
+      "count": 1281,
+      "accuracy": 0.9640905542544886,
+      "macro_f1": 0.9727251978238487,
+      "classes": [
+       "above",
+       "below",
+       "ahead",
+       "behind",
+       "side",
+       "level_offset",
+       "vertical_offset",
+       "far"
+      ],
+      "confusion_matrix": [
+       [
+        229,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        241,
+        0,
+        0,
+        4,
+        0,
+        15
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        110,
+        0,
+        2
+       ],
+       [
+        3,
+        0,
+        4,
+        0,
+        0,
+        0,
+        655,
+        13
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  }
+ }
+}

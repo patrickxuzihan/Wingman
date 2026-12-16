@@ -13,6 +13,7 @@ CORE_MODULES = [
     "wingman",
     "wingman.annotations",
     "wingman.assignment",
+    "wingman.baselines",
     "wingman.datasets.aot",
     "wingman.datasets.detfly",
     "wingman.datasets.dronedet",
@@ -35,6 +36,7 @@ CORE_MODULES = [
     "wingman.runinfo",
     "wingman.splits",
     "wingman.synth",
+    "wingman.weights",
 ]
 
 

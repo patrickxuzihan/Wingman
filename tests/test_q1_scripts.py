@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import zipfile
 
 import numpy as np
 import pytest
@@ -95,6 +96,83 @@ def test_evaluation_and_latency_with_stand_ins(tmp_path, monkeypatch) -> None:
     assert evaluate.main([*common, "--pack-dir", str(packs)]) == 0
     assert exports == [*widths, 16]
     assert run_name(16, 0) in {p.name for p in checkpoints.iterdir()}
+
+
+def test_published_baselines_with_stand_ins(tmp_path, monkeypatch) -> None:
+    packs, results, checkpoints = (tmp_path / d for d in ("packs", "results", "checkpoints"))
+    make_packs(packs)
+    options = "weights: /home/someone/models/yolo/blender/weights/best.pt\nepochs: 50\n"
+    with zipfile.ZipFile(tmp_path / "models.zip", "w") as zf:
+        for name in ("yolo/real-run/weights/best.pt", "yolo/real-run/weights/last.pt",
+                     "yolo/blender50k/weights/best.pt", "locanet/blender-3k.h5"):  # fmt: skip
+            zf.writestr(f"models/{name}", b"weights")
+        zf.writestr("models/yolo/real-run/opt.yaml", options)
+    script = _script("evaluate_baselines_q1")
+
+    def build(method, weights, onnx_path, size_wh):
+        assert weights.read_bytes() == b"weights"
+        if "blender50k" in onnx_path.name:
+            raise ValueError("another architecture")
+        onnx_path.parent.mkdir(parents=True, exist_ok=True)
+        onnx_path.write_bytes(onnx_path.name.encode())
+
+        def detector(pack):
+            frames = [pack.frame(i).annotation for i in range(len(pack))]
+            return [
+                [
+                    q1.Detection(d.center_uv, float(np.linalg.norm(d.p_camera)), 0.8)
+                    for d in frame.drones
+                ]
+                for frame in frames
+            ]
+
+        return detector, 1234
+
+    monkeypatch.setattr(script, "build_detector", build)
+    args = [
+        "--pack-dir", str(packs), "--archive-dir", str(tmp_path), "--results-root", str(results),
+        "--checkpoint-root", str(checkpoints), "--preview-dir", str(tmp_path / "previews"),
+    ]  # fmt: skip
+    assert script.main(args) == 0
+    names = {p.name.split("_", 2)[2]: p for p in results.iterdir()}
+    assert set(names) == {"yolo_real_run", "locanet_blender_3k"}
+    settings = (names["yolo_real_run"] / "config.yaml").read_text(encoding="utf-8")
+    assert yaml.safe_load(settings)["training_by_the_authors"]["started_from"] == "blender"
+    assert "/home" not in settings
+    metrics = json.loads((names["yolo_real_run"] / "metrics.json").read_text())
+    assert metrics["splits"]["test_downwash"]["overall"]["detection"]["recall"] == 1.0
+    assert len(list((tmp_path / "previews").glob("*.png"))) == 2
+
+    report = _script("report_q1")
+    baselines = report.load_baselines(results)
+    assert [b["model"]["name"] for b in baselines] == ["locanet_blender_3k", "yolo_real_run"]
+    assert report.baseline_problems(baselines) == []
+    baselines[0]["splits"]["synthetic_test"]["overall"]["detection"]["recall"] = 0.1
+    assert len(report.baseline_problems(baselines)) == 1
+    ours = report.load_runs(REPO_ROOT / "results")  # the committed first run
+    report.write_tables(tmp_path / "tables.md", ours, baselines, [])
+    tables = (tmp_path / "tables.md").read_text(encoding="utf-8")
+    section = tables.split("## Published baselines")[1].split("\n## ")[0]
+    assert section.count("| yolo_real_run |") == 3
+    assert section.count("| tinynet_w32_float |") == 3
+
+
+def test_profile_helpers() -> None:
+    profile = _script("profile_q1")
+    info = "processor : 0\nflags\t\t: fpu avx2 avx512f\n"
+    features = profile.cpu_features(info)
+    assert features["avx2"] and not features["avx512_vnni"]
+    assert profile.cpu_features("no flags here") is None
+    events = [
+        {"cat": "Session", "name": "model_run", "dur": 99, "args": {}},
+        {"cat": "Node", "name": "a_fence_before", "dur": 99, "args": {"op_name": "Conv"}},
+        *[{"cat": "Node", "name": "a_kernel_time", "dur": 2000, "args": {"op_name": "Conv"}}] * 4,
+        *[{"cat": "Node", "name": "b_kernel_time", "dur": 500, "args": {"op_name": "Add"}}] * 2,
+    ]
+    assert profile.time_by_operator(events, runs=2) == [
+        {"operator": "Conv", "ms_per_run": 4.0, "nodes": 2},
+        {"operator": "Add", "ms_per_run": 0.5, "nodes": 1},
+    ]
 
 
 def test_the_whole_q1_pipeline(tmp_path) -> None:

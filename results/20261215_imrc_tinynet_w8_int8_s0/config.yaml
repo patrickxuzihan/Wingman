@@ -1,0 +1,299 @@
+script: scripts/evaluate_q1.py
+width: 8
+variant: int8
+seed: 0
+test_splits:
+- test
+- test_downwash
+- synthetic_test
+training:
+  augment:
+    brightness:
+    - -30.0
+    - 30.0
+    contrast:
+    - 0.6
+    - 1.4
+    flip_probability: 0.5
+    max_noise_std: 8.0
+  batch_size: 64
+  loss:
+    distance_weight: 1.0
+    offset_weight: 1.0
+  num_workers: 2
+  quantization:
+    calibration_frames: 256
+    calibration_split: train
+    reduce_range: true
+  stages:
+  - epochs: 10
+    lr: 0.002
+    name: synthetic
+    split: synthetic_train
+  - epochs: 40
+    lr: 0.001
+    name: real
+    split: train
+  warmup_steps: 200
+  weight_decay: 0.0001
+  widths:
+  - 8
+  - 16
+  - 32
+calibration_frame_ids:
+- random_flight/02/0/cf8_00006.jpg
+- random_flight/02/0/cf8_00047.jpg
+- random_flight/02/0/cf8_00090.jpg
+- random_flight/02/0/cf8_00139.jpg
+- random_flight/02/1/cf8_00110.jpg
+- random_flight/03/0/cf7_00039.jpg
+- random_flight/03/0/cf7_00086.jpg
+- random_flight/03/0/cf7_00151.jpg
+- random_flight/04/0/cf7_00025.jpg
+- random_flight/04/0/cf7_00071.jpg
+- random_flight/04/0/cf7_00120.jpg
+- random_flight/04/1/cf7_00112.jpg
+- random_flight/05/0/cf7_00041.jpg
+- random_flight/05/0/cf7_00090.jpg
+- random_flight/05/0/cf7_00135.jpg
+- random_flight/07/0/cf8_00018.jpg
+- random_flight/07/0/cf8_00061.jpg
+- random_flight/07/0/cf8_00104.jpg
+- random_flight/07/0/cf8_00157.jpg
+- random_flight/07/0/cf8_00204.jpg
+- random_flight/08/0/cf6_00024.jpg
+- random_flight/08/0/cf6_00114.jpg
+- random_flight/08/1/cf6_00071.jpg
+- random_flight/09/0/cf6_00022.jpg
+- random_flight/09/0/cf8_00009.jpg
+- random_flight/09/0/cf8_00050.jpg
+- random_flight/09/0/cf8_00094.jpg
+- random_flight/09/0/cf8_00138.jpg
+- random_flight/09/1/cf6_00057.jpg
+- random_flight/11/0/cf6_00046.jpg
+- random_flight/11/0/cf6_00126.jpg
+- random_flight/11/0/cf8_00019.jpg
+- random_flight/11/0/cf8_00064.jpg
+- random_flight/11/0/cf8_00121.jpg
+- random_flight/11/1/cf6_00070.jpg
+- random_flight/12/0/cf6_00012.jpg
+- random_flight/12/0/cf6_00053.jpg
+- random_flight/12/0/cf6_00103.jpg
+- random_flight/12/0/cf6_00150.jpg
+- random_flight/12/0/cf8_00033.jpg
+- random_flight/12/0/cf8_00079.jpg
+- random_flight/12/0/cf8_00122.jpg
+- random_flight/12/0/cf8_00169.jpg
+- random_flight/15/0/cf6_00031.jpg
+- random_flight/15/0/cf6_00073.jpg
+- random_flight/15/0/cf6_00126.jpg
+- random_flight/15/0/cf6_00166.jpg
+- random_flight/15/0/cf8_00042.jpg
+- random_flight/15/0/cf8_00106.jpg
+- random_flight/15/1/cf6_00107.jpg
+- random_flight/16/0/cf6_00019.jpg
+- random_flight/16/0/cf6_00059.jpg
+- random_flight/16/0/cf6_00101.jpg
+- random_flight/16/0/cf6_00143.jpg
+- random_flight/16/0/cf6_00185.jpg
+- random_flight/16/0/cf6_00225.jpg
+- random_flight/17/0/cf6_00011.jpg
+- random_flight/17/0/cf6_00052.jpg
+- random_flight/17/0/cf6_00102.jpg
+- random_flight/17/0/cf6_00160.jpg
+- random_flight/17/0/cf6_00200.jpg
+- random_flight/17/0/cf8_00052.jpg
+- random_flight/17/0/cf8_00113.jpg
+- random_flight/17/0/cf8_00179.jpg
+- random_flight/17/1/cf8_00054.jpg
+- random_flight/19/0/cf6_00038.jpg
+- random_flight/19/0/cf6_00093.jpg
+- random_flight/19/0/cf6_00178.jpg
+- random_flight/19/0/cf8_00033.jpg
+- random_flight/19/0/cf8_00111.jpg
+- random_flight/19/0/cf8_00173.jpg
+- random_flight/19/1/cf6_00101.jpg
+- random_flight/19/2/cf8_00069.jpg
+- random_flight/20/0/cf7_00086.jpg
+- random_flight/20/0/cf7_00156.jpg
+- random_flight/20/1/cf7_00146.jpg
+- random_flight/22/0/cf7_00055.jpg
+- random_flight/22/0/cf7_00116.jpg
+- random_flight/22/1/cf7_00039.jpg
+- random_flight/22/2/cf7_00187.jpg
+- random_flight/23/0/cf7_00093.jpg
+- random_flight/23/0/cf7_00155.jpg
+- random_flight/23/1/cf7_00166.jpg
+- random_flight/24/0/cf7_00041.jpg
+- random_flight/24/0/cf7_00100.jpg
+- random_flight/24/1/cf7_00022.jpg
+- random_flight/24/2/cf7_00170.jpg
+- random_flight/26/0/cf7_00063.jpg
+- random_flight/26/0/cf7_00130.jpg
+- random_flight/26/1/cf7_00138.jpg
+- random_flight/27/0/cf7_00040.jpg
+- random_flight/27/1/cf7_00008.jpg
+- random_flight/27/3/cf7_00014.jpg
+- random_flight/28/0/cf7_00064.jpg
+- random_flight/28/1/cf7_00029.jpg
+- random_flight/31/0/cf7_00051.jpg
+- random_flight/31/0/cf7_00115.jpg
+- random_flight/31/0/cf7_00193.jpg
+- random_flight/31/1/cf7_00189.jpg
+- random_flight_ng/01/0/cf7_00011.jpg
+- random_flight_ng/01/0/cf7_00055.jpg
+- random_flight_ng/01/0/cf7_00098.jpg
+- random_flight_ng/01/0/cf7_00144.jpg
+- random_flight_ng/01/0/cf7_00187.jpg
+- random_flight_ng/02/0/cf7_00013.jpg
+- random_flight_ng/02/0/cf7_00053.jpg
+- random_flight_ng/02/0/cf7_00098.jpg
+- random_flight_ng/02/0/cf7_00140.jpg
+- random_flight_ng/02/0/cf7_00194.jpg
+- random_flight_ng/02/0/cf7_00253.jpg
+- random_flight_ng/02/0/cf7_00313.jpg
+- random_flight_ng/02/1/cf7_00143.jpg
+- random_flight_ng/02/1/cf7_00295.jpg
+- random_flight_ng/04/0/cf7_00038.jpg
+- random_flight_ng/04/0/cf7_00084.jpg
+- random_flight_ng/04/0/cf7_00138.jpg
+- random_flight_ng/04/0/cf7_00186.jpg
+- random_flight_ng/04/0/cf7_00241.jpg
+- random_flight_ng/04/0/cf7_00292.jpg
+- random_flight_ng/04/0/cf7_00337.jpg
+- random_flight_ng/04/1/cf7_00110.jpg
+- random_flight_ng/04/1/cf7_00304.jpg
+- random_flight_ng/05/0/cf7_00094.jpg
+- random_flight_ng/05/0/cf7_00161.jpg
+- random_flight_ng/05/0/cf7_00232.jpg
+- random_flight_ng/05/1/cf7_00011.jpg
+- random_flight_ng/05/1/cf7_00092.jpg
+- random_flight_ng/05/1/cf7_00238.jpg
+- random_flight_ng/05/1/cf7_00325.jpg
+- random_flight_ng/05/1/cf7_00365.jpg
+- random_flight_ng/05/3/cf7_00211.jpg
+- random_flight_ng/07/0/cf7_00110.jpg
+- random_flight_ng/07/0/cf7_00176.jpg
+- random_flight_ng/07/0/cf7_00240.jpg
+- random_flight_ng/07/0/cf7_00301.jpg
+- random_flight_ng/07/1/cf7_00045.jpg
+- random_flight_ng/07/1/cf7_00215.jpg
+- random_flight_ng/07/1/cf7_00322.jpg
+- random_flight_ng/07/2/cf7_00192.jpg
+- random_flight_ng/08/0/cf7_00081.jpg
+- random_flight_ng/08/0/cf7_00142.jpg
+- random_flight_ng/08/0/cf7_00208.jpg
+- random_flight_ng/08/0/cf7_00267.jpg
+- random_flight_ng/08/0/cf7_00342.jpg
+- random_flight_ng/08/1/cf7_00042.jpg
+- random_flight_ng/08/1/cf7_00210.jpg
+- random_flight_ng/08/1/cf7_00340.jpg
+- random_flight_ng/08/1/cf7_00386.jpg
+- random_flight_ng/09/0/cf7_00050.jpg
+- random_flight_ng/09/0/cf7_00112.jpg
+- random_flight_ng/09/0/cf7_00179.jpg
+- random_flight_ng/09/0/cf7_00241.jpg
+- random_flight_ng/09/0/cf7_00313.jpg
+- random_flight_ng/09/1/cf7_00040.jpg
+- random_flight_ng/09/1/cf7_00177.jpg
+- random_flight_ng/09/2/cf7_00068.jpg
+- random_flight_ng/09/2/cf7_00332.jpg
+- random_flight_ng/10/0/cf8_00017.jpg
+- random_flight_ng/10/0/cf8_00057.jpg
+- random_flight_ng/10/0/cf8_00106.jpg
+- random_flight_ng/10/0/cf8_00177.jpg
+- random_flight_ng/10/0/cf8_00241.jpg
+- random_flight_ng/10/0/cf8_00295.jpg
+- random_flight_ng/10/0/cf8_00352.jpg
+- random_flight_ng/10/0/cf8_00393.jpg
+- random_flight_ng/10/1/cf8_00139.jpg
+- random_flight_ng/10/1/cf8_00280.jpg
+- random_flight_ng/12/0/cf8_00012.jpg
+- random_flight_ng/12/0/cf8_00053.jpg
+- random_flight_ng/12/0/cf8_00123.jpg
+- random_flight_ng/12/0/cf8_00167.jpg
+- random_flight_ng/12/0/cf8_00221.jpg
+- random_flight_ng/12/0/cf8_00271.jpg
+- random_flight_ng/12/0/cf8_00315.jpg
+- random_flight_ng/12/0/cf8_00362.jpg
+- random_flight_ng/12/1/cf8_00083.jpg
+- random_flight_ng/12/2/cf8_00061.jpg
+- random_flight_ng/14/0/cf6_00039.jpg
+- random_flight_ng/14/0/cf6_00085.jpg
+- random_flight_ng/14/0/cf6_00128.jpg
+- random_flight_ng/14/0/cf6_00261.jpg
+- random_flight_ng/14/0/cf6_00311.jpg
+- random_flight_ng/14/1/cf6_00124.jpg
+- random_flight_ng/14/1/cf6_00206.jpg
+- random_flight_ng/14/2/cf6_00144.jpg
+- random_flight_ng/17/0/cf6_00025.jpg
+- random_flight_ng/17/0/cf6_00083.jpg
+- random_flight_ng/17/0/cf6_00128.jpg
+- random_flight_ng/17/0/cf6_00211.jpg
+- random_flight_ng/17/0/cf6_00252.jpg
+- random_flight_ng/17/0/cf6_00304.jpg
+- random_flight_ng/17/0/cf6_00345.jpg
+- random_flight_ng/17/2/cf6_00191.jpg
+- teleop/11/0/cf6_00040.jpg
+- teleop/11/0/cf6_00335.jpg
+- teleop/11/1/cf6_00136.jpg
+- teleop/11/1/cf6_00262.jpg
+- teleop/11/1/cf6_00325.jpg
+- teleop/11/2/cf6_00151.jpg
+- teleop/11/2/cf6_00198.jpg
+- teleop/14/0/cf8_00009.jpg
+- teleop/14/0/cf8_00049.jpg
+- teleop/14/0/cf8_00090.jpg
+- teleop/14/0/cf8_00341.jpg
+- teleop/14/1/cf8_00293.jpg
+- teleop/14/2/cf8_00141.jpg
+- teleop/14/3/cf8_00179.jpg
+- teleop/14/3/cf8_00227.jpg
+- teleop/14/3/cf8_00276.jpg
+- teleop/16/1/cf7_00011.jpg
+- teleop/16/1/cf7_00051.jpg
+- teleop/16/1/cf7_00183.jpg
+- teleop/16/1/cf7_00242.jpg
+- teleop/16/2/cf7_00160.jpg
+- teleop/16/2/cf7_00264.jpg
+- teleop/16/3/cf7_00130.jpg
+- teleop/17/0/cf7_00072.jpg
+- teleop/17/2/cf7_00089.jpg
+- teleop/17/2/cf7_00239.jpg
+- teleop/17/2/cf7_00279.jpg
+- teleop/17/3/cf7_00121.jpg
+- teleop/17/3/cf7_00199.jpg
+- teleop/17/3/cf7_00283.jpg
+- teleop/teleop1/1/cf7_00035.jpg
+- teleop/teleop10/0/cf6_00024.jpg
+- teleop/teleop10/0/cf6_00286.jpg
+- teleop/teleop10/1/cf6_00224.jpg
+- teleop/teleop10/1/cf6_00276.jpg
+- teleop/teleop10/2/cf6_00111.jpg
+- teleop/teleop10/2/cf6_00168.jpg
+- teleop/teleop10/2/cf6_00235.jpg
+- teleop/teleop2/1/cf7_00033.jpg
+- teleop/teleop3/0/cf7_00019.jpg
+- teleop/teleop3/1/cf7_00052.jpg
+- teleop/teleop6/0/cf8_00010.jpg
+- teleop/teleop6/0/cf8_00051.jpg
+- teleop/teleop6/0/cf8_00210.jpg
+- teleop/teleop6/0/cf8_00327.jpg
+- teleop/teleop6/1/cf8_00244.jpg
+- teleop/teleop6/2/cf8_00129.jpg
+- teleop/teleop6/2/cf8_00170.jpg
+- teleop/teleop6/2/cf8_00255.jpg
+- teleop/teleop6/2/cf8_00296.jpg
+- teleop/teleop7/0/cf8_00036.jpg
+- teleop/teleop7/0/cf8_00168.jpg
+- teleop/teleop7/0/cf8_00327.jpg
+- teleop/teleop7/1/cf8_00284.jpg
+- teleop/teleop7/2/cf8_00100.jpg
+- teleop/teleop7/2/cf8_00144.jpg
+- teleop/teleop7/2/cf8_00213.jpg
+- teleop/teleop9/0/cf6_00009.jpg
+- teleop/teleop9/0/cf6_00069.jpg
+- teleop/teleop9/0/cf6_00179.jpg
+- teleop/teleop9/0/cf6_00242.jpg
+- teleop/teleop9/1/cf6_00143.jpg
+- teleop/teleop9/3/cf6_00170.jpg
