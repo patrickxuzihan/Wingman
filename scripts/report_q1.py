@@ -18,8 +18,11 @@ from typing import Any
 
 import numpy as np
 
-from wingman.labels import ALL_LABELS
-from wingman.protocol import REPO_ROOT
+# This script runs on a computer where the package is not installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from wingman.labels import ALL_LABELS  # noqa: E402
+from wingman.protocol import REPO_ROOT  # noqa: E402
 
 REAL_SPLITS = {"test": "Same scenarios, unseen flights", "test_downwash": "Unseen scenario"}
 ALL_SPLITS = {**REAL_SPLITS, "synthetic_test": "Synthetic images"}
@@ -255,8 +258,7 @@ def plot_accuracy(path: Path, runs: Sequence[dict[str, Any]], split: str, title:
                 ax.set_xscale("log")
                 ax.minorticks_off()
                 ax.set_xticks([n for n, _ in sizes], [f"{n:,}\n(w{width})" for n, width in sizes])
-    axes[0, 0].set_ylim(bottom=0)
-    axes[0, 0].margins(y=0.2)
+    axes[0, 0].set_ylim(0, axes[0, 0].get_ylim()[1] * 1.08)
     axes[1, 0].set_ylim(0, 1.03)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.suptitle(f"Accuracy against size and latency. {title}", x=0.02, ha="left", color=INK)
