@@ -1,0 +1,23 @@
+{
+  "run_id": "20261215_imrc_prepare",
+  "seed": null,
+  "git_commit": "03f70af8b68de50e36811e40bc8269c5ee543945",
+  "git_dirty": false,
+  "protocol_version": "v2",
+  "protocol_digest": "bd5aabebbf431360a7e0d63509addcc1ed902b1edfd3c44a58b3940c4dd29fe5",
+  "python_version": "3.13.18",
+  "packages": {
+    "numpy": "2.4.6",
+    "pyyaml": "6.0.4",
+    "matplotlib": "3.10.0",
+    "torch": "2.14.1+cu130",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0.95"
+  },
+  "os": "Linux 6.6.159+ (x86_64)",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "gpu": "Tesla T4",
+  "started_at": "2026-12-15T16:44:30+00:00",
+  "finished_at": "2026-12-15T16:49:47+00:00"
+}

@@ -1,0 +1,6 @@
+script: scripts/latency_q1.py
+seed: 0
+widths:
+- 8
+- 16
+- 32

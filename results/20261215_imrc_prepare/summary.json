@@ -1,0 +1,364 @@
+{
+  "archive_bytes": {
+    "physical_all.zip": 1600339523,
+    "blender_train50k.zip": 1170364478,
+    "blender_test500.zip": 34281179,
+    "models.zip": 426550985
+  },
+  "splits": {
+    "synthetic_train": {
+      "frames": 50000,
+      "sequences": 1,
+      "neighbours": 100000,
+      "frames_by_visible_neighbours": {
+        "0": 10000,
+        "1": 10000,
+        "2": 10000,
+        "3": 10000,
+        "4": 10000
+      },
+      "distance_m": {
+        "count": 100000,
+        "min": 0.15003030973320422,
+        "p10": 0.40372076272735785,
+        "median": 0.759230836007095,
+        "p90": 1.0719006257798094,
+        "max": 1.6619497647925061
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 17934
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 30696
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 34667
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 16703
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {},
+      "frames_per_sequence": {
+        "blender_train50k": 50000
+      },
+      "max_level_residual_m": 1.7554167342883506e-16
+    },
+    "synthetic_test": {
+      "frames": 1500,
+      "sequences": 1,
+      "neighbours": 1500,
+      "frames_by_visible_neighbours": {
+        "0": 500,
+        "1": 500,
+        "2": 500
+      },
+      "distance_m": {
+        "count": 1500,
+        "min": 0.15117375412731818,
+        "p10": 0.3486005814648749,
+        "median": 0.6840866053900372,
+        "p90": 1.014610850231447,
+        "max": 1.4174362045903854
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 393
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 491
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 449
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 167
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {},
+      "frames_per_sequence": {
+        "blender_test500": 1500
+      },
+      "max_level_residual_m": 1.8619006149354548e-16
+    },
+    "train": {
+      "frames": 10342,
+      "sequences": 43,
+      "neighbours": 5351,
+      "frames_by_visible_neighbours": {
+        "0": 6697,
+        "1": 2240,
+        "2": 1104,
+        "3": 301
+      },
+      "distance_m": {
+        "count": 5351,
+        "min": 0.22681093584782314,
+        "p10": 0.43251109582879,
+        "median": 0.6109363659152807,
+        "p90": 0.878820788480328,
+        "max": 1.298678270412767
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 1187
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 2838
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 1185
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 141
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {
+        "flights_with_list": 34,
+        "listed": 881,
+        "known": 881
+      },
+      "frames_per_sequence": {
+        "random_flight/02": 170,
+        "random_flight/03": 133,
+        "random_flight/04": 149,
+        "random_flight/05": 143,
+        "random_flight/07": 197,
+        "random_flight/08": 129,
+        "random_flight/09": 220,
+        "random_flight/11": 277,
+        "random_flight/12": 306,
+        "random_flight/15": 296,
+        "random_flight/16": 249,
+        "random_flight/17": 338,
+        "random_flight/19": 323,
+        "random_flight/20": 133,
+        "random_flight/22": 144,
+        "random_flight/23": 153,
+        "random_flight/24": 141,
+        "random_flight/26": 131,
+        "random_flight/27": 104,
+        "random_flight/28": 105,
+        "random_flight/31": 167,
+        "random_flight_ng/01": 203,
+        "random_flight_ng/02": 339,
+        "random_flight_ng/04": 359,
+        "random_flight_ng/05": 364,
+        "random_flight_ng/07": 342,
+        "random_flight_ng/08": 387,
+        "random_flight_ng/09": 353,
+        "random_flight_ng/10": 411,
+        "random_flight_ng/12": 379,
+        "random_flight_ng/14": 338,
+        "random_flight_ng/17": 310,
+        "teleop/11": 314,
+        "teleop/14": 332,
+        "teleop/16": 314,
+        "teleop/17": 257,
+        "teleop/teleop1": 55,
+        "teleop/teleop10": 272,
+        "teleop/teleop2": 55,
+        "teleop/teleop3": 92,
+        "teleop/teleop6": 339,
+        "teleop/teleop7": 311,
+        "teleop/teleop9": 208
+      },
+      "max_level_residual_m": 3.0246103612819354e-06
+    },
+    "val": {
+      "frames": 2322,
+      "sequences": 9,
+      "neighbours": 995,
+      "frames_by_visible_neighbours": {
+        "0": 1577,
+        "1": 522,
+        "2": 196,
+        "3": 27
+      },
+      "distance_m": {
+        "count": 995,
+        "min": 0.26972899445337306,
+        "p10": 0.4178015535159919,
+        "median": 0.6170470071476412,
+        "p90": 0.9189008263943133,
+        "max": 1.2777883408153135
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 228
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 472
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 243
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 52
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {
+        "flights_with_list": 7,
+        "listed": 201,
+        "known": 201
+      },
+      "frames_per_sequence": {
+        "random_flight/13": 256,
+        "random_flight/21": 145,
+        "random_flight/29": 136,
+        "random_flight_ng/03": 344,
+        "random_flight_ng/13": 378,
+        "random_flight_ng/15": 354,
+        "teleop/13": 350,
+        "teleop/teleop4": 97,
+        "teleop/teleop8": 262
+      },
+      "max_level_residual_m": 1.7950276251443184e-06
+    },
+    "test": {
+      "frames": 2799,
+      "sequences": 10,
+      "neighbours": 1914,
+      "frames_by_visible_neighbours": {
+        "0": 1636,
+        "1": 596,
+        "2": 383,
+        "3": 184
+      },
+      "distance_m": {
+        "count": 1914,
+        "min": 0.2705933834003351,
+        "p10": 0.4794135530429711,
+        "median": 0.6733789168392947,
+        "p90": 0.9353773470529428,
+        "max": 1.4374096938402547
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 315
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 952
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 571
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 76
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {
+        "flights_with_list": 8,
+        "listed": 223,
+        "known": 223
+      },
+      "frames_per_sequence": {
+        "random_flight/10": 274,
+        "random_flight/18": 311,
+        "random_flight/25": 149,
+        "random_flight/30": 147,
+        "random_flight_ng/06": 367,
+        "random_flight_ng/11": 392,
+        "random_flight_ng/16": 376,
+        "teleop/12": 320,
+        "teleop/15": 351,
+        "teleop/teleop5": 112
+      },
+      "max_level_residual_m": 2.6228805122287518e-06
+    },
+    "test_downwash": {
+      "frames": 3959,
+      "sequences": 12,
+      "neighbours": 669,
+      "frames_by_visible_neighbours": {
+        "0": 3290,
+        "1": 669
+      },
+      "distance_m": {
+        "count": 669,
+        "min": 0.27413973926052787,
+        "p10": 0.35339889011956094,
+        "median": 0.5497150128712466,
+        "p90": 0.6230992296485618,
+        "max": 0.7389151246580159
+      },
+      "distance_bins_q1": [
+        {
+          "bin": "[0, 0.5)",
+          "count": 265
+        },
+        {
+          "bin": "[0.5, 0.75)",
+          "count": 404
+        },
+        {
+          "bin": "[0.75, 1)",
+          "count": 0
+        },
+        {
+          "bin": "[1, inf)",
+          "count": 0
+        }
+      ],
+      "dropped": {
+        "image_missing": 0
+      },
+      "exclusion_lists": {
+        "flights_with_list": 12,
+        "listed": 83,
+        "known": 83
+      },
+      "frames_per_sequence": {
+        "downwash/12": 330,
+        "downwash/13": 325,
+        "downwash/14": 319,
+        "downwash/15": 315,
+        "downwash/16": 345,
+        "downwash/17": 344,
+        "downwash/18": 344,
+        "downwash/19": 343,
+        "downwash/20": 333,
+        "downwash/21": 332,
+        "downwash/22": 329,
+        "downwash/23": 300
+      },
+      "max_level_residual_m": 1.2433557895742153e-06
+    }
+  }
+}
