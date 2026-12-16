@@ -50,11 +50,13 @@ def measure_latency(
 ) -> dict[str, float]:
     """Latency of one model on a fixed random input of the protocol's size."""
     session = make_session(path, latency)
+    model_input = session.get_inputs()[0]
     width, height = size_wh
-    shape = (latency.batch_size, 1, height, width)
+    shape = (latency.batch_size, model_input.shape[1], height, width)
+    if list(model_input.shape) != list(shape):
+        raise ValueError(f"{path}: input {model_input.shape} does not fit the protocol")
     image = np.random.default_rng(0).random(shape, dtype=np.float32)
-    name = session.get_inputs()[0].name
-    return time_calls(lambda: session.run(None, {name: image}), latency)
+    return time_calls(lambda: session.run(None, {model_input.name: image}), latency)
 
 
 def file_record(path: Path) -> dict[str, Any]:

@@ -1,5 +1,7 @@
 """Time every exported Q1 model in one session, so that the numbers are comparable.
 
+Includes the published baselines when scripts/evaluate_baselines_q1.py has exported them.
+
 Example (Colab, after scripts/evaluate_q1.py):
 
     python scripts/latency_q1.py \
@@ -33,14 +35,23 @@ def main(argv: list[str] | None = None) -> int:
 
     protocol, config = load_protocol(), load_config(args.config)
     started = utc_now()
+    models = [
+        (
+            {"name": model_name(width, variant), "width": width, "variant": variant},
+            args.checkpoint_root / run_name(width, args.seed) / ONNX_FILES[variant],
+        )
+        for width in config.widths
+        for variant in TIMED_VARIANTS
+    ]
+    models += [
+        ({"name": path.stem, "variant": "published"}, path)
+        for path in sorted((args.checkpoint_root / "baselines").glob("*.onnx"))
+    ]
     rows = []
-    for width in config.widths:
-        for variant in TIMED_VARIANTS:
-            path = args.checkpoint_root / run_name(width, args.seed) / ONNX_FILES[variant]
-            row = {"name": model_name(width, variant), "width": width, "variant": variant}
-            row |= file_record(path) | measure_latency(path, protocol.latency, protocol.q1_size_wh)
-            rows.append(row)
-            print(f"{row['name']}: {row['median_ms']:.2f} ms", flush=True)
+    for row, path in models:
+        row |= file_record(path) | measure_latency(path, protocol.latency, protocol.q1_size_wh)
+        rows.append(row)
+        print(f"{row['name']}: {row['median_ms']:.2f} ms", flush=True)
 
     run_id = make_run_id(date.today(), "imrc", "q1_latency", args.seed)
     meta = build_meta(
